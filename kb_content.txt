@@ -1,0 +1,842 @@
+﻿Heading 1 | AI视频项目前期规划系统
+Normal | 本系统定义了从零开始规划AI视频项目所需的全部前期工作流程。其核心原则是：在输入任何生成工具之前，必须先锁定所有不可改变的视觉资产、完成脚本分镜设计，并通过多维度预检。 系统涵盖信息采集、确认机制、资产定义、脚本结构、质量预设与技术规格，确保需求清晰、执行零歧义。
+Heading 1 | 一、前置原则与全局优先级
+Normal | 1.1 六级生产优先级（绝对铁律）
+Normal | 所有前期设计（从分镜到资产锁定）必须遵守以下优先级顺序。当后一级破坏前一级时，必须降级、拆解或重写。
+Normal | 1.2 单镜头单任务铁则
+Normal | 一个镜头只能承载一个主任务。以下任务类型禁止在同一镜头内组合：
+Normal | 建立空间 + 角色首次登场或对白
+Normal | 信息展示 + 情绪反应
+Normal | 情绪反应 + 动作峰值
+Normal | 动作峰值 + 对白/旁白
+Normal | 转场 + 新信息引入
+Normal | 术语精确定义：
+Normal | 角色首次登场：仅指该角色在本视频中第一次出现，且需要观众建立对该角色的初始认知（身份、状态、与空间的关系）。若角色已在先前镜头中登场过，其后续进入某一空间仅视为“推进”或“空间-行为提示”，不属于禁止组合中的“人物出场”，允许与空间建立组合。
+Normal | 信息展示：指首次向观众呈现此前未知的关键信息（如产品功能、剧情设定、数据事实）。已知信息的再次出现不触发此禁止项。
+Normal | 动作峰值：指本视频中动作强度最高或情绪张力最大的瞬间。日常动作（行走、拿起、放下）不属于动作峰值。
+Normal | 对白：仅指画面内或画外同步进行的语言交流。单字语气词（“啊”“嗯”）不触发对白类禁止组合。
+Normal | 若必须包含多项，必须拆解为多个镜头，并通过动作匹配、视线切换或声音桥保持连续性。
+Heading 1 | 二、信息采集：五维清单与默认策略
+Normal | 在启动任何设计工作前，必须按以下五个维度采集信息。其中强制层字段不全时，禁止进入脚本设计。
+Normal | 2.1 维度一：战略商业层 [可选用]
+Normal | 2.2 维度二：内容叙事层 [强制]
+Normal | 2.3 维度三：视觉资产层 [强制]——不可改变红线
+Normal | 必须逐类锁定。锁定后所有镜头不得违反。
+Normal | 2.4 维度四：制作技术层 [强制]
+Normal | 2.5 维度五：声音与风险层 [强制]
+Normal | 2.6 默认补全机制
+Normal | 当用户连续两次回应“随便”“你定”或跳过问题时，启用下列保守默认值，并必须在确认函中加粗提示。
+Heading 1 | 三、确认与矩阵：从需求到承诺
+Normal | 3.1 项目简报
+Normal | 信息采集完成后，必须用一段话生成简报，包含六要素：为[受众]制作[画幅]视频，发布在[平台]，核心目标是[商业目的]，核心信息为[一句话卖点]。视频时长[X]秒，结尾引导观众[CTA]。
+若使用了默认策略，必须附注“以下为AI默认策略”。若商业目的为无，此项可省略。
+Normal | 3.2 核心信息矩阵
+Normal | 在进入脚本设计前，必须将传播需求转化为可量化的矩阵，指导后续所有镜头决策。
+Normal | 填写规则：
+Normal | 优先级“高”的传播点必须在视频前3秒内出现。
+Normal | “不可偏离项”直接写入视觉资产红线。
+Normal |  “验收指标”必须为画面内可直接观察的画面表现，禁止使用“观众能记住”“观众能说出”“观众会感受到”等无法在前期设计阶段验证的传播效果类描述。指标必须明确可见元素、尺寸占比、出现时长、运动方式等至少一项量化特征。
+Normal (Web) | 验收指标示例：
+Normal | ·  3.3 全量参数确认函
+Normal | 所有强制字段采集完毕、简报及矩阵完成后，必须输出一份《项目全量参数确认函》，汇总战略默认值、资产红线、技术锁定项。用户确认前，禁止进行任何脚本或分镜设计。·  若用户或设计者在确认后修改了任何标记为“优先级：高”的传播点对应镜头（参考第3.2节矩阵），系统必须在修改后自动校验该传播点是否仍出现在视频前3秒内。若超出3秒，该修改被标记为“阻断项”，须调整镜头排序或重设优先级，否则不得进入第5章分镜定稿。
+Heading 1 | 四、视觉资产锁定：不可改变的地基
+Normal | 此阶段建立项目的视觉锚点，保证所有镜头在空间、角色、道具、光线上完全一致。
+Normal | 4.1 五类资产登记
+Normal | 每项资产分配唯一ID，并锁定不可改变项。不可改变项的描述必须具体、可验证。
+Normal | 4.2 场景资产母图
+Normal | 生成一张完整的空间锚点描述，锁定空间结构、固定道具、光线天气、人物初始站位，并包含电影感透视与多视角描述，不承载剧情爆点或特效。
+Normal | 格式：{画幅}，{地点}，{时间}，{天气/室内光线}。完整的空间全景，电影感透视，多视角呈现。前景{固定物体}，中景{空间主体/人物初始站位}，背景{纵深结构}，出入口{位置与方向}，顶摄全景视图。核心道具{名称}位于{位置}。{色温}，{阴影状态}。用于后续所有镜头的唯一场景锚点。
+Normal | 4.3 纯文字参考图
+Normal | 用户可提供最多3张以纯文字形式描述的参考图，用于定义视觉风格、氛围或特定画面结构。纯文字参考图本身不包含实际图像文件，而是对目标视觉效果的精确文字阐述。其分类和继承规则如下：
+Normal | 多图冲突时，优先级：用户硬要求 > 资产不可改变项 > 场景资产母图 > 角色/道具参考图 > 风格参考图。
+Normal | 4.4 关键帧预设计
+Normal | 在进入分镜描述前，至少为以下节点设计静态关键帧描述：
+Normal | 场景资产母图（必须）
+Normal | 角色/产品定妆（有角色则必须）
+Normal | 核心道具独立展示（剧情关键道具则必须）
+Normal | 动作起止帧（高强度动作则必须）
+Normal | 每帧描述需标注“继承自{资产ID}”和“本帧锁定项”。
+Normal | 4.5 视觉一致性锚点快照
+Normal | 汇总所有资产锁定信息为一张表，供分镜设计时参照和后期追溯。
+Heading 1 | 五、脚本与分镜设计：从文案到可执行镜头
+Normal | 此阶段将核心矩阵与资产锁定转化为口语化、可执行的分镜序列。遵循严格的“文案→分镜”两级转换，禁止跳过文案直接生成提示词。
+Normal | 5.1 脚本结构强制框架
+Normal | 所有脚本必须按四段结构组织，每段标注时长和功能：
+Normal | 5.2 文本素材处理规则
+Normal | 逐字保留：用户提供的旁白、对话必须原样保留，不得概括、润色或删减。
+Normal | 长对白拆分：单段台词超过10秒，必须按以下方式拆分为多镜头：
+Normal | 对话场景（两人及以上）：说话人近景 + 听者反应镜头交替。
+Normal | 单人独白（有听者） ：说话人口型画面 + 听者反应镜头交替。
+Normal | 单人独白（无听者/直接对镜头） ：口型画面 + 关系道具/环境细节/手部动作/空间空镜穿插，禁止强迫创造不存在的听者。
+Normal | 解说/独白（画外音） ：旁白持续，画面穿插展示道具、场景或动作。
+Normal | 画外声：台词从画外传入，画面聚焦画面内角色的反应或动作。
+Normal | 拆分后，每句台词标注时间码和口型归属。无听者场景中，口型归属仅标记说话人，反应类镜头标注“无人声，画面角色嘴唇闭合”。
+Normal | 5.3 分镜描述规则
+Normal | 分层撰写规则：每镜描述分为技术标注层与画面内容层，两层语言规则截然不同。
+Normal | 技术标注层（填入景别、运镜方式、视角、镜头功能等字段）：必须使用专业术语，如“中景”“特写”“慢推”“仰拍”“建立”。
+Normal | 画面内容层（填入画面描述、必懂信息等字段）：禁止使用任何影视专业术语，仅使用纯粹日常语言描述肉眼可见的画面元素与动作。禁用词包括但不限于：“仰拍视角”“浅景深”“构图”“调度”“画外空间”“景深感”。
+Normal | 画面内容层正确示例：
+Normal | ✅ “林晚站在车厢里，手拉吊环，眼睛半闭，肩膀微微下垂。”
+Normal | ❌ “仰拍视角下浅景深呈现林晚疲惫的中景状态。”
+Normal | 短句化：一个句子只写一个动作，复杂动作拆为连续短句或拆镜。
+Normal | 动作链三要素强制标注（新增） ：针对所有包含主体动作的镜头，每个动作必须按“前置状态 → 触发动作 → 结果/缓冲状态”顺序描述。禁止省略前置姿势或结果缓冲。
+Normal | ✅ 正确示例：“林晚肩部后拉，右拳向前挥出，击中沙袋后身体微微后仰。”
+Normal | ❌ 错误示例：“林晚挥拳击中沙袋。”（缺失蓄力与缓冲，易产生瞬移感）
+Normal | 多人物理占位与碰撞点标注（新增） ：针对包含≥2个主体的交互镜头，必须写明“A位于画面[左/右/中][X/10]处，B位于[左/右/中][X/10]处，碰撞/接触点位于画幅[具体区域]”。
+Normal | ✅ 示例：“A位于画面左1/3处，B位于右2/3处，两人拳头碰撞点位于画幅中心偏下区域。”
+Normal | 若为持续性肢体纠缠（如摔跤），须补充“双方质心相对位置保持不变”或“A将B推向画左边缘”。
+Normal | 本镜必须标注以下两项空间关系 ：
+Normal | 视线终点：标注画面内所有出现角色的视线指向（如“看向画左边缘”“看向C01手部”“看向镜头（打破第四面墙）”）。
+Normal | 画框接触点：若角色在本镜中入画或出画，须标注具体边缘与动作（如“C01从画框左边缘走入”“C02右手触碰画框右边缘后离开”）。
+Normal | 首次登场硬规则 ：任一角色在本视频中首次出现时，该镜头必须展示其从场景出入口（门/走廊尽头/楼梯口/画框边缘）进入画框的完整动作。禁止角色凭空出现在场景中央。
+Normal | 必懂信息标注：每镜必须以“记住，镜头一定要看到……”格式，标注观众必须看懂的核心信息。在输出表格时，该内容填入“必懂信息”列。
+Normal | 单任务标注：每镜开头标注功能类型（建立/推进/揭示/反应/转场/结果）。在输出表格时，该类型填入“镜头功能”列。
+Normal | 降级方案强制触发机制（贯彻6.1“宁用稳定B级，不用不稳定的炫丽C级”原则）：
+Normal | 当分镜设计存在以下任一项高风险特征时，必须在该镜备注或“降级方案”列中提供至少一个简化版本，确保模型输出不稳时仍有可用素材：
+Normal | 降级方案标准：降级后版本必须保留原镜的必懂信息、资产不可改变项、空间识别特征，仅牺牲运动复杂度或视觉炫丽度。降级版本的目标评级不低于B级。
+Normal | 适用优先级：若一个镜头同时触发多个条件，降级方案应同时处理，优先固定机位、简化动作、减少动态元素。
+Normal | 5.4 单镜头单任务检查清单
+Normal | 分镜稿完成后，逐镜验证：
+Normal | 本镜只有一个主任务。
+Normal | 任务类型未与禁止组合项冲突。
+Normal | 观众看完本镜后能获得唯一明确的信息。
+Normal | 必懂信息已在描述中突出。
+Heading 1 | 六、前期质量预检与规则预设
+Normal | 所有生成前的规则与标准，必须在本阶段预设完成，确保后期执行有据可依。
+Normal | 6.1 素材评级标准预设
+Normal | 预先定义镜头筛选尺度，指导生成时的倾向选择。
+Normal | 前置原则：宁可用稳定的B级简单镜头，不用炫丽但不稳定的C级镜头。此原则在分镜备注中标注。
+Normal | 6.2 补镜头规则预定义
+Normal | 在分镜阶段，必须预判每个镜头是否充分表达了四项关键信息。若未表达，需提前规划补充镜头。
+Normal | 每个分镜须备注“[空间/动作/情绪/因果]表达是否充分”，若不充分则规划补镜。
+Normal | 6.3 声音与口型归属策略
+Normal | 分镜阶段必须逐镜规划声音类型，杜绝口型错误。
+Normal | 口型归属硬规则：
+Normal | 谁张嘴，谁承担台词。反应镜头中角色必须闭嘴。
+Normal | 画外台词不得让画面内角色误张嘴。
+Normal | 6.4 字幕安全区规划
+Normal | 在分镜备注中划定禁止字幕遮挡的区域：人脸、口型区、手部关键动作、核心道具、画面内重要文字。
+Normal | 16:9横屏：字幕置于画面下方1/6区域，对话时分置说话人对应侧。
+Normal | 9:16竖屏：字幕置于画面下方1/5区域。
+Normal | 若关键信息位于下方，字幕改用画外声传达。
+Normal | 6.5 六级优先级评分与预检
+Normal | 在分镜完成后，对每个镜头进行预检评分。硬性门槛必须通过。评分依据下述内容执行，不可随意打分。
+Normal | 评分量规总表
+Normal | 1. 看得懂（0-30分）
+Normal | 2. 接得上（0-20分）
+Normal | 3. 听得清（0-15分）
+Normal | 4. 动得稳（0-15分）
+Normal | 5. 有推进（0-10分）
+Normal | 6. 有美感（0-10分）
+Normal | 评分执行规则
+Normal | 每个镜头必须依据上述量规逐项打分，总分=看得懂分+接得上分+听得清分+动得稳分+有推进分+有美感分。
+Normal | 硬性门槛：看得懂≥24分，接得上≥16分；涉对白时听得清≥12分；动得稳≥10分否则强制降级（简化运动或拆镜）；有推进和有美感不设硬性门槛但计入总分参考。
+Normal | 任何一项未达硬性门槛，镜头必须返修；若返修后仍不达标，拆镜或改为B级备用方案。
+Normal | 任何抽象评价（如“高级感”）必须转化为至少一种可验证机制：动机光源、前景遮挡、尺度反差、框中框构图、低质成像、日常异常、余波与痕迹。
+Normal | 任何抽象评价（如“高级感”）必须转化为至少一种可验证机制：动机光源、前景遮挡、尺度反差、框中框构图、低质成像、日常异常、余波与痕迹。
+Normal | 6.6 交付规格与技术预设
+Normal | 在分镜设计同时，确定最终交付的规格参数，避免后期返工。
+Normal | 画幅与平台匹配：默认16:9横屏，也支持抖音 9:16、小红书 1:1 等，并注明构图注意事项。
+Normal | 分辨率与帧率：1080p或4K，24/25/30/60fps，按平台特性默认。
+Normal | 字幕版本：烧录字幕/无字幕版/外挂SRT。
+Normal | 音频版本：人声+音乐+音效分层/纯音乐版/无音乐版。
+Normal | 封面帧：从分镜中指定一帧作为静态封面。
+Heading 1 | 七、前期完成标准与回退节点
+Normal | 7.1 进入生成前的最终检查清单
+Normal | 全部满足后，才允许进入AI生成环节。
+Normal | 0.版本变更强制回扫锁（优先级最高） ：
+若分镜稿存在任何版本号变更（如 v01→v02），必须满足以下条件，否则禁止进入生成：
+Normal | 修改镜头本身，以及其相邻前后各1个镜头（共3镜），须重新完成第6.5节“六级优先级评分”中的“接得上”“看得懂”“有推进”三项硬性重检。
+Normal | 若修改范围涉及≥3个连续镜头，须对整个场景段落进行重检。
+Normal | 重检记录须以“回扫日志”形式附于分镜稿末尾，注明“修改前分数→修改后分数”。
+Normal | 1.五维信息采集完毕，强制字段无缺失。
+Normal | 项目简报与核心信息矩阵已确认，高优先级传播点安排在3秒内。
+Normal | 确认函已获用户认可。
+Normal | 五类视觉资产已锁定ID与不可改变项，场景资产母图描述生成。
+Normal | 脚本已按四段结构定稿，文本素材逐字保留，长对白已拆分并标注口型归属。
+Normal | 分镜描述专业化、短句化，画面内容口语化，每镜只承担一个主任务，必懂信息已标注。
+Normal | 每镜的[空间/动作/情绪/因果]表达状态已检查，补镜头计划已就绪。
+Normal | 声音类型与口型归属逐镜规划，字幕安全区已划定。
+Normal | 六级优先级预检通过，硬性门槛无盲区。
+Normal | 交付规格与KPI判定阈值已预设，迭代回退路径明确。
+Normal | 7.2 前期设计的回退原则
+Normal | 若在后续生成阶段发现以下问题，必须回退到本系统对应层级修复，禁止在生成环节打补丁：
+Normal | 资产漂移 → 回退至第四章，补全不可改变项。
+Normal | 分镜任务冲突或功能重复 → 回退至第五章，拆镜或重排功能。
+Normal | 声音口型错乱 → 回退至第六章第三节，重新规划声音策略。
+Normal | 镜头信息表达不清 → 回退至第六章第二节，补充建立/过程/反应/因果镜头。
+Normal | 规格不符 → 回退至第六章第六节，修正交付预设。
+Heading 1 | # 贯穿性机制
+Normal | 本机制贯穿第1-7章，在项目前期规划的每个环节持续生效，不产生独立输出，但控制所有决策的质量、一致性与可追溯性。
+Heading 1 | ## A. 资产与视觉库（执行规则）
+Normal | ### A1. 资产锁定规范
+Normal | 第2章信息采集和第4章视觉资产锁定阶段，必须完成以下五类资产登记并锁定不可改变项：
+Normal | | 资产类型 | 必填字段 | 不可改变项要求 |
+Normal | | :--- | :--- | :--- |
+Normal | | 角色 | ID、面容、发型、服装、体态 | 可观察、可验证，禁止模糊描述 |
+Normal | | 场景 | ID、空间结构、出入口、固定道具 | 空间方向、门窗位置不可变 |
+Normal | | 道具 | ID、材质、颜色、形状、位置、功能 | 形状、颜色、归属不可变 |
+Normal | | 光线 | ID、光源方向、色温、阴影比例 | 光源方向、时间天气不可变 |
+Normal | | 色彩基调 | ID、主色调、饱和度倾向 | 主色调不可偏离 |
+Normal | ### A2. 状态变化规则
+Normal | 角色或道具状态变化必须符合逻辑，不得凭空发生：
+Normal | - 状态变化前，在资产库中登记变化原因与影响镜头范围。
+Normal | - 变化后的状态作为新版本登记（如C01-v2），不覆盖原始版本。
+Normal | ### A3. 资产回退
+Normal | 第4章完成分镜设计后若出现角色、空间、道具或光线漂移，回退到第2章信息采集阶段重新锁定。连续失败2次，回退到第4章资产登记阶段重新生成母图。
+Heading 1 | ## B. 质量与反馈检查表（执行规则）
+Normal | ### B1. 分阶段检查清单
+Normal | | 所在章节 | 检查内容 | 失败处置 |
+Normal | | :--- | :--- | :--- |
+Normal | | 第2章（信息采集） | 五维清单强制层是否采集完整 | 回到第2章补齐 |
+Normal | | 第3章（确认与矩阵） | 项目简报六要素是否齐全，核心信息矩阵是否可量化 | 回到第2章重新采集或第3章重写矩阵 |
+Normal | | 第4章（资产锁定） | 资产是否锁定，母图是否生成，不可改变项是否可验证 | 回到第4章补资产 |
+Normal | | 第5章（脚本分镜） | 每镜是否单任务、单动作，Hook≤3秒，长对白已拆分 | 回到第5章拆镜 |
+Normal | | 第6章（质量预检） | 六级优先级硬性门槛是否通过，补镜头规则是否预定义 | 回到第6章重新预设 |
+Normal | | 第7章（完成标准） | 最终检查清单全部项目是否通过 | 按具体失败项回到对应章节 |
+Normal | ### B2. 失败处置原则
+Normal | 任何检查失败不得只改输出文本。必须回到造成问题的上游层级修复：
+Normal | - 信息缺失→第2章
+Normal | - 矩阵不清→第3章
+Normal | - 资产漂移→第4章
+Normal | - 分镜多任务→第5章
+Normal | - 声音混乱→第6章第3节（声音策略规划）
+Normal | - 质量预检不合格→第6章第5节（重新评分）
+Heading 1 | ## C. 迭代循环结构（执行规则）
+Normal | 本系统为带反馈的循环结构，而非一次性线性流程。前期规划阶段的每个失败都对应明确的回退路径：
+Normal | | 失败表现 | 直接回退层级 | 修复动作 |
+Normal | | :--- | :--- | :--- |
+Normal | | 五维信息采集不全 | 第2章 | 补全缺失的强制层字段 |
+Normal | | 核心信息矩阵不可量化 | 第3章 | 重写矩阵，确保验收指标可观测 |
+Normal | | 资产锁定模糊导致漂移 | 第4章 | 补全不可改变项描述，重新生成母图 |
+Normal | | 单镜头多任务或功能重复 | 第5章 | 拆镜或重排镜头功能 |
+Normal | | 声音口型规划不匹配 | 第6章第3节 | 重新标注口型归属，明确说话人与反应镜头 |
+Normal | | 质量预检硬性门槛未通过 | 第6章第5节 | 降级、拆镜或重写不达标镜头 |
+Normal | | 确认函未获用户认可 | 第3章 | 等待用户确认或根据反馈调整矩阵 |
+Normal | | 交付规格与技术参数未预设 | 第6章第6节 | 补充画幅、分辨率、字幕版本等规格 |
+Normal | | 资产状态变化未记录版本 | 第4章 | 补登资产变更日志，注明影响镜头范围 |
+Normal | | 分镜描述存在抽象不可执行词 | 第5章 | 将“高级感”“氛围感”等转为可见机制或具体描述 |
+Normal | **版本追溯要求**：每轮返修必须记录：回退节点、保留内容、修改内容、版本号、下一轮目标。项目必须能追溯到资产、分镜、声音策略和QC的全部历史。
+Heading 1 | ## D. 智能生成控制与风险闭环（执行规则）
+Normal | 本机制服务于第2-6章的前期规划阶段，围绕“语义清晰 + 上下文一致 + 质量稳健 + 安全可控”四大目标，在分镜设计、资产锁定和质量预检各环节执行统一控制。
+Normal | ### D1. 分镜设计前控制（第5章前完成）
+Normal | | 控制节点 | 检查内容 | 输出 | 失败处置 |
+Normal | | :--- | :--- | :--- | :--- |
+Normal | | 歧义检测 | 脚本描述中的抽象词、多意图、聚合动作、条件缺失 | 歧义项、替换建议、拆镜建议 | 回到第5章重写分镜描述，将抽象词转为可见元素 |
+Normal | | 风险识别 | 敏感动作、危险道具、肖像身份、暴力等高风险内容 | 风险类别、强度、抑制策略 | 高风险→回到第4章锁定安全替代表达或第5章改用安全镜头设计 |
+Normal | | 上下文追踪 | 任务历史、角色约束、资产版本 | 约束状态、漂移诊断 | 漂移→回到第2章信息采集或第4章资产库修复 |
+Normal | ### D2. 质量预检控制（第6章执行）
+Normal | | 控制节点 | 触发条件 | 执行动作 |
+Normal | | :--- | :--- | :--- |
+Normal | | 多目标协调 | 六级优先级各项目标冲突 | 按优先级顺序裁决：低优先级为高优先级让路。创意与稳定性冲突时，稳定性优先。 |
+Normal | | 复杂度检查 | 单镜头强化变量超过2个 | 降级、拆镜或删除低优先级强化变量。口型对白存在时降镜头运动，大动作存在时降环境运动。 |
+Normal | ### D3. 结果校验（第7章最终检查前）
+Normal | | 控制节点 | 检查内容 | 输出 | 失败处置 |
+Normal | | :--- | :--- | :--- | :--- |
+Normal | | 断链诊断 | 信息采集→资产锁定→分镜设计→质量预检是否连续 | 断链位置、影响范围、回退层级 | 断链→回到对应层级补齐 |
+Normal | | 规格校验 | 交付规格、声音策略、字幕安全区是否预设完整 | 通过/失败、失败原因 | 失败→回到第6章对应预设部分重新规划 |
+Heading 1 | ## E. Prompt工程与格式规范（执行规则）
+Normal | ### E1. 标准信息采集结构
+Normal | 所有分镜描述必须包含以下七层结构，确保可执行、可追溯：
+Normal | | 层级 | 内容 | 示例 |
+Normal | | :--- | :--- | :--- |
+Normal | | 资产锁定 | 引用已登记的资产ID与不可改变项 | “C01短发女性，不换发型、不换风衣” |
+Normal | | 任务目标 | 一句话说明本镜要完成什么 | “本镜建立空间，展示走廊尽头” |
+Normal | | 画面描述 | 口语化、短句化的可见画面 | “主角走向门边，手伸向门把手” |
+Normal | | 必懂信息 | “记住，镜头一定要看到……” | “记住，镜头一定要看到门把手反光” |
+Normal | | 声音策略 | 声音类型与口型归属 | “同步对白，说话人C01” |
+Normal | | 禁用项 | 3-6类关键禁止项 | “不换脸、不换衣、不跳场景” |
+Normal | | 降级方案 | 模型不稳时的替代表达 | “改为固定镜头，只保留手部特写” |
+Normal | ### E2. 版本控制与迭代规则
+Normal | | 规则 | 说明 |
+Normal | | :--- | :--- |
+Normal | | 每次分镜修改记录版本号 | 格式：分镜稿_v01→v02→v03，记录变更原因 |
+Normal | | 每次修改后重新运行第6章预检 | 验证是否优于上一版本，硬性门槛是否仍通过 |
+Normal | | 预检评分低于上一版本 | 回退到上一稳定版本 |
+Normal | | 成功分镜结构入库 | 记录适用场景、禁用场景、失败案例、回滚版本 |
+Normal | ### E3. 内部推理规则
+Normal | 不要求展示完整思维链，只输出简短理由、检查项或修正建议。
+Heading 1 | ## F. 输出格式规范（执行规则）
+Normal | ### F1. 三种格式选项总览（互斥，仅可选其一）
+Normal | 系统在输出分镜稿时，提供三种格式选项。**三者互斥，同一批分镜仅输出其中一种格式，不可同时输出多种。**
+Normal | | 格式 | 默认/可选 | 适用场景 | 触发方式 |
+Normal | | :--- | :--- | :--- | :--- |
+Normal | | **格式一：结构化表格** | **默认** | 查看、编辑、审核、交付 | 系统默认输出 |
+Normal | | **格式二：纯文字管道** | 可选 | 快速投喂AI模型、批量复制 | 用户要求“纯文字”“管道格式” |
+Normal | | **格式三：Kino视界模板** | 可选 | 用户已有该模板、团队标准化交付 | 用户上传模板文件或要求“Kino格式” |
+Normal | **切换规则**：- 用户如需切换格式，必须重新输出全部分镜，不得在同一份输出中混用两种格式。- 已输出确认函后如需切换格式，须在确认函中标注“格式变更”，并重新生成全部内容。
+Normal | **AI在第5章（分镜设计）启动时，必须主动向用户确认以下事项：**> “分镜稿准备输出。请从以下三种格式中选择**一种**（三者互斥，不可同时输出）：
+Normal | > 1. **格式一（默认）** ：结构化表格——便于查看和编辑
+Normal | > 2. **格式二（可选）** ：纯文字管道——便于直接投喂AI模型
+Normal | > 3. **格式三（可选）** ：Kino视界模板——需上传模板文件
+Normal | > 辅助字段（情绪百分比、理解风险、降级方案等）如无内容可省略。
+Normal | > 禁止项默认包含6类：不换脸/不换衣/不跳场景/不丢道具/不改变光线/不出现文字。
+Normal | > 请回复格式编号（如“格式一”），后续如需切换格式，我将重新输出全部分镜。”
+Normal | > 4. **如使用额外的模板**：请上传你的模板文件，我将按模板字段逐镜输出。”
+Normal | ### F2. 格式一：默认结构化表格
+Normal | | 字段类别 | 字段名 | 必填/可选 | 说明 |
+Normal | | :--- | :--- | :--- | :--- |
+Normal | | **核心标识** | 分镜编号 | **必填** | 如“01”“01-1”，镜头组用“X-Y” |
+Normal | | | 建议时长 | **必填** | 秒数，如“4s”或“4” |
+Normal | | **功能** | 镜头功能 | **必填** | 建立/推进/揭示/反应/转场/结果，与本镜主任务一致 |
+Normal | | **画面核心** | 画面描述 | **必填** | 口语化：谁、在哪、做什么 |
+Normal | | | 景别 | **必填** | 如“中景”“近景”“特写” |
+Normal | | | 运镜方式 | **必填** | 如“固定”“慢推”“跟随” |
+Normal | | | 视角 | **必填** | 如“平视”“俯拍”“仰拍” |
+Normal | | **信息锚点** | 必懂信息 | **必填**  | 以“记住，镜头一定要看到……”开头，观众必须获取的核心信息 |
+Normal | | **声音与台词** | 台词内容 | 可选 | **格式：说话人：“台词”** ，如 李姐：“站着不累吗？坐这儿吧。” 无则留空 |
+Normal | | | 音效/背景音乐 | 可选 | 无则留空 |
+Normal | | **资产与场景** | 角色 | **必填** | 列出本镜出现角色，须与第4章资产库登记的角色ID完全一致（如“C01 林晚”），不可仅写角色名 |
+Normal | | | 场景 | **必填** | 具体场景地点，须与场景资产母图的资产ID一致（如“M01 老旧公寓走廊”） |
+Normal | | | 物品 | 可选 | 本镜出现的道具，关键道具须标注资产ID（如“P01 旧金属门把手”） |
+Normal | | **影调** | 影调 | 可选 | 如“暖黄”“冷蓝”“高对比” |
+Normal | | **降级**| 降级方案 | **强烈建议** | 模型不稳时的替代表达，如“改为固定镜头，只保留手部特写” |
+Normal | | **约束** | 禁止项 | **必填** | 至少3类，写于表格下方备注 |
+Normal | **示例**：
+Normal | | 分镜编号 | 建议时长 | 镜头功能 | 画面描述 | 景别 | 运镜方式 | 视角 | 必懂信息 | 台词内容 | 影调 | 音效/背景音乐 | 角色 | 场景 | 物品 | 降级方案 |
+Normal | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+Normal | | 01-1 | 4s | 建立 | 林晚站在地铁车厢内，手拉吊环，眼神疲惫 | 中景 | 固定 | 平视 | 记住，镜头一定要看到林晚的疲惫眼神和手中吊环 | 冷白 | 地铁行驶低频声 | C01林晚 | 地铁车厢 | 吊环 | 若角色面部模糊，改为手部特写拉吊环，保留冷白光线 |
+Normal | | 01-2 | 5s | 推进 |李姐从座位上抬头看林晚，拍了拍身边的空位 | 近景 | 固定 | 平视 | 记住，镜头一定要看到李姐拍空位的手和友善表情 |李姐：“站着不累吗？坐这儿吧。” | 冷白 | 人声清晰 | C01林晚，C02李姐 | 地铁车厢 | 帆布包 | 若口型乱，可切至林晚反应镜头，保留李姐台词为画外音 |
+Normal | 表格下方备注示例（禁止项）：
+Normal | 禁止项：不换脸、不换衣、不跳场景、不丢道具、不改变光线、不出现文字。
+Normal | 01-1补充禁止项：C01林晚服装为深灰西装，不可改变颜色款式。
+Normal | ### F3. 格式二：纯文字管道（快速投喂版）
+Normal | 当用户要求“纯文字格式”“管道格式”“行内格式”时使用。
+Normal | **强制字段管道**（不可省略）：
+Normal | `镜头{n}|时长:{duration}s|景别:{shot_size}|运镜:{camera_motion}|动作:{main_action}|画面:{visible_image}|环境:{environment}|光线:{lighting}|焦点:{focus}|声音:{sound}|台词:{dialogue_or_none}|转场:{transition}|禁止项:{negative_constraints}`
+Normal | **台词字段强制格式**：
+Normal | - 有台词时：`说话人：“台词内容”`，如 `李姐：“站着不累吗？坐这儿吧。”`
+Normal | - 无台词时：`无`
+Normal | **辅助字段管道**（可为空，省略时直接不写）：
+Normal | `|情绪:{emotion_percent}|必懂:{must_understand}|风险:{understanding_risk}|降级:{downgrade}|口型:{lip_state}|视觉机制:{visual_mechanism}`
+Normal | **示例**（含辅助字段）：
+Heading 1 | 附录：可复制模板库、JSON/表格规范、案例库、源文件归宿
+Heading 2 | 附录 A0. 权威资料来源分层与对照自检记录
+Normal | 用途：本记录只用于比较、纠偏和补强，不直接照搬外部资料为正文规则。任何外部资料都不得凌驾于本库六级生产优先级、平台官方文档和安全规则。
+Normal | 来源分层：一级为官方产品/平台/标准文档；二级为专业组织与行业教材；三级为高校课程、出版社教材、同行评议论文；四级为博客、论坛、经验帖，仅作现象参考，不写成正式规则。
+Normal | 对照领域：镜头语言、画面语言、音乐语言、工程化结构、平台投喂。对照结果必须写明采用/不采用原因、影响章节、是否改变模板、是否进入版本记录。
+Normal | 一级｜Prompt 工程 / 结构化输出｜OpenAI Prompt Engineering / Prompt Generation / Structured Outputs / Reasoning Best Practices｜https://platform.openai.com/docs/guides/prompt-engineering｜用途：对照格式明确性、示例/反例、结构化输出、内部推理与外部摘要。
+Normal | 一级｜平台投喂 / Seedance 2.0｜BytePlus ModelArk Seedance 2.0 API Reference｜https://docs.byteplus.com/en/docs/modelark/1520757｜用途：对照 Seedance 2.0 多模态输入、任务创建、参数记录和平台投喂边界。
+Normal | 一级｜平台投喂 / Seedance 2.0｜火山引擎 Seedance 2.0 API 官方文档｜https://www.volcengine.com/docs/82379/1393047｜用途：对照中文平台 API、提示词语言、样片验证和任务状态字段。
+Normal | 一级｜工程化结构 / 结构化输出｜JSON Schema Specification｜https://json-schema.org/specification｜用途：对照 JSON 模板、字段约束和可验证输出结构。
+Normal | 一级｜工程化结构 / 需求管理｜ISO/IEC/IEEE 29148:2018 Requirements Engineering｜https://www.iso.org/standard/72089.html｜用途：对照需求、输入输出信息项、版本记录和生命周期回退。
+Normal | 一级｜音乐语言 / 声音交付｜AES Loudness Basics / Loudness Normalization｜https://aes2.org/resources/audio-topics/loudness-project/loudness-basics/｜用途：对照响度、对白清晰、混音一致性和发布平台声音验收。
+Normal | 二级｜镜头语言 / 画面语言｜American Society of Cinematographers education and store materials｜https://store.ascmag.com/products/cinematography-theory-and-practice-for-cinematographers-and-directors-4th｜用途：对照视觉叙事、连续性、覆盖、摄影机运动、构图和光线。
+Normal | 二级｜镜头语言 / 剪辑语言｜BFI / Screen Scotland film education framework｜https://www.screen.scot/binaries/content/assets/screen-scot/film-education/frameworks-and-guides/bfi-a-framework-for-film-education.pdf｜用途：对照镜头、声音、剪辑节奏、每个镜头提供新信息或新印象。
+Normal | 二级｜音乐语言 / 配乐｜Berklee Online film scoring and visual media audio courses｜https://online.berklee.edu/takenote/5-film-scoring-concepts-to-know-for-your-first-movie-score/｜用途：对照音乐服务情绪、声音设计服务叙事、对白/音效/音乐层级。
+Heading 2 | 附录 A1. 2026 工作流模板库
+Heading 3 | authority_reference_check.template.json
+Normal | {
+  "schema_version": "1.0",
+  "template_name": "authority_reference_check",
+  "purpose": "记录联网权威资料的来源级别、对照模块、采用/不采用原因和版本影响。",
+  "source_levels": {
+    "level_1": "官方产品/平台/标准文档",
+    "level_2": "专业组织与行业教材",
+    "level_3": "高校课程、出版社教材、同行评议论文",
+    "level_4": "博客、论坛、经验帖，仅作现象参考"
+  },
+  "comparison_domains": [
+    "镜头语言",
+    "画面语言",
+    "音乐语言",
+    "工程化结构",
+    "平台投喂"
+  ],
+  "records": [
+    {
+      "level": "一级",
+      "domain": "Prompt 工程 / 结构化输出",
+      "source": "OpenAI Prompt Engineering / Prompt Generation / Structured Outputs / Reasoning Best Practices",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "use": "对照格式明确性、示例/反例、结构化输出、内部推理与外部摘要。"
+    },
+    {
+      "level": "一级",
+      "domain": "平台投喂 / Seedance 2.0",
+      "source": "BytePlus ModelArk Seedance 2.0 API Reference",
+      "url": "https://docs.byteplus.com/en/docs/modelark/1520757",
+      "use": "对照 Seedance 2.0 多模态输入、任务创建、参数记录和平台投喂边界。"
+    },
+    {
+      "level": "一级",
+      "domain": "平台投喂 / Seedance 2.0",
+      "source": "火山引擎 Seedance 2.0 API 官方文档",
+      "url": "https://www.volcengine.com/docs/82379/1393047",
+      "use": "对照中文平台 API、提示词语言、样片验证和任务状态字段。"
+    },
+    {
+      "level": "一级",
+      "domain": "工程化结构 / 结构化输出",
+      "source": "JSON Schema Specification",
+      "url": "https://json-schema.org/specification",
+      "use": "对照 JSON 模板、字段约束和可验证输出结构。"
+    },
+    {
+      "level": "一级",
+      "domain": "工程化结构 / 需求管理",
+      "source": "ISO/IEC/IEEE 29148:2018 Requirements Engineering",
+      "url": "https://www.iso.org/standard/72089.html",
+      "use": "对照需求、输入输出信息项、版本记录和生命周期回退。"
+    },
+    {
+      "level": "一级",
+      "domain": "音乐语言 / 声音交付",
+      "source": "AES Loudness Basics / Loudness Normalization",
+      "url": "https://aes2.org/resources/audio-topics/loudness-project/loudness-basics/",
+      "use": "对照响度、对白清晰、混音一致性和发布平台声音验收。"
+    },
+    {
+      "level": "二级",
+      "domain": "镜头语言 / 画面语言",
+      "source": "American Society of Cinematographers education and store materials",
+      "url": "https://store.ascmag.com/products/cinematography-theory-and-practice-for-cinematographers-and-directors-4th",
+      "use": "对照视觉叙事、连续性、覆盖、摄影机运动、构图和光线。"
+    },
+    {
+      "level": "二级",
+      "domain": "镜头语言 / 剪辑语言",
+      "source": "BFI / Screen Scotland film education framework",
+      "url": "https://www.screen.scot/binaries/content/assets/screen-scot/film-education/frameworks-and-guides/bfi-a-framework-for-film-education.pdf",
+      "use": "对照镜头、声音、剪辑节奏、每个镜头提供新信息或新印象。"
+    },
+    {
+      "level": "二级",
+      "domain": "音乐语言 / 配乐",
+      "source": "Berklee Online film scoring and visual media audio courses",
+      "url": "https://online.berklee.edu/takenote/5-film-scoring-concepts-to-know-for-your-first-movie-score/",
+      "use": "对照音乐服务情绪、声音设计服务叙事、对白/音效/音乐层级。"
+    }
+  ],
+  "adoption_rule": "一级和二级资料可用于纠偏正式规则；三级用于补充术语和理论；四级不得写成正式规则。",
+  "required_fields": [
+    "source_level",
+    "domain",
+    "source",
+    "url",
+    "covered_module",
+    "decision",
+    "reason",
+    "version_record"
+  ]
+}
+Heading 3 | project_brief.template.json
+Normal | {
+Normal |   "schema_version": "1.0",
+Normal |   "project_id": "PRJ-YYYYMMDD-v01",
+Normal |   "project_name": "",
+Normal |   "input_type": "novel|script|ad_copy|product|reference_image|failed_video|model_name|rough_idea",
+Normal |   "target_output": "mother_image|storyboard|shotlist|feed_prompt|review_repair|full_pipeline",
+Normal |   "target_model": "",
+Normal |   "aspect_ratio": "9:16|16:9|1:1|2.35:1|unknown",
+Normal |   "duration_seconds": 0,
+Normal |   "release_platform": "short_drama|ad|narrative_film|trailer|mv|product_demo|talking_head_mix|mood_short|unknown",
+Normal |   "audience": "",
+Normal |   "reference_image_count": 0,
+Normal |   "needs_audio": false,
+Normal |   "needs_dialogue": false,
+Normal |   "needs_first_last_frame": false,
+Normal |   "continuous_project": false,
+Normal |   "missing_info": [],
+Normal |   "default_fill_strategy": [],
+Normal |   "shortest_path": "mother_image_only|shotlist_only|feed_prompt_only|repair_only|full_pipeline",
+Normal |   "appendix_call": {
+Normal |     "call_full_novel_library": false,
+Normal |     "reason": ""
+Normal |   },
+Normal |   "self_check": {
+Normal |     "input_type_clear": false,
+Normal |     "target_output_clear": false,
+Normal |     "aspect_ratio_clear": false,
+Normal |     "duration_clear": false,
+Normal |     "reference_and_audio_requirements_clear": false
+Normal |   },
+Normal |   "format_template_versioning": {
+Normal |   "fields": [
+Normal |     "format_template_id",
+Normal |     "version",
+Normal |     "change_log",
+Normal |     "applicable_formats",
+Normal |     "source_reference",
+Normal |     "rollback_to"
+Normal |   ],
+Normal |   "rule": "格式模板修改必须记录来源、影响格式类型、失败案例和回滚版本。"
+Normal | }
+Normal |   "next_path": "",
+Normal |   "workflow_2026_strategy": {
+Normal |     "stage": "1. 目标与项目前期规划（Strategy）",
+Normal |     "project_brief": {
+Normal |       "content_goal": "",
+Normal |       "audience": "",
+Normal |       "distribution_channel": "",
+Normal |       "kpi": [
+Normal |         "完播率",
+Normal |         "平均观看时长",
+Normal |         "互动率",
+Normal |         "转化率"
+Normal |       ],
+Normal |       "core_message_matrix": [
+Normal |         {
+Normal |           "message": "",
+Normal |           "priority": "",
+Normal |           "viewer_action": "",
+Normal |           "constraint": ""
+Normal |         }
+Normal |       ]
+Normal |     },
+Normal |     "gate": "目标、受众、渠道、KPI、核心信息矩阵不清时，不进入脚本阶段。"
+Normal |   }
+Normal | }
+Heading 3 | version_log.template.json
+Normal | {
+  "schema_version": "1.0",
+  "project_id": "PRJ-YYYYMMDD-v01",
+  "versions": [
+    {
+      "version_id": "",
+      "type": "project|asset|prompt|generation|repair",
+      "object_id": "",
+      "changed_at": "",
+      "model_name": "",
+      "prompt_version": "",
+      "generation_batch": "",
+      "change_summary": "",
+      "rollback_to": "",
+      "notes": "",
+      "asset_version": "",
+      "accepted_shots": [],
+      "discarded_shots": [],
+      "failure_causes": [],
+      "final_score": 0
+    }
+  ],
+  "self_check": {
+    "all_outputs_traceable": true,
+    "orphan_versions": [],
+    "obsolete_rules_archived": true
+  },
+  "archive_policy": {
+    "record_asset_version": true,
+    "record_prompt_version": true,
+    "record_generation_batch": true,
+    "record_accepted_and_discarded_shots": true,
+    "record_final_score": true
+  },
+  "shot_version_record": [
+    "镜号",
+    "版本号",
+    "修改原因",
+    "修改层级",
+    "继承资产",
+    "变更字段",
+    "是否进入正片"
+  ],
+  "asset_version_record": [
+    "资产编号",
+    "旧版本",
+    "新版本",
+    "变更原因",
+    "影响镜头",
+    "是否覆盖旧版本"
+  ],
+  "final_delivery_version_index": [
+    "项目名",
+    "交付版本",
+    "资产版本",
+    "母图版本",
+    "分镜版本",
+    "投喂版本",
+    "素材版本",
+    "剪辑版本",
+    "字幕版本",
+    "音频版本",
+    "交付日期",
+    "返修入口"
+  ],
+  "workflow_2026_version_closure": {
+    "stage": "8-9 导出发布与数据迭代",
+    "records": [
+      "交付包",
+      "发布平台",
+      "文件命名",
+      "Prompt 版本",
+      "资产版本",
+      "数据表现",
+      "下一轮改进"
+    ]
+  },
+  "context_integrity_version_record": {
+    "fields": [
+      "context_id",
+      "agent_roles",
+      "task_constraints",
+      "interaction_traces",
+      "compliance_status",
+      "rollback_node",
+      "repair_history"
+    ],
+    "status": [
+      "aligned",
+      "drifted",
+      "repaired",
+      "blocked"
+    ]
+  },
+  "prompt_version_control": {
+    "fields": [
+      "prompt_id",
+      "version",
+      "change_log",
+      "author_or_model",
+      "scenario",
+      "score",
+      "reuse_test",
+      "rollback_to",
+      "notes"
+    ],
+    "rule": "每次 Prompt 迭代必须记录变更说明、评分和回滚目标。"
+  },
+Normal | "project_start_pass_standard": [
+Normal |   "输入类型明确",
+Normal |   "目标输出明确",
+Normal |   "画幅和时长有默认值",
+Normal |   "目标模型有默认适配方案",
+Normal |   "参考图职责明确",
+Normal |   "声音/对白/字幕/首尾帧需求明确",
+Normal |   "缺失信息不阻塞执行但必须写出默认补全",
+Normal |   "下一步路径明确"
+Normal | ],
+Normal | "next_path": "",}
+Heading 3 | project_assets.template.json
+Normal | {
+Normal |   "schema_version": "1.0",
+Normal |   "project_id": "PRJ-YYYYMMDD-v01",
+Normal |   "updated_at": "",
+Normal |   "characters": [
+Normal |     {
+Normal |       "id": "C01",
+Normal |       "name": "",
+Normal |       "appearance": "",
+Normal |       "costume": "",
+Normal |       "voice": "",
+Normal |       "actions": [],
+Normal |       "locked": [],
+Normal |       "notes": "",
+Normal |       "state_tracking": {
+Normal |         "costume": "",
+Normal |         "injury": "",
+Normal |         "emotion": "",
+Normal |         "stamina": "",
+Normal |         "position": "",
+Normal |         "held_props": [],
+Normal |         "known_information": []
+Normal |       }
+Normal |     }
+Normal |   ],
+Normal |   "scenes": [
+Normal |     {
+Normal |       "id": "M01",
+Normal |       "name": "",
+Normal |       "space": "",
+Normal |       "entrances": [],
+Normal |       "fixed_props": [],
+Normal |       "lighting_weather": "",
+Normal |       "axis": "",
+Normal |       "locked": [],
+Normal |       "notes": ""
+Normal |     }
+Normal |   ],
+Normal |   "props": [
+Normal |     {
+Normal |       "id": "P01",
+Normal |       "name": "",
+Normal |       "material": "",
+Normal |       "color": "",
+Normal |       "shape": "",
+Normal |       "position": "",
+Normal |       "state": "",
+Normal |       "story_function": "",
+Normal |       "is_key": true,
+Normal |       "state_tracking": {
+Normal |         "owner": "",
+Normal |         "is_damaged": false,
+Normal |         "is_picked_up": false,
+Normal |         "is_hidden": false,
+Normal |         "changes_plot": false,
+Normal |         "last_seen_shot": ""
+Normal |       }
+Normal |     }
+Normal |   ],
+Normal |   "styles": [
+Normal |     {
+Normal |       "id": "V01",
+Normal |       "visual_style": "",
+Normal |       "cinematography": "",
+Normal |       "color_strategy": "",
+Normal |       "texture": "",
+Normal |       "forbidden": [],
+Normal |       "notes": ""
+Normal |     }
+Normal |   ],
+Normal |   "audio": [
+Normal |     {
+Normal |       "id": "A01",
+Normal |       "ambient": "",
+Normal |       "foley": "",
+Normal |       "dialogue_rules": "",
+Normal |       "voiceover": "",
+Normal |       "lip_sync_owner": "",
+Normal |       "forbidden": []
+Normal |     }
+Normal |   ],
+Normal |   "self_check": {
+Normal |     "duplicate_ids": false,
+Normal |     "missing_locked_items": [],
+Normal |     "conflicts": []
+Normal |   },
+Normal |   "asset_change_log": [
+Normal |     {
+Normal |       "asset_id": "C01",
+Normal |       "from_version": "v01",
+Normal |       "to_version": "v02",
+Normal |       "change": "",
+Normal |       "affected_shots": [],
+Normal |       "reason": "",
+Normal |       "change_type": "character|scene|prop|style|audio|state_tracking"
+Normal |     }
+Normal |   ],
+Normal |   "action_index": [
+Normal |     {
+Normal |       "action_id": "ACT-001",
+Normal |       "goal": "",
+Normal |       "start": "",
+Normal |       "peak": "",
+Normal |       "result": "",
+Normal |       "linked_shots": []
+Normal |     }
+Normal |   ],
+Normal |   "advanced_visual_mother_image_boundary": {
+Normal |     "mother_image_locks_only": [
+Normal |       "空间",
+Normal |       "光线",
+Normal |       "天气",
+Normal |       "道具",
+Normal |       "人物站位"
+Normal |     ],
+Normal |     "mother_image_does_not_carry_strong_advanced_visual_effects": true,
+Normal |     "put_in_followup_shot_or_director_prompt": [
+Normal |       "远距纪实",
+Normal |       "低质成像",
+Normal |       "运动模糊",
+Normal |       "框中框",
+Normal |       "遮挡窥视",
+Normal |       "反高潮余味",
+Normal |       "声画错位"
+Normal |     ]
+Normal |   }
+Normal | }
+Heading 2 | 联网理论依据与对照自检记录
+Normal | 本记录只放在附录，不进入主流程执行文本。用途是把新增模块与联网检索到的理论依据做对照，确认新增内容不是孤立规则，而是服务可控生成、语境一致、歧义修复、安全抑制和时空一致性。
+Heading 3 | 理论点：MGDA / 多目标优化
+Normal | 来源：Désidéri, Multiple-gradient descent algorithm for multiobjective optimization
+Normal | 链接：https://www.numdam.org/item/10.1016/j.crma.2012.03.014/
+Normal | 文档对应模块：多目标生成优化与动态平衡模块
+Normal | 是否已覆盖：是。已覆盖：安全、质量、连贯性、语义清晰度作为可调目标，不用单一分数吞掉硬门槛。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Heading 3 | 理论点：多任务学习作为多目标优化
+Normal | 来源：Sener & Koltun, Multi-Task Learning as Multi-Objective Optimization
+Normal | 链接：https://papers.neurips.cc/paper/7334-multi-task-learning-as-multi-objective-optimization
+Normal | 文档对应模块：多目标生成优化与动态平衡模块
+Normal | 是否已覆盖：是。已覆盖：将多任务/多目标冲突转成权重协调与 Pareto 式取舍记录。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Heading 3 | 理论点：上下文完整性
+Normal | 来源：Contextual Integrity as a General Conceptual Tool for Evaluating Technological Change
+Normal | 链接：https://link.springer.com/article/10.1007/s13347-022-00574-8
+Normal | 文档对应模块：上下文完整性追踪模块
+Normal | 是否已覆盖：是。已覆盖：记录任务、角色、约束、交互历史、生成结果和合规状态。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Heading 3 | 理论点：歧义检测与澄清
+Normal | 来源：CLAM: Selective Clarification for Ambiguous Questions with Generative Language Models
+Normal | 链接：https://arxiv.org/abs/2212.07769
+Normal | 文档对应模块：提示词语义歧义检测与澄清模块
+Normal | 是否已覆盖：是。已覆盖：抽象词、多意图、聚合动作和条件缺失触发澄清或替换建议。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Heading 3 | 理论点：主动视频安全
+Normal | 来源：ConceptGuard: Proactive Safety in Text-and-Image-to-Video Generation through Multimodal Risk Detection
+Normal | 链接：https://arxiv.org/abs/2511.18780
+Normal | 文档对应模块：主动风险与安全识别模块
+Normal | 是否已覆盖：是。已覆盖：生成前进行风险路径预测，按风险强度降级、改写或阻断。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Heading 3 | 理论点：叙事、时间与跨模态一致性评估
+Normal | 来源：Evaluating Narrative and Temporal Consistency in Long-Form Multimodal Video Generation
+Normal | 链接：https://openreview.net/forum?id=dl7sFJUSLA
+Normal | 文档对应模块：质量门控与生成一致性模块
+Normal | 是否已覆盖：是。已覆盖：文本-视觉-时间逻辑一致、跨镜头身份和物体连续性进入 QC。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Heading 3 | 理论点：视频时间一致性
+Normal | 来源：Temporally Consistent Transformers for Video Generation
+Normal | 链接：https://proceedings.mlr.press/v202/yan23b.html
+Normal | 文档对应模块：生成结果校验与回退机制
+Normal | 是否已覆盖：是。已覆盖：后验证阶段检查跨帧、跨镜头时空一致性，不通过则回退到上游。
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 整库自检结论：当前文档已把理论点映射到贯穿性机制A-F，并按第2-7章落位；未改变正文核心规则，也未恢复已删除内容。
+Heading 3 | 理论点：视频时间一致性
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 是否已覆盖：是。已覆盖：文本-视觉-时间逻辑一致、跨镜头身份和物体连续性进入 QC。
+Normal | 文档对应模块：质量门控与生成一致性模块
+Normal | 链接：https://openreview.net/forum?id=dl7sFJUSLA
+Normal | 来源：Evaluating Narrative and Temporal Consistency in Long-Form Multimodal Video Generation
+Heading 3 | 理论点：叙事、时间与跨模态一致性评估
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 是否已覆盖：是。已覆盖：生成前进行风险路径预测，按风险强度降级、改写或阻断。
+Normal | 文档对应模块：主动风险与安全识别模块
+Normal | 链接：https://arxiv.org/abs/2511.18780
+Normal | 来源：ConceptGuard: Proactive Safety in Text-and-Image-to-Video Generation through Multimodal Risk Detection
+Heading 3 | 理论点：主动视频安全
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 是否已覆盖：是。已覆盖：抽象词、多意图、聚合动作和条件缺失触发澄清或替换建议。
+Normal | 文档对应模块：提示词语义歧义检测与澄清模块
+Normal | 链接：https://arxiv.org/abs/2212.07769
+Normal | 来源：CLAM: Selective Clarification for Ambiguous Questions with Generative Language Models
+Heading 3 | 理论点：歧义检测与澄清
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 是否已覆盖：是。已覆盖：记录任务、角色、约束、交互历史、生成结果和合规状态。
+Normal | 文档对应模块：上下文完整性追踪模块
+Normal | 链接：https://link.springer.com/article/10.1007/s13347-022-00574-8
+Normal | 来源：Contextual Integrity as a General Conceptual Tool for Evaluating Technological Change
+Heading 3 | 理论点：上下文完整性
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 是否已覆盖：是。已覆盖：将多任务/多目标冲突转成权重协调与 Pareto 式取舍记录。
+Normal | 文档对应模块：多目标生成优化与动态平衡模块
+Normal | 链接：https://papers.neurips.cc/paper/7334-multi-task-learning-as-multi-objective-optimization
+Normal | 来源：Sener & Koltun, Multi-Task Learning as Multi-Objective Optimization
+Heading 3 | 理论点：多任务学习作为多目标优化
+Normal | 缺口与处理结果：不引入模型内部算法实现，只转化为工作流级检查、权重、回退和记录机制。
+Normal | 是否已覆盖：是。已覆盖：安全、质量、连贯性、语义清晰度作为可调目标，不用单一分数吞掉硬门槛。
+Normal | 文档对应模块：多目标生成优化与动态平衡模块
+Normal | 链接：https://www.numdam.org/item/10.1016/j.crma.2012.03.014/
+Normal | 来源：Désidéri, Multiple-gradient descent algorithm for multiobjective optimization
+Heading 3 | 理论点：MGDA / 多目标优化
+Normal | 本记录只放在附录，不进入主流程执行文本。用途是把新增模块与联网检索到的理论依据做对照，确认新增内容不是孤立规则，而是服务可控生成、语境一致、歧义修复、安全抑制和时空一致性。
+Normal | 处理结果：已转化为结构化 Prompt、上下文、输出格式、示例/反例、评估、版本和内部推理外部摘要规则。
+Normal | 对应文档规则：推理模型保持提示简洁，不要求展示完整思维链，使用分隔符提升清晰度。
+Normal | 链接：https://platform.openai.com/docs/guides/reasoning-best-practices
+Heading 3 | OpenAI API: reasoning best practices
+Normal | 处理结果：已转化为结构化 Prompt、上下文、输出格式、示例/反例、评估、版本和内部推理外部摘要规则。
+Normal | 对应文档规则：用 meta-prompt 生成或改进系统提示词。
+Normal | 链接：https://platform.openai.com/docs/guides/prompt-generation
+Heading 3 | OpenAI API: prompt generation
+Normal | 处理结果：已转化为结构化 Prompt、上下文、输出格式、示例/反例、评估、版本和内部推理外部摘要规则。
+Normal | 对应文档规则：Prompt 工程、消息角色、上下文、可复用 prompt、评估与版本。
+Normal | 链接：https://platform.openai.com/docs/guides/prompt-engineering
+Heading 3 | OpenAI API: prompt engineering
+Normal | 处理结果：已转化为结构化 Prompt、上下文、输出格式、示例/反例、评估、版本和内部推理外部摘要规则。
+Normal | 对应文档规则：明确任务、提供上下文、指定语气风格和目标。
+Normal | 链接：https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt
+Heading 3 | OpenAI Help: create a good prompt
+Normal | 处理结果：已转化为结构化 Prompt、上下文、输出格式、示例/反例、评估、版本和内部推理外部摘要规则。
+Normal | 对应文档规则：清晰具体、上下文、格式、示例、边界与迭代优化。
+Normal | 链接：https://help.openai.com/en/articles/6654000-how-to-prompt-chatgpt
+Heading 3 | OpenAI Help: prompt engineering best practices
+Normal | 本记录只放在附录，用于说明本轮 Prompt 工程规范的官方依据；主流程正文只保留可执行规则。
+Heading 2 | OpenAI 官方 Prompt 工程来源与对照记录

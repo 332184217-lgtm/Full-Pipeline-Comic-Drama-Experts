@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "template_name": "authority_reference_check",
+  "purpose": "记录联网权威资料的来源级别、对照模块、采用/不采用原因和版本影响。",
+  "source_levels": {
+    "level_1": "官方产品/平台/标准文档",
+    "level_2": "专业组织与行业教材",
+    "level_3": "高校课程、出版社教材、同行评议论文",
+    "level_4": "博客、论坛、经验帖，仅作现象参考"
+  },
+  "comparison_domains": [
+    "镜头语言", "画面语言", "音乐语言", "工程化结构", "平台投喂"
+  ],
+  "records": [
+    {
+      "level": "一级",
+      "domain": "",
+      "source": "",
+      "url": "",
+      "use": ""
+    }
+  ],
+  "adoption_rule": "一级和二级资料可用于纠偏正式规则；三级用于补充术语和理论；四级不得写成正式规则。",
+  "required_fields": [
+    "source_level", "domain", "source", "url",
+    "covered_module", "decision", "reason", "version_record"
+  ]
+}

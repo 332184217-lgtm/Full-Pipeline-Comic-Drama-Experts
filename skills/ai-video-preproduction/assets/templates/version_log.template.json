@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "template_name": "version_log",
+  "purpose": "版本日志与迭代记录，追踪资产、分镜、Prompt、生成各阶段的版本变更与回滚路径。",
+  "project_id": "PRJ-YYYYMMDD-v01",
+  "versions": [
+    {
+      "version_id": "",
+      "type": "project|asset|prompt|generation|repair",
+      "object_id": "",
+      "changed_at": "",
+      "model_name": "",
+      "prompt_version": "",
+      "generation_batch": "",
+      "change_summary": "",
+      "rollback_to": "",
+      "notes": "",
+      "asset_version": "",
+      "accepted_shots": [],
+      "discarded_shots": [],
+      "failure_causes": [],
+      "final_score": 0
+    }
+  ],
+  "self_check": {
+    "all_outputs_traceable": true,
+    "orphan_versions": [],
+    "obsolete_rules_archived": true
+  },
+  "archive_policy": {
+    "record_asset_version": true,
+    "record_prompt_version": true,
+    "record_generation_batch": true,
+    "record_accepted_and_discarded_shots": true,
+    "record_final_score": true
+  },
+  "shot_version_record": [
+    "镜号", "版本号", "修改原因", "修改层级",
+    "继承资产", "变更字段", "是否进入正片"
+  ],
+  "asset_version_record": [
+    "资产编号", "旧版本", "新版本", "变更原因",
+    "影响镜头", "是否覆盖旧版本"
+  ],
+  "final_delivery_version_index": [
+    "项目名", "交付版本", "资产版本", "母图版本",
+    "分镜版本", "投喂版本", "素材版本", "剪辑版本",
+    "字幕版本", "音频版本", "交付日期", "返修入口"
+  ],
+  "prompt_version_control": {
+    "fields": [
+      "prompt_id", "version", "change_log", "author_or_model",
+      "scenario", "score", "reuse_test", "rollback_to", "notes"
+    ],
+    "rule": "每次 Prompt 迭代必须记录变更说明、评分和回滚目标。"
+  }
+}

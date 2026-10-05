@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "template_name": "project_brief",
+  "purpose": "项目简报与核心信息矩阵，记录目标、受众、渠道、KPI与传播优先级。",
+  "project_id": "PRJ-YYYYMMDD-v01",
+  "project_name": "",
+  "input_type": "novel|script|ad_copy|product|reference_image|failed_video|model_name|rough_idea",
+  "target_output": "mother_image|storyboard|shotlist|feed_prompt|review_repair|full_pipeline",
+  "target_model": "",
+  "aspect_ratio": "9:16|16:9|1:1|2.35:1|unknown",
+  "duration_seconds": 0,
+  "release_platform": "short_drama|ad|narrative_film|trailer|mv|product_demo|talking_head_mix|mood_short|unknown",
+  "audience": "",
+  "reference_image_count": 0,
+  "needs_audio": false,
+  "needs_dialogue": false,
+  "needs_first_last_frame": false,
+  "continuous_project": false,
+  "missing_info": [],
+  "default_fill_strategy": [],
+  "shortest_path": "mother_image_only|shotlist_only|feed_prompt_only|repair_only|full_pipeline",
+  "project_brief": {
+    "content_goal": "",
+    "audience": "",
+    "distribution_channel": "",
+    "kpi": ["完播率", "平均观看时长", "互动率", "转化率"],
+    "core_message_matrix": [
+      {
+        "message": "",
+        "priority": "high|medium|low",
+        "viewer_action": "",
+        "constraint": "",
+        "target_shot": ""
+      }
+    ]
+  },
+  "gate": "目标、受众、渠道、KPI、核心信息矩阵不清时，不进入脚本阶段。",
+  "self_check": {
+    "input_type_clear": false,
+    "target_output_clear": false,
+    "aspect_ratio_clear": false,
+    "duration_clear": false,
+    "reference_and_audio_requirements_clear": false
+  },
+  "next_path": ""
+}

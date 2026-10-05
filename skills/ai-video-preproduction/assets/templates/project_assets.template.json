@@ -1,0 +1,196 @@
+{
+  "schema_version": "2.0",
+  "template_name": "project_assets",
+  "purpose": "六类视觉资产库与状态追踪，含角色、场景、道具、特效、光线、色彩基调、音频、关联关系及变更日志。",
+  "project_id": "PRJ-YYYYMMDD-v01",
+  "updated_at": "",
+  "characters": [
+    {
+      "id": "C01",
+      "name": "",
+      "type_label": "主角|反派|配角|路人",
+      "appearance": "",
+      "costume": "",
+      "appearance_anchors": [],
+      "color_anchors": {
+        "primary": "",
+        "secondary": "",
+        "light_effect": ""
+      },
+      "expression_range": [],
+      "action_range": [],
+      "related_props": [],
+      "voice": "",
+      "actions": [],
+      "locked": [],
+      "notes": "",
+      "state_tracking": {
+        "costume": "",
+        "injury": "",
+        "emotion": "",
+        "stamina": "",
+        "position": "",
+        "held_props": [],
+        "known_information": []
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "M01",
+      "name": "",
+      "space": "",
+      "entrances": [],
+      "fixed_props": [],
+      "environment_personality": "",
+      "lighting_base": {
+        "key_light": "",
+        "fill_light": "",
+        "ambient_light": ""
+      },
+      "movable_elements": [],
+      "related_assets": [],
+      "lighting_weather": "",
+      "axis": "",
+      "locked": [],
+      "notes": ""
+    }
+  ],
+  "props": [
+    {
+      "id": "P01",
+      "name": "",
+      "appearance": "",
+      "color_anchors": {
+        "primary": "",
+        "secondary": ""
+      },
+      "size_ratio": "",
+      "material": "",
+      "color": "",
+      "shape": "",
+      "position": "",
+      "state": "",
+      "story_function": "",
+      "related_character": "",
+      "is_key": true,
+      "rationality_check": {
+        "grip_structure": "",
+        "balance": "",
+        "wear_marks": ""
+      },
+      "state_tracking": {
+        "owner": "",
+        "is_damaged": false,
+        "is_picked_up": false,
+        "is_hidden": false,
+        "changes_plot": false,
+        "last_seen_shot": ""
+      }
+    }
+  ],
+  "effects": [
+    {
+      "id": "V01",
+      "name": "",
+      "type": "光效|粒子|法阵|爆炸|残影|天气特效",
+      "appearance": "",
+      "color": {
+        "primary": "",
+        "gradient": "",
+        "peak": ""
+      },
+      "trigger_condition": "",
+      "dynamic_description": "",
+      "related_assets": [],
+      "scene_interaction": "",
+      "locked": [],
+      "notes": ""
+    }
+  ],
+  "lighting": [
+    {
+      "id": "L01",
+      "light_type": "自然光|人工光|混合光",
+      "direction": "",
+      "color_temperature": {
+        "key": "",
+        "fill": ""
+      },
+      "shadow_ratio": "",
+      "time_weather": "",
+      "locked": [],
+      "notes": ""
+    }
+  ],
+  "style": [
+    {
+      "id": "S01",
+      "primary_color": "",
+      "saturation": "高饱和|中饱和|低饱和|去饱和",
+      "contrast_style": "高对比|中对比|低对比|胶片对比",
+      "visual_style": "",
+      "cinematography": "",
+      "color_strategy": "",
+      "texture": "",
+      "applicable_scenes": [],
+      "forbidden": [],
+      "notes": ""
+    }
+  ],
+  "audio": [
+    {
+      "id": "A01",
+      "ambient": "",
+      "foley": "",
+      "dialogue_rules": "",
+      "voiceover": "",
+      "lip_sync_owner": "",
+      "forbidden": []
+    }
+  ],
+  "asset_relations": [
+    {
+      "relation_type": "角色-道具|角色-特效|场景-角色|场景-道具|场景-光线|特效-道具|全局-色彩基调",
+      "from_asset": "",
+      "to_asset": "",
+      "relation_desc": "",
+      "bidirectional": true
+    }
+  ],
+  "self_check": {
+    "duplicate_ids": false,
+    "missing_locked_items": [],
+    "conflicts": [],
+    "missing_relations": []
+  },
+  "asset_change_log": [
+    {
+      "asset_id": "C01",
+      "from_version": "v01",
+      "to_version": "v02",
+      "change": "",
+      "affected_shots": [],
+      "reason": "",
+      "change_type": "character|scene|prop|effect|lighting|style|audio|state_tracking|relation"
+    }
+  ],
+  "action_index": [
+    {
+      "action_id": "ACT-001",
+      "goal": "",
+      "start": "",
+      "peak": "",
+      "result": "",
+      "linked_shots": []
+    }
+  ],
+  "advanced_visual_mother_image_boundary": {
+    "mother_image_locks_only": ["空间", "光线", "天气", "道具", "人物站位"],
+    "mother_image_does_not_carry_strong_advanced_visual_effects": true,
+    "put_in_followup_shot_or_director_prompt": [
+      "远距纪实", "低质成像", "运动模糊", "框中框",
+      "遮挡窥视", "反高潮余味", "声画错位"
+    ]
+  }
+}
