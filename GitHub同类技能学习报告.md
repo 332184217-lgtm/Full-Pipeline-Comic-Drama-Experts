@@ -92,3 +92,49 @@
 | `reading-pipeline`（拆书）vs `cangjie-skill` | 结构完整，**本轮未深挖**，建议作下一轮 |
 | `haowjy/creative-writing-skills` | 工程化（hooks/CI）值得看，**本轮未深挖** |
 | 向官方 `frontend-design` 对齐 `impeccable` | 本地版本**更厚**，无需对齐 |
+
+---
+
+# 第二轮（2026-10-12 续）：拆书 / 安全审查 / 翻译审校
+
+## 八、本轮检索到的同类
+
+| 仓库 | ⭐ | 对标本地 | 精读结论 |
+|:--|:-:|:--|:--|
+| **`cloudflare/security-audit-skill`** | 28.5k | `skill-vetter` | ⭐**最高价值**。15 份域参考 + 校验器 + 报告 schema。核心是**证据门槛与严重度纪律**——"没有具体受影响主体/资源/结果的候选不算发现" |
+| **`LRJ347/multi-book-distillation-framework`** | 0 | `cangjie-skill` | 多书融合蒸馏（MBDF-FLV）。与本地 `cangjie-skill` **同源**（其 SKILL.md 明写"单本书→用 cangjie-skill"）。补：多书交叉、V-CONFLICT 冲突裁决、四层验证、Evidence Ledger、失败模式枚举、作者权重先验/后验分离 |
+| `noahnan-max/reading-pipeline` | 6 | `cangjie-skill` | 5 层拆书流水线 + 15 references，结构完整。**本轮未深挖** |
+| `yevgavrikov/claude-skill-translation-review` | 1 | `translation-localize` | ⭐思路极好：**"本地化 bug 大多不是文笔，是数字/单位/占位符被改了——先机器穷举，再人工读"**。两阶段审校 + MQM + 后果排序 |
+| Android / 后端 / GitHub | — | `android-native-dev` / `fullstack-dev` / `github` | **未找到技能级对标**（检索结果全是应用与课程，非 agent skill） |
+
+## 九、本轮学到的 + 已落地
+
+**`skill-vetter`（1.0.0 → 1.1.0）** — 学自 `cloudflare/security-audit-skill`
+- **两种工作方式**：默认只做指导（回答问题/聚焦审查），仅当用户明确要求"完整审查/出报告"才跑完整流程并建文件；两者皆可时先问一个聚焦问题。
+- **证据门槛**：一个发现必须有具体的 低信任方 → 输入 → 应生效的控制 → 被跨越的边界 → 受影响资源 → 可观察后果；**不把"缺失最佳实践/猜测运行时行为/通用崩溃/自伤/清单偏离"升级为安全问题**。
+- **确定性 ≠ 严重度**：只有已核实项给严重度；存疑项标"需核实"、不给严重度；附**严重度锚点**与高/中判别式。
+- **最小有效修复**：指出必须保证的不变量 + 最窄改动 + 回归测试。
+- **反模式清单**（9 条，改写为技能审查语境）。
+
+**`cangjie-skill`（1.0.0 → 1.1.0）** — 学自 `MBDF-FLV`
+- **核心不变量**（原子性/可追溯/可验证 + 阈值 SSOT/Routing-Evidence 分离/用户参与/终止条件 max_rounds=3）。
+- **阶段 2.5 冲突裁决**：表面冲突统一｜条件冲突加适用条件｜真冲突保留 competing skills｜无法裁决降级候选。
+- **证据账本**（每 skill 一份 EVIDENCE_LEDGER）+ 语义不变量保真（压缩损失必查）。
+- **已知失败模式**（过度细分/过度聚合/漏核心议题/常识包装/照搬译本/凭记忆拆书）。
+- **作者权重先验/后验分离**。
+
+**`translation-localize`（1.0.0 → 1.1.0）** — 学自 `translation-review`
+- **两阶段审校法（确定性优先）**：阶段一机器穷举（键位/占位符/标记对齐、数字剥标点后比、非拉丁正文里的拉丁单位、未翻译副本、长度异常）；阶段二人工读"按后果排序"后的剩余批次，用 **MQM** 出错误清单而非分数。
+- **纪律**：绝不报告"整个语言没问题"；数字是数据；不静默重写；不确定标"需母语者"；阶段一发现不是意见；引用 token 不本地化。
+- **批量替换前后都跑 + 占位符哨兵保护**（真实案例：把 `mm`→`мм` 的正则也改了占位符 `{mm}`）。
+- **两类扫描互补**（语言文件 vs 源码硬编码）。
+
+## 十、本轮未采纳 / 待定
+
+| 项 | 原因 |
+|:--|:--|
+| `cloudflare/security-audit-skill` 的六阶段完整流程、写隔离、沙箱、coverage ledger、校验器 | 面向**代码库安全审计**，与"安装前审查技能"的场景不匹配；只采纳证据与严重度纪律 |
+| `MBDF-FLV` 的多书交叉硬门槛（MB 独立链 ≥2）与四层验证阈值 | 本地 `cangjie-skill` 是**单本**拆书，多书门槛不适用；只采纳冲突裁决/证据账本/失败模式 |
+| `reading-pipeline` 的 5 层流水线 | 与 cangjie 的阶段划分高度重叠，且本地已有 RIA-TV++；**未深挖** |
+| `translation-review` 的 `extract.py` | 面向 ARB/JS i18n 文件格式，与本地 `l10n.py` 场景不同；只采纳方法论 |
+| Android / 后端 / GitHub 的对标 | **不存在技能级对标**，无内容可学 |
