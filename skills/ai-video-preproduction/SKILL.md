@@ -65,6 +65,7 @@ JSON 模板位于 `assets/templates/`，可直接复用：
 |:---|:---|:---|
 | 资产生成 Prompt 模板 | [references/asset-prompt-templates.md](references/asset-prompt-templates.md) | 角色/道具/场景/特效的标准化生成 Prompt 模板 + 已验证踩坑经验 + 质量检查清单 |
 | JSON 字段填写规范 | [references/json-schema-guide.md](references/json-schema-guide.md) | 四个 JSON 模板的逐字段填写说明与示例 |
+| **创作知识总库** | [references/creation-library.md](references/creation-library.md) | **成片全链路知识**（剧本结构/资产拆解/角色设计/场景/道具/分镜/表演/提示词法则 30 条/多人同场/质检/剪辑/调色/声音/广告），前期规划之外的制作知识都在此 |
 
 ## 使用方式
 
@@ -77,12 +78,12 @@ JSON 模板位于 `assets/templates/`，可直接复用：
 - 已有分镜，只需质检 → 加载 05
 - 只需格式转换 → 加载 格式规范模块
 
-### 轻量模式（快速原型适用）
+### 轻量流程（快速原型适用）
 
 适用于快速原型验证、个人非商业创作、单场景短视频（≤30秒）、复用成熟模板等场景。启用后 02 确认矩阵模块跳过完整七部分确认函，仅输出精简确认（5行），核心信息矩阵仅保留高优先级传播点（≤3条）。
 
-**启用方式**：在 02 模块启动时明确选择轻量模式。
-**注意**：资产红线（不可改变项）不得省略；05 质量预检评分标准不变；若出现资产漂移或质量问题须回退至完整模式。详见 [02-confirmation.md 3.4 节](references/02-confirmation.md)。
+**启用方式**：在 02 模块启动时明确选择轻量流程。
+**注意**：资产红线（不可改变项）不得省略；05 质量预检评分标准不变；若出现资产漂移或质量问题须回退至完整流程。详见 [02-confirmation.md 3.4 节](references/02-confirmation.md)。
 
 ### 模块间解耦原则
 - 每个模块只依赖前一模块的标准化输出，不读取内部状态

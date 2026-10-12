@@ -1,6 +1,13 @@
 # 插件运行时数据（meow-memory），不属于指令库内容
 .dsh-meow/
+# AI 会话 / 记忆数据，不属于指令库内容
+.workbuddy-ai/
 # 本次整理的分析过程件（保留在本地作分析档案，不入库）
 work/_*
 work/kb_full_v1.txt
 work/kb_text_v1.txt
+# 大件素材（不入库，避免仓库膨胀）
+*.pptx
+*.jpg
+*.jpeg
+*.png

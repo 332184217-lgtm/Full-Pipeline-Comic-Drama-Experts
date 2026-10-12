@@ -6,6 +6,8 @@
 **输出**：分镜稿（三种格式选一，详见 [cross-format-spec.md](cross-format-spec.md)）
 **下一阶段**：05 质量预检
 
+> **延伸参考**：景别/角度/构图、镜头组接与运镜边界、镜头时长与黄金比例见 [creation-library.md](creation-library.md) 第 9 节；AI 表演与表情动作见第 10 节；多人同场与复杂动作拆解见第 13 节；镜头组接句式与跳切判据见 `cinematic-storyboard-prompt/references/shot-grammar.md`。
+
 ## 核心原则
 
 1. **文案 → 分镜两级转换**：严格遵循，禁止跳过文案直接生成提示词。
