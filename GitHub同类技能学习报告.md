@@ -179,3 +179,43 @@
 | `reading-pipeline` 的 L3/L3.5 概念聚合与跨书综合 | 本地 `cangjie-skill` 是**单本**拆书，跨书部分由 `MBDF-FLV` 那一路覆盖 |
 | `treylom` 的模型版本专属内容（GPT-6 / Opus 5.5 / Gemini 3.1 差异、图像/视频/幻灯片分册） | 版本化太快，且多数与本地技能无关 |
 | `Natural-Writing-Skills` / `Scientific-Writing-Skills` | 本地无对应技能；如需可另建 |
+
+---
+
+# 第四轮（2026-10-12 续3）：把方法论用起来 + 补齐缺口
+
+## 十四、方向①：用升级后的 `skill-vetter` 1.1.0 真跑一遍审查
+
+**动机**：前三轮从 8 个 GitHub 仓库吸收了内容，却**从未审查过来源**——这本身就是一个漏洞。
+
+**产出**：`技能来源审查报告.md`（按 skill-vetter 的四步协议 + 证据门槛 + 严重度纪律）。
+
+| 源技能 | ⭐ | 许可 | 判定 |
+|:--|:-:|:--|:--|
+| `phileiny/h3-storyboard-skill` | 176 | MIT | ✅ 安全（纯 Markdown） |
+| `cloudflare/security-audit-skill` | 28582 | MIT | ✅ 安全（脚本纯 `fs/path/util`） |
+| `treylom/prompt-engineering-skills` | 184 | NOASSERTION | ⚠️ 文档安全；**hook 需知悉**（deny-only 的 `PreToolUse:Bash` 钩子，全局拦截） |
+| `noahnan-max/reading-pipeline` | 6 | MIT | ✅ 安全（会调 `docling/pandoc/pdftotext`） |
+| `yevgavrikov/claude-skill-translation-review` | 1 | MIT | ✅ 安全（`extract.py` 纯 stdlib，零危险模式） |
+| `LRJ347/multi-book-distillation-framework` | 0 | MIT | ⚠️ 根目录文档安全；**`plugins/` 中风险**（`fs.rmSync(recursive)` + 符号链接到 `DSH_CHECKOUT`） |
+| `aicontentskills/ai-video-storyboard-skill` | 64 | **无** | ✅ 内容安全（无许可 → 只取通用做法，不复制原文） |
+| `macrochen/video-storyboard-skill` | 2 | **无** | ⚠️ **指令层要求执行 shell**（`run_shell_command`+`pbcopy`，强绑 macOS）→ 未采纳 |
+
+**结论**：8 个来源**均未发现**外传数据、凭证索取、读取 `~/.ssh`/`MEMORY.md`、混淆代码、提权。两处需注意的部分（treylom 的 `hooks/`、MBDF 的 `plugins/`）**我们都没有采纳** → 无暴露。
+
+**两条新的长期约定**：
+1. 只从开源技能取**文档与根目录方法**，不取 `plugins/`、`hooks/`、`scripts/` 等**可执行子树**——除非单独审查。
+2. **采纳前先查 LICENSE**；无许可的仓库只取"通用做法"，不复制原文。
+
+## 十五、方向②：新建写作技能（补齐缺口）
+
+**动机**：本地 12 个技能里**没有"写作"技能**，而检索显示这类技能在 GitHub 上很成熟。
+
+**学自**：`White-Wolf-dv/Natural-Writing-Skills-Claude`（⭐9，基于维基百科"AI 写作迹象"社区指南；8 种语言，**无中文**）与 `SFETNI/Scientific-Writing-Skills`（⭐7，`ANTI_AI_WRITING_STYLE.md` 6 类词表）。
+
+**产出**：🆕 `~/.workbuddy-ai/skills/natural-writing/`
+- `SKILL.md` — 九类 AI 味模式（空洞形容 / 重复总结 / 僵化结构 / 滥用列表 / 模糊归因 / "不是X而是Y" / 过渡词过载 / 无端拔高 / 残留聊天腔）+ **语域混搭**（书卷气+口语）+ 句长变化 + 12 项自检 + 边界（不用于欺骗性规避检测、不故意引入错误）
+- `references/ai-tells-zh.md` — **中文 AI 味词表**（8 类，逐条给替代写法 + 改前改后对照）← 上游**没有中文版**，这是本地新增
+- `references/ai-tells-en.md` — 英文 AI 味词表（6 类）
+
+**本地技能数：12 → 13。**
