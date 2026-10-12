@@ -138,3 +138,44 @@
 | `reading-pipeline` 的 5 层流水线 | 与 cangjie 的阶段划分高度重叠，且本地已有 RIA-TV++；**未深挖** |
 | `translation-review` 的 `extract.py` | 面向 ARB/JS i18n 文件格式，与本地 `l10n.py` 场景不同；只采纳方法论 |
 | Android / 后端 / GitHub 的对标 | **不存在技能级对标**，无内容可学 |
+
+---
+
+# 第三轮（2026-10-12 续2）：拆书深挖 / 提示词工程
+
+## 十一、本轮检索到的同类
+
+| 仓库 | ⭐ | 对标本地 | 精读结论 |
+|:--|:-:|:--|:--|
+| **`noahnan-max/reading-pipeline`** | 6 | `cangjie-skill` | 5 层拆书流水线（L0 抽取 → L1 RQ 匹配 → L2 单书 → L3 概念聚合 → L3.5 跨书综合 → L4 skill）+ 10 条硬规则 + 质量红线。**RQ 门槛、差异化价值、5 类合并标签、别名纪律**是本地缺的 |
+| **`treylom/prompt-engineering-skills`** | 184 | `prompt-engineering-expert` | 韩文，覆盖模型专属策略 / 图像视频 / 研究事实核查 / 幻灯片 / **专家域启动** / **Context Engineering**。模型版本专属部分剔除后，**"专家直接指名"与"单词 5 角色"**可迁移 |
+| `White-Wolf-dv/Natural-Writing-Skills-Claude` | 9 | — | 让 AI 文字读起来像人写的。**本地无对应写作技能**，未采纳 |
+| `SFETNI/Scientific-Writing-Skills` | 7 | — | 学术手稿人机协同质检。本地无对应技能，未采纳 |
+| Android / 后端 / 视频生成 | — | — | 仍未找到技能级对标 |
+
+## 十二、本轮学到的 + 已落地
+
+**`cangjie-skill`（1.1.0 → 1.2.0）** — 学自 `reading-pipeline`
+- **RQ 门槛**：开拆前先定"这本书要回答什么问题"，**没有聚焦问题就不开拆**（无目的阅读是最常见的失败模式）。
+- **差异化价值**：同领域已拆过书时，做正面对比（这本多给了什么）；**禁止"经典/全面/深刻"这类空话**。
+- **建新前先搜 + 5 类合并标签**：命中已有 skill 就**合并而非分叉**，用 `SUPPORTS / REFINES / CONTRADICTS / NEW-子面向 / NEW-新概念` 标注本次贡献；`CONTRADICTS` 触发人工复核，不得静默覆盖。
+- **别名纪律**：每个概念补齐中英别名——**每一次别名遗漏都是未来的一次分叉**。
+- **质量红线 +2**：必须有非空边界段（空边界 = 书摘不是方法论）；必须有差异化价值说明。
+- **调用惯例 +1**：不转述引用（转述引入漂移）。
+
+**`prompt-engineering-expert`** — 学自 `treylom/prompt-engineering-skills`
+- 🆕 `docs/PROMPT-CRAFT.md`：
+  - **单词的 5 种角色**（范围指定 / 目的固定 / 格式强制 / 错误禁止 / 行为指定）+ 逐条自检模板
+  - **6 个禁词**（你看着办 / 干净点 / 大概 / 详细点 / 完美地 / 适量）→ **核心：不要修形容词，要加条件**
+  - **专家直接指名**：MoE 路由信号 = 专家名 + 专业术语 + 框架名；在 `<role>` 里**设定为专家本人**（而非"精通 X 的专家"），附 5 个领域的 role 示例
+  - **质量收敛循环**：一次成型是最贵的习惯；只改导致失败的那一处
+- SKILL.md 与 GUIDE.md 已接入该文档。
+
+## 十三、本轮未采纳
+
+| 项 | 原因 |
+|:--|:--|
+| `reading-pipeline` 的 `config.yaml` / vault 路径 / Obsidian 指针卡 / 季度重蒸馏 | 绑定其自建知识库结构，与本地"单本拆书产出 skill 包"的形态不同；只采纳方法论 |
+| `reading-pipeline` 的 L3/L3.5 概念聚合与跨书综合 | 本地 `cangjie-skill` 是**单本**拆书，跨书部分由 `MBDF-FLV` 那一路覆盖 |
+| `treylom` 的模型版本专属内容（GPT-6 / Opus 5.5 / Gemini 3.1 差异、图像/视频/幻灯片分册） | 版本化太快，且多数与本地技能无关 |
+| `Natural-Writing-Skills` / `Scientific-Writing-Skills` | 本地无对应技能；如需可另建 |
