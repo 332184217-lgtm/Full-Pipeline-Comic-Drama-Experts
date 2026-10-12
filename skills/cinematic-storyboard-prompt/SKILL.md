@@ -30,6 +30,7 @@ agent_created: true
    - 虚：运镜不可执行、光影缺失、情绪没落点
    - 缺：无情绪曲线、无转场设计、无贯穿元素、无声音设计
 3. **逐镜改写**：按 `references/shot-language.md` 重写景别/运镜/构图/光影/情绪/衔接；按 `references/shot-grammar.md` 优化**镜头组接与衔接**（整场用哪种组接句式、人物怎么出场、对话/冲突怎么切、群戏走轴线、怎么不跳切）；按 `references/script-to-shot.md` 把文字翻译成可见画面（心理→动作、晚进早出、情绪曲线）。
+3.5. **过一遍生成端限制**：对照 `references/rendering-rules.md` 过滤——构图是否先定？一镜是否塞了太多表情节拍？有没有拍"接触/碰撞/液体量"？尺寸是不是写了分数？景别够不够近？多人是不是挤在同框演戏？
 4. **重写提示词**：按 `references/prompt-recipes.md` 套对应配方（故事板规划图 / 宫格分镜 JSON / 图生视频 / 人物三视图 / 场景四视图）。
 5. **输出**：优化后的分镜表 + 提示词 + 「改了什么、为什么」的改动说明；保留用户原始信息（台词逐字不改）。
 
@@ -58,6 +59,7 @@ agent_created: true
 | `references/cinematic-checklist.md` | 电影感诊断清单（平/虚/缺 判据 + 逐项改写动作） |
 | `references/shot-language.md` | 景别·运镜·视角·构图·转场·声音的可执行写法与术语表 |
 | `references/shot-grammar.md` | 镜头语法：景别组接五式、景别递进四法、人物出场三式、对话/冲突镜头序列、群戏轴线、跳切判据与检查清单 |
+| `references/rendering-rules.md` | **生成端实证规则**（模型做不到什么）：构图优先、一镜一拍、不拍碰撞、尺寸讲裁切关系、机位优先于表情、空间靠图定、多人同框只交代关系——改写前先过一遍 |
 | `references/script-to-shot.md` | 文案→分镜转换：视觉转化词典、晚进早出、冲突评级、情绪钩子 |
 | `references/prompt-recipes.md` | 各类提示词配方（故事板规划图 / 宫格分镜 JSON / 图生视频 / 三视图 / 四视图） |
 
