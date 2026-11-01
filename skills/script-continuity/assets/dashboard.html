@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剧本一致性看板</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --line:#e3e7ee; --line2:#eef1f5;
+  --ink:#111823; --ink2:#48536b; --muted:#8b95a8;
+  --brand:#0e5d76; --brand-2:#127a94; --brand-soft:#e7f1f4;
+  --red:#c62f24; --red-soft:#fdecea; --amber:#9a5a06; --amber-soft:#fdf4e5;
+  --green:#166534; --green-soft:#e8f5ec;
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  font-size:13px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 64px}
+
+
+/* ---------- header ---------- */
+header{padding:30px 0 0}
+.hd-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
+.sub{color:var(--muted);font-size:12.5px;margin-top:5px;letter-spacing:.2px}
+.stats{display:flex;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.stat{padding:10px 18px;text-align:center;border-right:1px solid var(--line);min-width:88px}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-size:19px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted);letter-spacing:.3px}
+.stat.hot b{color:var(--red)}
+
+.notice{
+  margin-top:16px;background:var(--amber-soft);border:1px solid #f0dcbb;
+  color:var(--amber);padding:9px 14px;border-radius:8px;font-size:12.5px;
+}
+.notice b{font-weight:700}
+
+/* ---------- tabs ---------- */
+nav.tabs{display:flex;gap:2px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+nav.tabs button{
+  background:none;border:none;padding:10px 16px;font-size:13px;font-family:inherit;
+  color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:color .15s,border-color .15s;
+}
+nav.tabs button:hover{color:var(--ink2)}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:700}
+
+.view{display:none;padding-top:20px}
+.view.on{display:block}
+
+/* ---------- 分集视图 ---------- */
+.ep-layout{display:grid;grid-template-columns:212px 1fr;gap:18px;align-items:start}
+.ep-list{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  max-height:640px;overflow-y:auto;padding:6px;
+}
+.ep-item{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer;
+  transition:background .12s;
+}
+.ep-item:hover{background:#f6f8fa}
+.ep-item.on{background:var(--brand-soft)}
+.ep-item.on .ep-no{color:var(--brand);font-weight:700}
+.ep-no{font-size:11.5px;color:var(--muted);width:34px;flex:none;font-variant-numeric:tabular-nums}
+.ep-ti{font-size:12.5px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+.dot.w{background:#e0a52e}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.ep-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.ep-head h2{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.ep-badge{font-size:11px;background:var(--brand-soft);color:var(--brand);padding:2px 9px;border-radius:20px;font-weight:700}
+.ep-meta{font-size:12px;color:var(--muted);margin-left:auto}
+.hook{margin-top:12px;font-size:12.5px;color:var(--ink2);background:#fafbfc;border-left:3px solid var(--brand-2);padding:8px 12px;border-radius:0 6px 6px 0}
+.hook b{color:var(--ink);font-weight:700}
+
+.sec-label{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin:20px 0 10px;font-weight:700}
+.scene-row{display:flex;gap:8px;flex-wrap:wrap}
+.scene-pill{
+  border:1px solid var(--line);border-radius:7px;padding:7px 12px;background:#fbfcfd;font-size:12px;
+}
+.scene-pill b{font-weight:700}
+.scene-pill em{font-style:normal;color:var(--muted);margin-left:6px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.chr{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.chr.changed{border-color:#e9b8b3;box-shadow:0 0 0 3px var(--red-soft)}
+.chr-hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f8fafb;border-bottom:1px solid var(--line2)}
+.chr-hd .nm{font-weight:700;font-size:14px}
+.chr-hd .rl{font-size:10.5px;color:var(--muted);border:1px solid var(--line);padding:0 6px;border-radius:20px}
+.chr-hd .cid{
+  margin-left:auto;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;
+  font-variant-numeric:tabular-nums;letter-spacing:.4px;
+}
+.fld{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 14px;border-bottom:1px solid #f4f6f8;font-size:12.5px}
+.fld:last-child{border-bottom:none}
+.fld .k{color:var(--muted);font-size:11.5px;padding-top:1px}
+.fld .v{color:var(--ink);word-break:break-word}
+.fld.hit{background:var(--red-soft)}
+.fld.hit .k{color:var(--red);font-weight:700}
+.tag{
+  display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:#eef1f5;
+  color:var(--ink2);margin:0 4px 4px 0;border:1px solid #e3e7ee;
+}
+.note-row{padding:9px 14px;background:#fafbfc;font-size:12px;color:var(--ink2);border-top:1px solid var(--line2)}
+.note-row b{color:var(--amber);font-size:10.5px;letter-spacing:.5px;margin-right:5px}
+
+.ep-change{margin-top:16px}
+.chg-line{
+  display:grid;grid-template-columns:78px 84px 1fr;gap:10px;align-items:start;
+  padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px;
+}
+.chg-line:last-child{border-bottom:none}
+.chg-line .k{font-size:11px;padding:1px 7px;border-radius:4px;text-align:center;font-weight:700}
+.k.high{background:var(--red-soft);color:var(--red)}
+.k.warn{background:var(--amber-soft);color:var(--amber)}
+.k.info{background:var(--brand-soft);color:var(--brand)}
+.arrow{color:var(--muted);margin:0 5px}
+
+
+/* ---------- 角色建档 ---------- */
+.roster{margin-top:22px}
+.roster-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.roster-hd h2{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.roster-hd .tip{font-size:11.5px;color:var(--muted)}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(356px,1fr));gap:11px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;overflow:hidden}
+.rcard.first{border-color:#bcd6df}
+.rc-side{width:64px;flex:none;background:#f2f7f9;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0}
+.rcard.first .rc-side{background:var(--brand-soft)}
+.rc-side b{font-size:15.5px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:-.4px;line-height:1.2}
+.rc-side span{font-size:9.5px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
+.rc-body{flex:1;padding:8px 12px 9px;min-width:0}
+.rc-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.rc-name{font-weight:700;font-size:13.5px}
+.rc-role{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:0 5px;border-radius:20px;flex:none}
+.rc-stat{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.rc-cost{display:flex;flex-direction:column;gap:3px}
+.rc-c{display:flex;align-items:center;gap:6px;font-size:11px;min-width:0}
+.rc-c .tier{flex:none;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:3px;line-height:1.5}
+.rc-c .tier.p{background:var(--brand);color:#fff}
+.rc-c .tier.v{background:#eef1f5;color:#5a6577;border:1px solid #e1e6ec}
+.rc-c .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.rc-c .sp{flex:none;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.rc-none{font-size:11px;color:var(--muted)}
+details.extras{margin-top:12px}
+details.extras summary{cursor:pointer;font-size:11.5px;color:var(--muted);padding:6px 2px;user-select:none}
+details.extras summary::-webkit-details-marker{display:none}
+details.extras summary::before{content:'▸ ';}
+details.extras[open] summary::before{content:'▾ '}
+details.extras summary:hover{color:var(--ink2)}
+/* ---------- 时间轴 ---------- */
+.tl-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+table.tl{border-collapse:separate;border-spacing:0;font-size:11.5px;width:100%}
+table.tl th,table.tl td{border-bottom:1px solid var(--line2);border-right:1px solid #f4f6f8;padding:0}
+table.tl thead th{
+  background:#f8fafb;font-size:10.5px;color:var(--muted);font-weight:700;height:30px;
+  position:sticky;top:0;z-index:3;text-align:center;
+}
+table.tl .colname{
+  position:sticky;left:0;z-index:2;background:#fff;min-width:132px;width:132px;
+  text-align:left;padding:6px 12px;font-size:12px;border-right:1px solid var(--line);
+}
+table.tl thead .colname{z-index:4;background:#f8fafb}
+tr.grp td.colname{background:#fbfcfd;font-weight:700}
+tr.grp.row-costume .colname{border-left:3px solid var(--brand)}
+tr.grp.row-skill .colname{border-left:3px solid #7c5cbf}
+tr.grp.row-cond .colname{border-left:3px solid #c77a1a}
+tr.role-first td.colname{font-weight:700}
+tr.role-first{background:#fcfdfe}
+.cell{
+  height:30px;text-align:center;font-size:10.5px;color:var(--ink2);
+  padding:0 3px;overflow:hidden;white-space:nowrap;
+}
+.cell.pad{background:#fff}
+.cell .chip{
+  display:block;border-radius:4px;padding:2px 5px;font-weight:700;font-variant-numeric:tabular-nums;
+  letter-spacing:.2px;
+}
+.cell.empty{color:#cfd6e0}
+.tl-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--muted)}
+.tl-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dimtag{color:var(--muted);font-size:11px;font-weight:400}
+
+/* ---------- 变更点 ---------- */
+.filters{display:flex;gap:8px;margin-bottom:14px}
+.filters button{
+  font-family:inherit;font-size:12px;padding:6px 14px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);
+}
+.filters button.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.chg-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+.chg-gh{padding:10px 16px;background:#f8fafb;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:10px}
+.chg-gh b{font-size:13px}
+.chg-gh span{font-size:11.5px;color:var(--muted)}
+.chg-i{display:grid;grid-template-columns:6px 74px 86px 1fr;gap:0;border-bottom:1px solid #f4f6f8;font-size:12.5px}
+.chg-i:last-child{border-bottom:none}
+.chg-i .bar{background:var(--line)}
+.chg-i.high .bar{background:var(--red)}
+.chg-i.warn .bar{background:#e0a52e}
+.chg-i.info .bar{background:var(--brand-2)}
+.chg-i .body{grid-column:2/5;padding:10px 14px}
+.chg-i .row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.chg-i .kind{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:4px}
+.chg-i .tgt{font-weight:700}
+.chg-i .delta{font-size:12px;color:var(--ink2)}
+.chg-i .dt{font-size:11.5px;color:var(--muted);margin-top:3px}
+details.minor summary{
+  list-style:none;cursor:pointer;padding:9px 16px;font-size:11.5px;color:var(--muted);
+  background:#fbfcfd;border-top:1px dashed var(--line);user-select:none;
+}
+details.minor summary::-webkit-details-marker{display:none}
+details.minor summary::before{content:'▸ ';display:inline-block;color:var(--muted)}
+details.minor[open] summary::before{content:'▾ '}
+details.minor summary:hover{background:#f4f7f9;color:var(--ink2)}
+details.minor[open] summary{border-bottom:1px solid var(--line2)}
+
+/* ---------- 交接带 ---------- */
+.handoff-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px}
+.handoff-ctrl label{font-size:12.5px;color:var(--ink2)}
+.handoff-ctrl input{
+  width:76px;font-family:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);
+  border-radius:7px;font-variant-numeric:tabular-nums;text-align:center;
+}
+.handoff-ctrl button, .copy-btn{
+  font-family:inherit;font-size:12.5px;padding:7px 18px;border-radius:7px;cursor:pointer;
+  background:var(--brand);color:#fff;border:1px solid var(--brand);font-weight:700;
+}
+.handoff-ctrl button:hover{background:var(--brand-2)}
+.copy-btn{background:#fff;color:var(--ink2);border-color:var(--line);font-weight:400}
+.copy-btn:hover{background:#f6f8fa}
+pre.brief{
+  background:#0f1720;color:#dbe4ee;border-radius:var(--radius);padding:20px 22px;
+  font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:12.5px;line-height:1.85;
+  white-space:pre-wrap;word-break:break-word;margin-top:14px;
+}
+pre.brief .h{color:#7dd3fc;font-weight:700}
+pre.brief .r{color:#fca5a5}
+pre.brief .y{color:#fcd34d}
+pre.brief .g{color:#86efac}
+.empty-tip{color:var(--muted);font-size:13px;padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="hd-top">
+    <div>
+      <h1 id="drama"></h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div id="notice"></div>
+</header>
+
+
+<section class="roster">
+  <div class="roster-hd">
+    <h2>角色建档</h2>
+    <span class="tip">首次正式出镜集（做身份名牌看左边这一列）· 出场规模 · 造型套数与编号</span>
+  </div>
+  <div class="roster-grid" id="rosterGrid"></div>
+  <div id="rosterExtra"></div>
+</section>
+<nav class="tabs">
+  <button data-v="episodes" class="on">分集视图</button>
+  <button data-v="timeline">造型时间轴</button>
+  <button data-v="changes">变更点</button>
+  <button data-v="handoff">交接单</button>
+</nav>
+
+<!-- ============ 分集视图 ============ -->
+<section class="view on" id="v-episodes">
+  <div class="ep-layout">
+    <div class="ep-list" id="epList"></div>
+    <div id="epDetail"></div>
+  </div>
+</section>
+
+<!-- ============ 时间轴 ============ -->
+<section class="view" id="v-timeline">
+  <div class="tl-scroll"><table class="tl" id="tlTable"></table></div>
+  <div class="tl-legend" id="tlLegend"></div>
+</section>
+
+<!-- ============ 变更点 ============ -->
+<section class="view" id="v-changes">
+  <div class="filters" id="chgFilters">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="high">必看</button>
+    <button data-f="warn">注意</button>
+    <button data-f="info">信息</button>
+  </div>
+  <div id="chgList"></div>
+</section>
+
+<!-- ============ 交接单 ============ -->
+<section class="view" id="v-handoff">
+  <div class="handoff-ctrl">
+    <label>我从第</label>
+    <input type="number" id="startEp" min="1" value="1" class="num">
+    <label>集开始做</label>
+    <button onclick="genBrief()">生成交接单</button>
+    <button class="copy-btn" onclick="copyBrief()">复制全文</button>
+  </div>
+  <pre class="brief" id="briefBox">选择起始集后点「生成交接单」。交接单会告诉你：开机时的状态是什么、哪些变化是别人做的、本集你要亲手切什么。</pre>
+</section>
+
+</div>
+
+<script>
+const D = __PAYLOAD__;
+
+/* ---------- 工具 ---------- */
+/* 配色按角色分配色相，同一角色的不同造型用明度区分，
+   这样时间轴上一整行是一个色系，换装点一眼能看出断档。 */
+const HUES = [199, 26, 285, 148, 342, 218, 78, 172];
+function colorFor(name, id){
+  const names = Object.keys(D.characters_meta);
+  const i = names.indexOf(name);
+  const h = HUES[(i < 0 ? 0 : i) % HUES.length];
+  const vars = D.assets.filter(a=>a.character===name).map(a=>a.costume_id);
+  const vi = Math.max(0, vars.indexOf(id));
+  const l = Math.max(20, 44 - vi*9), s = Math.max(30, 52 - vi*5);
+  return `hsl(${h} ${s}% ${l}%)`;
+}
+const SEV_LABEL = {high:'必看', warn:'注意', info:'信息'};
+const ROMAN = n => 'E'+String(n).padStart(2,'0');
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 索引 ---------- */
+const epIndex = {};
+D.episodes.forEach(e => epIndex[e.ep] = e);
+const epNos = D.episodes.map(e => e.ep).sort((a,b)=>a-b);
+const changesByEp = {};
+D.changes.forEach(c => (changesByEp[c.ep] = changesByEp[c.ep] || []).push(c));
+
+function highCount(ep){ return (changesByEp[ep]||[]).filter(c=>c.severity==='high').length; }
+function warnCount(ep){ return (changesByEp[ep]||[]).filter(c=>c.severity==='warn').length; }
+function changesForRole(ep, name){
+  return (changesByEp[ep]||[]).filter(c=>c.target===name);
+}
+
+/* ---------- 造型编号解析 ---------- */
+function parseTier(cid){
+  const m = /^(?:[A-Za-z0-9]+-)?(原体|变体)[（(](.+?)[）)]\s*$/.exec(cid || '');
+  return m ? [m[1], m[2]] : ['', cid || ''];
+}
+function tierOf(cid){ return parseTier(cid)[0] || '—'; }
+
+/* ---------- 角色建档 ---------- */
+function renderRoster(){
+  const isExtra = r => !r.role || /龙套|群演/.test(r.role);
+  const main = (D.roster || []).filter(r => !isExtra(r));
+  const extra = (D.roster || []).filter(isExtra);
+
+  const card = r => {
+    const costs = r.costumes.map(c => `
+      <div class="rc-c">
+        <span class="tier ${c.tier === '原体' ? 'p' : 'v'}">${esc(c.tier || '?')}</span>
+        <span class="nm" title="${esc(c.id)}">${esc(c.id)}</span>
+        <span class="sp">${esc(c.span)}</span>
+      </div>`).join('') || '<span class="rc-none">造型未定</span>';
+    const voice = (r.voice_only && r.voice_only.length)
+      ? `<span style="font-size:10px;color:var(--amber)">另有 ${r.voice_only.length} 集仅声音</span>` : '';
+    return `<div class="rcard ${r.first_label === 'E01' ? 'first' : ''}">
+      <div class="rc-side"><b>${r.first_label}</b><span>首次出镜</span></div>
+      <div class="rc-body">
+        <div class="rc-top">
+          <span class="rc-name">${esc(r.name)}</span>
+          <span class="rc-role">${esc(r.role || '—')}</span>
+          <span class="rc-stat">${r.appear_count} 集 · ${r.costume_count} 套</span>
+        </div>
+        <div class="rc-cost">${costs}</div>
+        ${voice}
+      </div>
+    </div>`;
+  };
+
+  document.getElementById('rosterGrid').innerHTML = main.map(card).join('');
+  document.getElementById('rosterExtra').innerHTML = extra.length
+    ? `<details class="extras"><summary>其余 ${extra.length} 个群演 / 龙套角色（同样标了首次出镜集）</summary>
+         <div class="roster-grid" style="margin-top:10px">${extra.map(card).join('')}</div></details>`
+    : '';
+}
+/* ---------- header ---------- */
+document.getElementById('drama').textContent = D.drama;
+document.getElementById('subtitle').textContent =
+  `${D.genre}　·　已分析 ${D.analyzed_episodes} 集　·　共 ${D.total_episodes} 集`;
+const highTotal = D.changes.filter(c=>c.severity==='high').length;
+document.getElementById('stats').innerHTML = `
+  <div class="stat"><b>${D.analyzed_episodes}</b><span>已分析集数</span></div>
+  <div class="stat"><b>${Object.keys(D.characters_meta).length}</b><span>出场角色</span></div>
+  <div class="stat"><b>${D.assets.length}</b><span>造型资产</span></div>
+  <div class="stat hot"><b>${highTotal}</b><span>必看变更</span></div>`;
+if(D.analyzed_episodes < D.total_episodes){
+  document.getElementById('notice').innerHTML =
+    `<div class="notice">已抽取 <b>${D.analyzed_episodes}</b> / <b>${D.total_episodes}</b> 集。剩余集数按 references/schema.md 补齐进 episodes.json 后重跑 build.py，变更点会全量重算。</div>`;
+}
+
+/* ---------- 分集列表 ---------- */
+let curEp = epNos[0];
+function renderEpList(){
+  document.getElementById('epList').innerHTML = D.episodes.map(e=>{
+    const h = highCount(e.ep), w = warnCount(e.ep);
+    return `<div class="ep-item ${e.ep===curEp?'on':''}" onclick="showEp(${e.ep})">
+      <span class="ep-no num">${ROMAN(e.ep)}</span>
+      <span class="ep-ti">${esc(e.title)}</span>
+      ${h?`<span class="dot" title="${h} 项必看变更"></span>`:(w?`<span class="dot w"></span>`:'')}
+    </div>`;
+  }).join('');
+}
+
+function showEp(ep){
+  curEp = ep;
+  renderEpList();
+  const e = epIndex[ep];
+  if(!e) return;
+  const meta = D.characters_meta;
+  const cards = e.characters.map(c=>{
+    const hits = changesForRole(ep, c.name);
+    /* 只有必看/注意级别才点亮字段，信息级（场景进出、小道具）不算变化 */
+    const majorHits = hits.filter(h=>h.severity!=='info');
+    const hitKinds = new Set(majorHits.map(h=>h.kind));
+    const isChanged = majorHits.length>0;
+    const f = (k, v, kinds) => {
+      const bad = kinds.some(x=>hitKinds.has(x));
+      return `<div class="fld ${bad?'hit':''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+    };
+    const col = colorFor(c.name, c.costume_id);
+    return `<div class="chr ${isChanged?'changed':''}">
+      <div class="chr-hd">
+        <span class="nm">${esc(c.name)}</span>
+        <span class="rl">${esc((meta[c.name]||{}).role||'')}</span>
+        ${(c.presence||'画面')==='声音'
+          ? '<span class="rl" style="color:#9a5a06;border-color:#f0dcbb;background:#fdf4e5">仅声音</span>'
+          : ''}
+        <span class="cid" style="color:${col};background:${col}14">${esc(tierOf(c.costume_id))}</span>
+      </div>
+      ${f('造型', `<b style="font-weight:700">${esc(c.costume_id)}</b><div style="color:var(--ink2);margin-top:2px;font-size:12px">${esc(c.costume)}</div>`, ['服装','服装细节'])}
+      ${f('发型', esc(c.hair||'—'), ['发型'])}
+      ${f('技能', esc(c.skill||'—'), ['技能'])}
+      ${f('状态', esc(c.condition||'—'), ['状态'])}
+      ${f('道具', (c.props||[]).map(p=>`<span class="tag">${esc(p)}</span>`).join('')||'—', ['道具'])}
+      ${c.note?`<div class="note-row"><b>锁定</b>${esc(c.note)}</div>`:''}
+    </div>`;
+  }).join('');
+
+  const chgLines = (changesByEp[ep]||[]).filter(c=>c.severity!=='info').map(c=>
+    `<div class="chg-line">
+      <div class="k ${c.severity}">${SEV_LABEL[c.severity]}</div>
+      <div style="font-size:11.5px;color:var(--muted)">${esc(c.kind)}</div>
+      <div><b>${esc(c.target)}</b><span class="arrow">→</span>${esc(c.frm)}<span class="arrow">⇒</span>${esc(c.to)}
+        <div style="color:var(--muted);font-size:11.5px">${esc(c.detail)}</div></div>
+    </div>`).join('');
+
+  document.getElementById('epDetail').innerHTML = `<div class="panel">
+    <div class="ep-head">
+      <span class="ep-badge num">${ROMAN(e.ep)}</span>
+      <h2>${esc(e.title)}</h2>
+      <span class="ep-meta">${e.duration_sec||'—'} 秒</span>
+    </div>
+    ${e.hook?`<div class="hook"><b>结尾钩子</b>　${esc(e.hook)}</div>`:''}
+    <div class="sec-label">场景</div>
+    <div class="scene-row">${(e.scenes||[]).map(s=>
+      `<div class="scene-pill" title="${esc(s.light||'')}"><b>${esc(s.location)}</b><em>${esc(s.time||'')} · ${esc(s.state||'')}</em></div>`).join('')}</div>
+    <div class="sec-label">出场角色 · 逐项锁定</div>
+    <div class="cards">${cards}</div>
+    ${chgLines?`<div class="sec-label">本集状态切换</div><div class="ep-change">${chgLines}</div>`:''}
+  </div>`;
+}
+
+/* ---------- 时间轴 ---------- */
+function renderTimeline(){
+  const roles = Object.keys(D.characters_meta).filter(n=>D.episodes.some(e=>e.characters.some(c=>c.name===n)));
+  const rows = {costume:'造型', skill:'技能', cond:'状态'};
+  let head = '<thead><tr><th class="colname">角色 / 维度</th>' +
+    epNos.map(n=>`<th class="num" style="min-width:56px">${ROMAN(n)}</th>`).join('') + '</tr></thead>';
+
+  let body = '';
+  roles.forEach(rn=>{
+    ['costume','skill','cond'].forEach((dim,i)=>{
+      let tds = '';
+      epNos.forEach(n=>{
+        const e = epIndex[n];
+        const c = e.characters.find(x=>x.name===rn);
+        if(!c){ tds += `<td class="cell empty">—</td>`; return; }
+        if(dim==='costume'){
+          const col = colorFor(rn, c.costume_id);
+          const hit = changesForRole(n, rn).some(h=>h.kind==='服装');
+          const [tier, cname] = parseTier(c.costume_id);
+          const isP = tier === '原体';
+          const label = isP ? '原体' : (cname || '变体').slice(0, 4);
+          const edge = isP ? `box-shadow:inset 0 0 0 1.5px ${col};` : '';
+          tds += `<td class="cell" title="${esc(c.costume_id)}　${esc(c.costume)}${hit ? '　【本集换装】' : ''}">
+            <span class="chip" style="color:${col};background:${col}${isP ? '24' : '10'};${edge}${hit?'outline:1.5px solid #c62f24':''}">${esc(label)}</span></td>`;
+        } else if(dim==='skill'){
+          tds += `<td class="cell" title="${esc(c.skill)}">${esc((c.skill||'').slice(0,6))}</td>`;
+        } else {
+          tds += `<td class="cell" title="${esc(c.condition)}">${esc((c.condition||'').slice(0,6))}</td>`;
+        }
+      });
+      body += `<tr class="grp row-${dim} ${i===0?'role-first':''}">
+        <td class="colname">${i===0
+          ? `<b>${esc(rn)}</b> <span class="dimtag">造型</span>`
+          : `<span class="dimtag">${rows[dim]}</span>`}</td>${tds}</tr>`;
+    });
+  });
+  document.getElementById('tlTable').innerHTML = head + '<tbody>' + body + '</tbody>';
+
+  const ids = [...new Set(D.assets.map(a=>a.costume_id))];
+  document.getElementById('tlLegend').innerHTML =
+    '<span style="font-weight:700;color:var(--ink2)">造型编号：</span>' +
+    D.assets.map(a=>`<span><i style="background:${colorFor(a.costume_id)}"></i>${esc(a.character)} ${esc(a.costume_id)}（${esc(a.span)}）</span>`).join('');
+}
+
+/* ---------- 变更点 ---------- */
+let chgFilter = 'all';
+function renderChanges(){
+  const list = D.changes.filter(c=>chgFilter==='all'||c.severity===chgFilter);
+  const byEp = {};
+  list.forEach(c => (byEp[c.ep] = byEp[c.ep] || []).push(c));
+  const order = {high:0,warn:1,info:2};
+  const keys = Object.keys(byEp).map(Number).sort((a,b)=>a-b);
+  if(!keys.length){ document.getElementById('chgList').innerHTML = '<div class="empty-tip">该级别下没有变更点。</div>'; return; }
+  document.getElementById('chgList').innerHTML = keys.map(ep=>{
+    const e = epIndex[ep] || {title:''};
+    const sorted = byEp[ep].sort((a,b)=>order[a.severity]-order[b.severity]);
+    const major = sorted.filter(c=>c.severity!=='info');
+    const minor = sorted.filter(c=>c.severity==='info');
+    const item = c => `<div class="chg-i ${c.severity}">
+        <div class="bar"></div>
+        <div class="body">
+          <div class="row1">
+            <span class="kind k ${c.severity}">${esc(c.kind)}</span>
+            <span class="tgt">${esc(c.target)}</span>
+            <span class="delta">${esc(c.frm)} <span class="arrow">⇒</span> ${esc(c.to)}</span>
+          </div>
+          <div class="dt">${esc(c.detail)}</div>
+        </div>
+      </div>`;
+    const items = major.map(item).join('') +
+      (minor.length
+        ? `<details class="minor"><summary>另有 ${minor.length} 项常规记录（场景进出、随身小物变化）</summary>${minor.map(item).join('')}</details>`
+        : '');
+    return `<div class="chg-group">
+      <div class="chg-gh"><b class="num">${ROMAN(ep)}</b><b>${esc(e.title)}</b>
+        <span>${major.length ? major.length+' 项需处理' : '无状态切换'}${minor.length?` · ${minor.length} 项常规`:''}</span></div>${items}</div>`;
+  }).join('');
+}
+
+/* ---------- 交接单 ---------- */
+function genBrief(){
+  const start = Math.max(1, Math.min(D.total_episodes, parseInt(document.getElementById('startEp').value)||1));
+  const e = epIndex[start];
+  if(!e){
+    document.getElementById('briefBox').textContent =
+      `第 ${start} 集尚未分析。当前只处理到第 ${D.analyzed_episodes} 集，把完整剧本导入后重跑构建脚本。`;
+    window.__briefRaw = '';
+    return;
+  }
+  const L = [];
+  L.push(`《${D.drama}》 第 ${start} 集 接手交接单`);
+  L.push('='.repeat(52));
+  L.push('');
+  L.push('【一】你的起点状态 —— 开机前必须逐项确认，不要按第1集的印象做');
+  L.push('');
+  e.characters.forEach(c=>{
+    const asset = D.assets.find(a=>a.character===c.name && a.costume_id===c.costume_id);
+    let cont = '';
+    if(asset && asset.ep_count>1){
+      const snd = (asset.sound_eps||[]);
+      cont = `（自 E${String(asset.first_ep).padStart(2,'0')} 起沿用，共 ${asset.ep_count} 集`
+           + (snd.length ? `；其中 ${snd.map(x=>ROMAN(x)).join('、')} 仅声音出场，不用做妆造` : '')
+           + '）';
+    }
+    L.push(`  ${c.name}  ${c.costume_id}  ${c.costume}${cont}`);
+    L.push(`      发型  ${c.hair||'—'}`);
+    L.push(`      技能  ${c.skill||'—'}`);
+    L.push(`      状态  ${c.condition||'—'}`);
+    L.push(`      道具  ${(c.props||[]).join('、')||'—'}`);
+    if(c.note) L.push(`      锁定  ${c.note}`);
+    L.push('');
+  });
+
+  L.push('【二】本集内你亲手要做的切换');
+  const own = (changesByEp[start]||[]).filter(c=>c.severity!=='info');
+  if(own.length===0) L.push('  本集无状态切换，全程维持上面的起点状态。');
+  own.forEach(c=>{
+    L.push(`  [${SEV_LABEL[c.severity]}] ${c.target} · ${c.kind}`);
+    L.push(`        ${c.frm}  ⇒  ${c.to}`);
+    if(c.detail) L.push(`        ${c.detail}`);
+  });
+  L.push('');
+
+  L.push('【三】上一次变化是谁做的（避免你按错版本）');
+  e.characters.forEach(c=>{
+    const prev = D.changes
+      .filter(x=>x.target===c.name && x.ep<start && ['服装','技能','状态'].includes(x.kind))
+      .sort((a,b)=>b.ep-a.ep)[0];
+    if(prev){
+      L.push(`  ${c.name}：最近一次是 E${String(prev.ep).padStart(2,'0')} 的${prev.kind}切换`);
+      L.push(`        ${prev.to}`);
+    } else {
+      L.push(`  ${c.name}：此前无切换，本集造型即初始造型`);
+    }
+  });
+  L.push('');
+
+  L.push('【四】必读坑位（历史遗留，不做就穿帮）');
+  let anyPit = false;
+  e.characters.forEach(c=>{
+    const pits = D.changes
+      .filter(x=>x.target===c.name && x.ep<=start && x.severity==='high' && x.kind==='服装')
+      .map(x=>x.detail).filter(Boolean);
+    [...new Set(pits)].slice(0,3).forEach(p=>{ anyPit=true; L.push(`  · [${c.name}] ${p}`); });
+  });
+  if(!anyPit) L.push('  暂无。');
+  L.push('');
+  L.push('-'.repeat(52));
+  L.push(`生成于 ${new Date().toLocaleString('zh-CN')}　本单依据已分析的 ${D.analyzed_episodes} 集自动生成`);
+
+  document.getElementById('briefBox').innerHTML = L.map(line=>{
+    let cls = '';
+    if(/^【/.test(line)) cls = 'h';
+    else if(line.indexOf('[必看]') > -1) cls = 'r';
+    else if(line.indexOf('[注意]') > -1) cls = 'y';
+    return cls ? `<span class="${cls}">${esc(line)}</span>` : esc(line);
+  }).join('\n');
+  window.__briefRaw = L.join('\n');
+}
+
+function copyBrief(){
+  const t = window.__briefRaw || document.getElementById('briefBox').textContent;
+  navigator.clipboard.writeText(t).then(
+    ()=>{ const b=document.querySelector('.copy-btn'); const o=b.textContent; b.textContent='已复制'; setTimeout(()=>b.textContent=o,1200); },
+    ()=>{ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  );
+}
+
+/* ---------- 交互绑定 ---------- */
+function activate(view){
+  document.querySelectorAll('nav.tabs button').forEach(x=>{
+    x.classList.toggle('on', x.dataset.v===view);
+  });
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  const el = document.getElementById('v-'+view);
+  if(el) el.classList.add('on');
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.onclick = ()=>{ activate(b.dataset.v); history.replaceState(null,'','#'+b.dataset.v); };
+});
+document.querySelectorAll('#chgFilters button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('#chgFilters button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); chgFilter = b.dataset.f; renderChanges();
+  };
+});
+
+renderRoster();
+renderEpList();
+showEp(curEp);
+renderTimeline();
+renderChanges();
+document.getElementById('startEp').max = D.total_episodes;
+document.getElementById('startEp').value = Math.min(D.analyzed_episodes, Math.max(1, Math.ceil(D.analyzed_episodes/2)));
+genBrief();
+
+const hv = (location.hash||'').replace('#','');
+if(['episodes','timeline','changes','handoff'].includes(hv)) activate(hv);
+const mh = hv.match(/^ep(\d+)$/);
+if(mh){ activate('episodes'); showEp(parseInt(mh[1],10)); }
+</script>
+</body>
+</html>

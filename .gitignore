@@ -11,3 +11,14 @@ work/kb_text_v1.txt
 *.jpg
 *.jpeg
 *.png
+# 技能快照压缩包（本地回滚用，不入库）
+*_snapshot-*.zip
+# 已吸收资料的退役快照（含 173MB 源资料）
+archive/已吸收资料快照-*/
+# Python 缓存
+__pycache__/
+*.pyc
+# 分析过程件
+.scratch/
+# work 下本批未跟踪的过程稿（self-iteration 报告 work/self-iteration/ 不忽略，按需入库）
+work/听见石头说话/

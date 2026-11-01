@@ -51,6 +51,16 @@ description: AI视频项目前期规划全流程系统，覆盖信息采集、�
 ### 单镜头单任务铁则
 一个镜头只能承载一个主任务。禁止组合：建立空间+角色首次登场、信息展示+情绪反应、情绪反应+动作峰值、动作峰值+对白、转场+新信息引入。
 
+### 生成分段铁律（限制机位数）
+
+**一次生成＝一个连续镜头。分段的作用是限制机位密度，不是避免拼接。**
+
+- **单段 ≤ 10–12 个机位**（约 15–18 秒）；4–8 个最稳。
+- 单场超过 60 镜必须分段，**按叙事单元切，不按秒数切**。
+- 实测（30 秒 / 21 机位一次生成）：丢 4–5 个镜头意图——穿门整段消失、刀尖入画时刀消失、出掌变静止立掌、跟拍脚步变贴裙摆。**机位越密，单镜分到的注意力越薄。**
+- **段内不写「切到／反打／主观镜头」**，写「镜头怎么移过去」；段与段之间才是硬切。
+- 详见 `04-storyboard.md` 4.1「生成分段」与 `cinematic-storyboard-prompt/references/rendering-rules.md` §十四。
+
 ## 工作流总览（七阶段流水线）
 
 ```
@@ -67,9 +77,9 @@ description: AI视频项目前期规划全流程系统，覆盖信息采集、�
 |:---|:---|:---|:---|:---|
 | 01 信息采集 | [references/01-intake.md](references/01-intake.md) | 用户原始需求 | 五维采集清单 | 战略/内容/资产/技术/声音五维信息采集与默认补全 |
 | 02 确认矩阵 | [references/02-confirmation.md](references/02-confirmation.md) | 五维采集清单 | 项目简报 + 核心信息矩阵 + 确认函 | 将需求转化为可量化承诺与验收标准 |
-| 03 资产锁定 | [references/03-asset-lock.md](references/03-asset-lock.md) | 确认函 + 视觉描述 | 六类资产库 + 场景母图 + 关键帧 + 关联关系 | 锁定六类视觉资产（角色/场景/道具/特效/光线/色彩基调）不可改变项，建立一致性锚点与资产关联 |
+| 03 资产锁定 | [references/03-asset-lock.md](references/03-asset-lock.md) | 确认函 + 视觉描述 | 六类资产库 + 场景母图 + 关键帧 + 关联关系 | 锁定六类视觉资产（角色/场景/道具/特效/光线/色彩基调）不可改变项，建立一致性锚点与资产关联；**跨集长项目另出「一致性锚点表」独立交付物** |
 | 04 脚本分镜 | [references/04-storyboard.md](references/04-storyboard.md) | 资产库 + 核心矩阵 | 分镜稿（三格式可选） | 文案→分镜两级转换，分层描述，单任务校验 |
-| 05 质量预检 | [references/05-quality-gate.md](references/05-quality-gate.md) | 分镜稿 | 评分报告 + 降级方案 + 补镜计划 | 六级优先级评分、硬性门槛校验、声音字幕规划 |
+| 05 质量预检 | [references/05-quality-gate.md](references/05-quality-gate.md) | 分镜稿 | 评分报告 + 降级方案 + 补镜计划 | 六级优先级评分、**行为锚定分档表**、硬性门槛校验、**验收指标反例→正例**、声音字幕规划 |
 | 06 完成校验 | [references/06-final-check.md](references/06-final-check.md) | 全部前期产出 | 通过/阻断 + 回退路径 | 最终检查清单、版本回扫、回退节点判定 |
 
 > **06 阶段必过「连贯性审查」**：交付前逐条扫一遍硬伤——人物/群像**数量**、场的边界（不重复循环）、空间走位、时间、**伤情与道具递进（只增不减）**、光源来源、情绪曲线、**文字与参考图逐条对齐**。清单见 `cinematic-storyboard-prompt/references/continuity-audit.md`（同仓库，描述性引用）。**硬伤归零才交付。**
@@ -98,6 +108,7 @@ JSON 模板位于 `assets/templates/`，可直接复用：
 | 资产生成 Prompt 模板 | [references/asset-prompt-templates.md](references/asset-prompt-templates.md) | 角色/道具/场景/特效的标准化生成 Prompt 模板 + 已验证踩坑经验 + 质量检查清单 |
 | JSON 字段填写规范 | [references/json-schema-guide.md](references/json-schema-guide.md) | 四个 JSON 模板的逐字段填写说明与示例 |
 | **创作知识总库** | [references/creation-library.md](references/creation-library.md) | **成片全链路知识**（剧本结构/资产拆解/角色设计/场景/道具/分镜/表演/提示词法则 30 条/多人同场/质检/剪辑/调色/声音/广告），前期规划之外的制作知识都在此 |
+| **漫剧 10 阶段核查表** | [references/07-manju-checklist.md](references/07-manju-checklist.md) | 漫剧（动画微短剧）专用**流程门**：立项合规/分集结构/生成一致性/发布复盘等 10 阶段的进入条件、量化硬门槛（9:16、60–90s、人脸相似度>0.7、字幕≤15字、配乐低人声6–10dB 等）与回退表。漫剧项目按此过阶段 |
 
 ## 使用方式
 
@@ -127,8 +138,9 @@ JSON 模板位于 `assets/templates/`，可直接复用：
 | 情况 | 该带的技能 |
 |:--|:--|
 | 要写/改具体的分镜与提示词、补运镜光影、查镜头衔接、过交付总闸 | `cinematic-storyboard-prompt`（**镜头级权威**） |
-| 写出来的文字要"像人写的" | `natural-writing` |
-| 漫剧项目按行业标准全流程核查 | `manju-checklist-review` |
-| 要装来源不明的技能 | `skill-vetter` |
+| 打斗 / 格斗 / 武打 / 技能对轰 / 大招对撞的分镜与提示词 | `combat-storyboard`（动作戏专项：出招三问 / 力学链 / 守方对位 / 三同一接触帧 / 节奏时间层） |
+| 多人分工的长剧，要建跨集造型台账、查换装穿帮、出交接单 | `script-continuity`（剧本跨集一致性：原体/变体编号 + 变更点 + HTML 看板 + Excel） |
+| 漫剧项目按 10 阶段流程门核查、过发布合规 | `ai-video-preproduction` 本技能的 `references/07-manju-checklist.md` |
+| 要评估外部同类技能、决定是否吸收 | `self-iteration`（评分 + 安全审查 + 拒绝档案） |
 
 > **分工铁律**：本技能管**项目级的骨架**（阶段划分、资产库、质量预检、交付规格）；"**这一镜具体怎么写**"归 `cinematic-storyboard-prompt`。**骨架只在本技能里定义，其他地方只放描述性指针。**
