@@ -40,7 +40,7 @@ PRJ-YYYYMMDD-v01
 | `project_name` | string | ✅ | 简洁明确的项目名 | `地铁悬疑短片_林晚` |
 | `input_type` | enum | ✅ | 从枚举中选择用户输入类型 | `rough_idea` |
 | `target_output` | enum | ✅ | 期望产出类型 | `full_pipeline` |
-| `target_model` | string | ✅ | 目标生成模型 | `seedance_2.5` |
+| `target_model` | string | ✅ | 目标生成模型，取值须能归入一个**模型家族**（`seedance_2.5` / `minimax_h3` / `jimeng_2.1` 等；判定表见 [01-intake.md](01-intake.md) 维度四） | `seedance_2.5` |
 | `aspect_ratio` | enum | ✅ | 画幅比例 | `9:16` |
 | `duration_seconds` | number | ✅ | 总时长（秒），必须为正数 | `60` |
 | `release_platform` | enum | ✅ | 发布平台/类型 | `short_drama` |

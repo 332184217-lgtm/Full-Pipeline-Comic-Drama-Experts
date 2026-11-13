@@ -31,6 +31,8 @@
 - **控制层**（推荐传）：任务目标 + 必懂信息
 - **增强层**（可选传）：声音策略 + 降级方案
 
+> **投喂格式按模型家族路由（主理人 2026-11-13 裁决）**：Seedance 家族与 H3（MiniMax 海螺）的官方提示词模版完全不同（顺序公式 vs 字段化重写），不可互换。家族判定在 [01-intake.md](01-intake.md) 维度四；两家官方模版与差异速查见 `cinematic-storyboard-prompt/references/model-feeding-templates.md`（逐字出处：`docs/reports/官方视频提示词模版调研-2026-11-13.md`）。
+
 ## 二、三种输出格式（互斥，仅选其一）
 
 ### 格式总览

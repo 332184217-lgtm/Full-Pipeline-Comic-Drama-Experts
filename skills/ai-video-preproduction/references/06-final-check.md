@@ -17,6 +17,7 @@
 ### 1. 信息采集层（对应 01 模块）
 - [ ] 五维信息采集完毕，强制字段无缺失
 - [ ] 默认补全策略已标注
+- [ ] **模型家族已判定（Seedance / H3 / 默认走了 Seedance 且已加粗提示），投喂格式按该家族官方模版出**（路由见 `cinematic-storyboard-prompt/references/model-feeding-templates.md`）
 
 ### 2. 确认矩阵层（对应 02 模块）
 - [ ] 项目简报六要素齐全
