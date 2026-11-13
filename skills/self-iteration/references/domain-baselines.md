@@ -21,6 +21,8 @@
 | 剧本创作·本土化 | 84 | 2026-11-10 | 剧灵族 |
 | Seedance 适配 | 81 | 2026-11-10（77 → 81） | `seedance2-prompt-gates.md` |
 | 口播 B-roll | **93**（可迁移层） | 2026-11-05 r4（整包 72，剥掉联网/LibTV 绑定后 93） | `b-roll-prompt`（3 refs） |
+| 表情层（FACS） | **84** | 2026-11-13（short-drama-director 部分吸收首建） | `cinematic/references/facs-micro-expression.md` |
+| 场面调度决策 | **82** | 2026-11-13（同上首建） | `cinematic/references/blocking-direction.md` |
 | 前期规划与资产 | 待定 | 无正式基线轮 | `ai-video-preproduction`（12 refs） |
 | 跨集台账 | 待定 | 无正式基线轮 | `script-continuity`（schema + revision-discipline） |
 | 自我迭代（元） | 81 | 2026-10-21 r4 | `self-iteration`（5 refs） |

@@ -87,7 +87,7 @@ non_diegetic_music: ...
 
 ### 3.3 full-reference 模式（官方名 **Ref2VA**）：六段结构
 
-`subject_definitions` → `summary`（方括号任务类型前缀，如 `[video editing + audio reuse]`，固定英文枚举）→ `retention_analysis`（参考保留度：fully_preserved / partially_preserved / attribute_transfer / weak_reference；音频 fully_copy / partially_copy / reference / weak_reference）→ `detailed_description`（**350–500 英文词**）→ `overall_soundscape` → `non_diegetic_music`。
+`subject_definitions` → `summary`（方括号任务类型前缀，**固定英文枚举**：`keyframe completion` / `reference generation` / `video editing` / `video continuation` / `audio reuse` / `audio reference`，多类型用 ` + ` 连接——由用法直接推导：首尾帧→keyframe completion、全能参考→reference generation、续写原片→video continuation）→ `retention_analysis`（参考保留度：fully_preserved / partially_preserved / attribute_transfer / weak_reference；音频 fully_copy / partially_copy / reference / weak_reference）→ `detailed_description`（**350–500 英文词**，15s 段按此写满）→ `overall_soundscape` → `non_diegetic_music`。
 
 标签体系：`<Subject N>` / `<Picture N>` / `<Video N>` / `<Audio N>`（固定标签、跨段复用）。
 
@@ -102,6 +102,17 @@ non_diegetic_music: ...
 ### 3.5 官方调优技能
 
 `npx skills add https://github.com/MiniMax-AI/MiniMax-H3 --skill h3-prompt-writing`（官方 skills 仓库，覆盖五模式）。
+
+### 3.6 实战细则与已知坑（2026-11-13 自 short-drama-director `h3-adapter.md` 吸收；该包口径经官方仓库 live 文件逐字复核，`emit_feed --family h3` 的固定句选择与其一致）
+
+1. **多说话人声音互串＝官方已知缺陷**（MiniMax-AI/MiniMax-H3 issue #17「Ref2VA: multi-subject voice identity can bleed between reference-image subjects」，open）：模型按粗声学特征（音高/共振峰）分人而非按提示词绑定，**同性别多说话人必崩**。缓解四条：①说话人首次出现给足 age/gender/on-screen/**pitch/timbre/rate/accent** 且同场景声学画像拉满对比（音高音质反着写）；②优先「一段一开口者」；③清理非对白人声词（轻笑/抽气/窃语——实测一句未格式化的 chuckle 能打乱全段路由）；④声音只前进不回头（A→B→A 恢复旧声必翻车）。
+2. **正文英文是实测结论不是建议**：中文正文属模型重写格式的域外输入，切点/说话人/字幕执行率全线劣化——印证本库 `emit_feed --family h3` 的「（待译英文）」设计。
+3. **切镜动词必须用官方绑定短语**（英文）：中文「镜头切至」不被绑定，实测自由发挥成叠化＋过渡融脸；`cross-dissolve / fade / wipe` 仅用户明确要求时用；距离/角度微变优先写运镜不切镜。
+4. **画外声公式压口型**：官方固定短语＋`(Sx)`＋闭口证据缺一不可——中文自创措辞＋无 `(Sx)` 时画面角色照样张嘴（两轮抽卡实测）。
+5. **Ref2VA 参考上限**：图像 ≤9 张；视频 ≤3 段（每段 2–15s）；音频 ≤3 段（**不能作唯一输入**，须与图/视频同用）；混合输入文件总数 ≤12。
+6. **说话人编号细则**：按本段**实际发声顺序**从 (S1) 起编，未发声角色不给 ID；一集拆多段时**每段独立重编**（H3 每段零记忆）。
+7. **规格**：时长 4–15s；画幅六档（21:9/16:9/4:3/1:1/3:4/9:16）；24FPS、32kHz 立体声、默认短边 768，2K 走 `H3-Regenerate-2K` 重生成。
+8. 依据标注：第 1 条 issue 标题已独立核验（HTTP 200，标题一致），open 状态时点未复核——**重验节奏 fast**；第 2/3/4 条为候选包实测＋官方指南互证；第 5/6/7 条为官方规格（与 §三 同源）。
 
 ---
 

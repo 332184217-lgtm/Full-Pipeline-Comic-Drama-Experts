@@ -44,6 +44,20 @@
 
 ## 四、档案
 
+### 2026-11-13｜`隔壁老王挫的全链路`（short-drama-director V7.4.26，本机 zip）——部分吸收
+
+**前情**：r8（2026-11-04）曾按红线第 7 条淘汰 GitHub 上的 `UncleWang2088/short-drama-director`（license=none＋含可执行脚本，安全 0 只读不抄）——**本轮 zip 内含 MIT LICENSE，封禁条件解除**，重评。
+
+**综合 82（安全 24/功能 20/密度 18/迭代 13/可用 7），判定＝部分吸收**：低于叙事分镜基线 97，不整包吸收；但含多个本地零覆盖类，走 r2/r4 先例的部分吸收出口——已吸收 4 项（FACS 表情层→新 ref `facs-micro-expression.md`；场面调度决策层→新 ref `blocking-direction.md`；H3 实战坑含 issue #17 互串缓解→`model-feeding-templates.md` §3.6；语速四档＋密度上下限→`dialogue-and-offscreen.md` §九，**与本地 W-23 的 4 字/秒闸门冲突已标注待主理人裁决、闸门未动**）。
+
+**拒绝其余的理由**：①主体（剧本/分镜/打戏/资产引擎）与本地 93–97 分域强覆盖等价或更弱，装进来＝两套真源；②C1~C30 机检体系与本地 51 条 lint 各自绑定自家稿格式，不可互换；③`sd-real-engine` 的 r1-combat-core 族是本地 `combat-storyboard` 的**上游同源**（.scratch/rc_* 即其旧版），本地已按 93 分口径蒸馏，重读无增量；④OpenClaw 锁系统/七段式投喂格式与本库 v2.2 契约不同构。
+
+**未读透声明**：全包 141 份 md／约 127 万字，本轮实读约 800 行（facs/wenxi/dialogue-speed/blocking/h3-adapter 全文＋结构清单）＜总量 1%——**不下终判**，style-bible（74 导演卡）、emotion-beat-curve、vo-os-weaving、dialogue-doctor-7d、storyboard-sheet-template（面板链）排队下轮深挖。
+
+**引用**：`work/self-iteration/2026-11-13.md`
+
+---
+
 ### 2026-10-21｜双速交付（先交设计稿给人拍板，再展开生产稿）
 
 **请求原话**："交互环境默认先交设计稿，人拍板后再展开生产稿"
