@@ -33,12 +33,14 @@ memory_search query="自我迭代 基线 评分"
 ls skills/                          # 现有技能清单
 wc -l skills/*/SKILL.md skills/*/references/*.md   # 体量水位
 ```
+**先查 `references/domain-baselines.md`（域基线表）**——那里有各域当前水位与依据，比 memory 检索可靠。
 把基线写进本轮报告的表头：`上轮综合分 / 上轮新增知识点数 / 上轮日期`。
-**没找到上轮基线 = 本轮就是基线轮**，如实标注。
+**没找到上轮基线 = 本轮就是基线轮**，如实标注；定完分顺手补进域基线表。
 
 ### 2. 找候选（多路并行，别只用一个入口）
 | 通道 | 怎么做 | 备注 |
 |:--|:--|:--|
+| **本机语料（先扫这个）** | `ls`／`find`／`wc -l` 扫用户已有的资料盘（如 `D:\文件\视频\资料`） | **第 8 轮教训**：本机躺着六套成品体系，前七轮全在线上搜却读不到。详 `references/candidate-discovery.md` 通道 0 |
 | GitHub 仓库搜索 | `gh search repos "<关键词>" --limit 8 --json fullName,stargazersCount,updatedAt,description` | **已登录，优先用这个**；比网页快且不被限流 |
 | 仓库内文件 | `gh api repos/<r>/git/trees/HEAD?recursive=1 --jq '.tree[]\|select(.type=="blob").path'` | 先看结构再决定读什么 |
 | 读正文 | `gh api "repos/<r>/contents/<path>" --jq .content \| base64 -d \| head -c 12000` | **直接打到 stdout，不要落盘**（本机 `work/` 下 `mkdir` 被沙箱拒，写文件用 write 工具） |
@@ -72,7 +74,7 @@ wc -l skills/*/SKILL.md skills/*/references/*.md   # 体量水位
 6. 补**指针**：新条目要在 `SKILL.md` 的参考文件表里能被指到，否则等于没写。
 7. 写本轮报告 `work/self-iteration/YYYY-MM-DD.md`（结构见下）；同一天第 2 轮及以上加 `-r2` `-r3` 后缀，不覆盖前一份。
 8. `memory_remember` 记一条 topic：本轮基线分 / 新分 / 新增了哪几条 / 下一轮的候选池。
-9. **改完必跑三项机械校验**：①SKILL.md 引用的 references 是否都存在（断链检查）；②改动文件的 `##` 层级是否连续；③`git diff --stat` 确认改动范围符合预期。**改文档最容易在插入新章节时把顺序搞乱或把标题粘进正文——两次都发生过。**
+9. **改完必跑四项机械校验**：①**测试套件**（在仓库根运行）：`python -m unittest discover -s tests -q`，全绿才算没破坏既有行为；②SKILL.md 引用的 references 是否都存在（断链检查）；③改动文件的 `##` 层级是否连续；④`git diff --stat` 确认改动范围符合预期。**改文档最容易在插入新章节时把顺序搞乱或把标题粘进正文——两次都发生过。**
 
 ---
 
@@ -119,7 +121,7 @@ wc -l skills/*/SKILL.md skills/*/references/*.md   # 体量水位
 ## 参考文件
 | 文件 | 用途 |
 |:--|:--|
-| `references/candidate-discovery.md` | 四个发现通道的具体命令、关键词矩阵、**通道失效时的降级路径**（B 站 412 / 浏览器不可用） |
+| `references/candidate-discovery.md` | 五个发现通道的具体命令（**通道 0 本机语料**、GitHub、仓库结构、读正文、视频站）、关键词矩阵、**通道失效时的降级路径**（B 站 412 / 浏览器不可用） |
 | `references/scoring-rubric.md` | 0-100 五维评分细则、每档的判断标准、如何避免"看起来都很强" |
 | `references/vetting-protocol.md` | 四步安全审查 + 证据门槛 + 严重度纪律 + **准入门槛（双条件，假设性改进不受理）** + **层次归属（能写进上层的不要写进下层）** |
 | `references/knowledge-decay.md` | 学习内容的保质期：四类依据、四级节奏、什么事件触发强制重验 |

@@ -94,6 +94,10 @@ $PY "$SK/scripts/build.py" --workdir <项目目录>
 
 详细规则见 [references/schema.md](references/schema.md) 末尾。
 
+**改稿与续写的纪律**见 [references/revision-discipline.md](references/revision-discipline.md)：§一 信息状态五账（已确认设定/已呈现信息/人物知情/可用条件/读者等待，五类不能互相冒充）｜§二 修改沿依赖传播｜§三 修订三层（先结构、再叙述、后表达）｜§四 停止条件。台账五字段覆盖前四账，**「读者等待」列本地缺位，登记伏笔时须补兑现状态**。
+
+> **故事内容判据不在本技能**：前提句、人物卡、冲突类型、情境三件套、40 集排段、钩子三层、5 拍、普罗普功能位、中式机关、类型承诺、改编、去 AI 味——全部在 `story-craft` 技能（7 份 references，文件顶部有工序索引）。本技能只管「记录与纪律」，`story-craft` 管「内容与写法」。改稿时的正确顺序：先用本技能 §二 列依赖 → 再用 `story-craft` 对应判据改内容 → 回本技能 §四 判是否停。
+
 ## 长剧分批
 
 60 集不要一次抽完。每批 10—15 集，追加进 `episodes` 数组，重跑 `build.py` 全量重算

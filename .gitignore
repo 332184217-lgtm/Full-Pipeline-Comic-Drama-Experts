@@ -20,5 +20,14 @@ __pycache__/
 *.pyc
 # 分析过程件
 .scratch/
+# 探针 / 临时产物（.tmp_probe、.tmp_test …）
+.tmp_*/
+.probe*/
+# AI 会话与记忆数据（实际目录名是 .workbuddy，此前规则误写成 .workbuddy-ai）
+.workbuddy/
+# 工具链运行时数据与日志
+.cc-safety-net/
+.mpd/
+debug.log
 # work 下本批未跟踪的过程稿（self-iteration 报告 work/self-iteration/ 不忽略，按需入库）
 work/听见石头说话/
