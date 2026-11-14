@@ -52,7 +52,7 @@
 
 **拒绝其余的理由**：①主体（剧本/分镜/打戏/资产引擎）与本地 93–97 分域强覆盖等价或更弱，装进来＝两套真源；②C1~C30 机检体系与本地 51 条 lint 各自绑定自家稿格式，不可互换；③`sd-real-engine` 的 r1-combat-core 族是本地 `combat-storyboard` 的**上游同源**（.scratch/rc_* 即其旧版），本地已按 93 分口径蒸馏，重读无增量；④OpenClaw 锁系统/七段式投喂格式与本库 v2.2 契约不同构。
 
-**未读透声明**：全包 141 份 md／约 127 万字，本轮实读约 800 行（facs/wenxi/dialogue-speed/blocking/h3-adapter 全文＋结构清单）＜总量 1%——**不下终判**，style-bible（74 导演卡）、emotion-beat-curve、vo-os-weaving、dialogue-doctor-7d、storyboard-sheet-template（面板链）排队下轮深挖。
+**未读透声明**：全包 141 份 md／约 127 万字，本轮实读约 800 行（facs/wenxi/dialogue-speed/blocking/h3-adapter 全文＋结构清单）＜总量 1%——**不下终判**，style-bible（74 导演卡）、emotion-beat-curve、vo-os-weaving、dialogue-doctor-7d、storyboard-sheet-template（面板链）排队下轮深挖。**→ r14（2026-11-14）已深挖该池 9 份约 1500 行：吸收 3 类（VO/OS 篇幅纪律、FACS 配方+六阶段、导演落地度），其余只记录（理由见 r14 报告）；池内剩余锁系统族预计增量低，判定该包接近榨干。**
 
 **引用**：`work/self-iteration/2026-11-13.md`
 
