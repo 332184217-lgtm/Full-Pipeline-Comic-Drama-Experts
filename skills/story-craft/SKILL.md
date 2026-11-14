@@ -14,10 +14,10 @@ description: 故事构造、排集结构、单场写法、文风与去 AI 味、
 | 正处于哪一步 | 查哪份 | 主要产出 |
 |:--|:--|:--|
 | ① 还没动笔，只有想法 | [construction.md](references/construction.md) | 前提句、人物三维度卡、冲突类型、情境三件套 |
-| ② 有骨架，要排 40 集 | [structure.md](references/structure.md) | 三级故事段、钩子三层、情节点计数、八序列配额 |
+| ② 有骨架，要排 40 集 | [structure.md](references/structure.md) | 三级故事段、钩子三层、情节点计数、八序列配额、留存机制（悬念存量≥2、公式族去重、反穿模三铁律，r15） |
 | ③ 排好了，要写单场 | [scene-craft.md](references/scene-craft.md) | 义务场景、价值异号、一场一目的、大分场先立 |
 | ④ 要中式味道 / 志怪题材 | [chinese-devices.md](references/chinese-devices.md) | 设局、度脱配对、志怪母题、历史剧虚实 |
-| ⑤ 定类型、判类型合同 | [genre.md](references/genre.md) | 类型承诺四项、可越界判据、喜剧目标合法性 |
+| ⑤ 定类型、判类型合同 | [genre.md](references/genre.md) | 类型承诺四项、可越界判据、喜剧目标合法性、爽剧正向配额（反派基线/受挫配额，r15）、海外剧语言纪律（四层证据/禁推项） |
 | ⑥ 从小说/长剧本改漫剧 | [adaptation.md](references/adaptation.md) | 删加改三分类、心理视觉化、容量折算 |
 | ⑦ 写完，文字像 AI / 要改稿 | [style-anti-ai.md](references/style-anti-ai.md) + `script-continuity/references/revision-discipline.md` | 黑名单、说明 ≤25%、修订三层、停止条件 |
 
