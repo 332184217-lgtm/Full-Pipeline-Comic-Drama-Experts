@@ -44,6 +44,13 @@
 
 ## 四、档案
 
+### 2026-11-14｜r17 线上窄垂类词四候选
+
+**淘汰 2（红线 7）**：`liangdabiao/ecom-video-seedance-prompt`（128⭐，none＋ds_client/replicate/analyze.py；域为电商带货视觉复刻，思路只读）｜`jiebao360/video-remaster-auto`（9⭐，none＋video_downloader/shot_detect.py，含视频下载功能）。**128⭐ 不救无许可**——反作弊第 1 条活例。
+**只记录 1**：`kuoleroy/ai-drama-storyboard`（MIT）——「每镜自足」r15 已有；api_compat 多平台矩阵自标迭代极快属时效数据。
+**部分吸收 1**：`tiger730730/h3-fenjing-storyboard`（1⭐，无许可纯 md 无脚本不触红线）——SC1 黑废帧等 7 条 H3 实战已进 model-feeding-templates §3.7（标 fast 重验）。
+**引用**：`work/self-iteration/2026-11-14-r4-线上窄垂类词.md`
+
 ### 2026-11-13｜`隔壁老王挫的全链路`（short-drama-director V7.4.26，本机 zip）——部分吸收
 
 **前情**：r8（2026-11-04）曾按红线第 7 条淘汰 GitHub 上的 `UncleWang2088/short-drama-director`（license=none＋含可执行脚本，安全 0 只读不抄）——**本轮 zip 内含 MIT LICENSE，封禁条件解除**，重评。
