@@ -445,5 +445,59 @@ class TestSceneCount(unittest.TestCase):
         self.assertIn("本集 5 场（上限 4）", out)
 
 
+class TestDialogueSpeedDual(unittest.TestCase):
+    """W-23 双档语速（2026-11-14 主理人裁决：正常 4 字/秒、快念 6 字/秒）。
+
+    裁决原文口径：本地闸门保持通用保守（正常档照样报），但消息分两档——
+    连快念都塞不下才是必须修，快念可容只是提示。**触发并集与旧单档完全一致**
+    （旧 words>20 ∪ dur<need4 ＝ 新 words>30 ∪ dur<need6 ∪ dur<need4 ∪ words>20，
+    因 words>30 ⊃ words>20、dur<need6 ⊃ dur<need4）——所以 40 集计数不变（103），
+    golden 不动（ep8 无 W-23）。
+    """
+
+    def _doc(self, words, dur):
+        import tempfile
+        from pathlib import Path
+        line = "字" * words
+        body = [f"### 生成单元 01 ｜ {dur:.1f} 秒 ｜ 覆盖 镜头 1-1 ｜ 场 1-1 测试场",
+                "参考：@图1 = 沈照", "",
+                "镜头编号：1", f"时长：{dur:g} 秒（0-{dur:g}）",
+                "景别：中景", "运镜提示：固定", "画面描述：沈照站着说话。",
+                f"音效：完整台词 沈照（直述）：\"{line}\"", "焦点：沈照",
+                "衔接逻辑：承接", "情绪&节奏：紧绷", ""]
+        p = Path(tempfile.mkdtemp()) / "s.md"
+        p.write_text("\n".join(body), encoding="utf-8")
+        return p
+
+    def test_fast_unfit_is_hard(self):
+        """9 字塞 1.0s：快念需 1.5s 塞不下 → 硬档「连快念都念不完」。"""
+        out, _ = run_lint(self._doc(9, 1.0))
+        self.assertIn("连快念都念不完", out)
+        self.assertIn("必须拆成多镜", out)
+
+    def test_over_30_words_is_hard_cap(self):
+        """35 字（快念口径 6×5=30 已超）：即使镜长够也报硬档超 5 秒。"""
+        out, _ = run_lint(self._doc(35, 10.0))
+        self.assertIn("快念口径 6 字/秒 × 5 秒 = 30 字", out)
+
+    def test_normal_unfit_fast_fit_is_soft(self):
+        """9 字塞 1.5s：正常需 2.2s、快念 1.5s 可容 → 软档给快念出口。"""
+        out, _ = run_lint(self._doc(9, 1.5))
+        self.assertIn("快念 6 字/秒可容", out)
+        self.assertIn("写明快念", out)
+        self.assertNotIn("连快念都念不完", out)
+
+    def test_20_to_30_words_soft_cap(self):
+        """25 字镜长 8s：正常档塞得下但按正常口径超 5 秒 → 软档超时提示。"""
+        out, _ = run_lint(self._doc(25, 8.0))
+        self.assertIn("按正常口径已超 5 秒", out)
+        self.assertIn("快念 6 字/秒可容", out)
+
+    def test_comfortable_not_reported(self):
+        """8 字 2.0s：正常档刚好可容 → 不报。"""
+        out, _ = run_lint(self._doc(8, 2.0))
+        self.assertNotIn("W-23", out)
+
+
 if __name__ == "__main__":
     unittest.main()
