@@ -420,3 +420,19 @@
 - [x] ~~`深白色 39 期`~~ **第 10 轮核实：名不副实**。目录存在，但只有一个 FLUX + Klein 16 步蒸馏版的**生图** ComfyUI 工作流 JSON（207K 节点图），**没有任何分镜或视频的文本方法论**。期待中的 39 期资料不在这台机器上，不必再找。
 - [ ] **小墨 6.0（1758 行）剩余未读**：第 10 轮读完 `§9 场景空间适配`（120 行，已吸收为 `references/scene-space-fit.md`）与 `§13 衔接`（85 行，核对为已被 `shot-grammar` §七 的 30°/景别差≤3 级/音桥视桥覆盖）、`§3 景别`、`§5 机位`（核对为已被第 8 轮「十条反着用」表完整覆盖）。**仍未读：`§8 人物群像管理`（57 行）、`§11 画面内容约束`（33 行）、`§12 输出语言约束`（20 行）、单镜头模板/完整示例/内部设计步骤（约 400 行）**。模板与示例属输出契约（本库用九字段块），预计不收；§8/§11 下轮补。
 - [ ] `小墨个人分镜 6.1 / 6.3`（付费版，本机只有购买页说明，无正文）：**不追**。等用户实际持有再评。
+
+---
+
+## 六、r26 评分框架候选处置（2026-11-18）
+
+> 通道：`gh search repos` 9 组「评价/打分」关键词。理由逐条写清，防下轮重调研。详见 `work/self-iteration/2026-11-18-r26-评分框架检索与专家团整合.md` §二。
+
+- [ ] **`alibaba/skill-up`**（Apache-2.0，1494⭐，5836KB，2026-11-18 仍在推送）：**未读透，不下终判**。只读 README + 结构前 30 行（<30%）。价值点：声明式 `eval.yaml + cases/*.yaml`、`skill-upper` 评测→修复→重跑闭环、`with/without skill` 对比、`grading.json`。**绑定 Go CLI + Agent Engine**，本库无 engine 调用，引入即新增永久维护面。排 `5-5` 深挖，准入 `1-1`。
+- [ ] **`adewale/skill-eval-harness`**（MIT，79⭐，3287KB）：**整包未读透，不下终判**；局部（README 全文 + `LESSONS_LEARNED.md` 头部 + 3 个 py 扫描）给 67 分 → **只记录**。价值点：causal lift（成对 with/without）、`tune/holdout/holdback` 切分、leakage lint、确定性本地判分、ablation 找 load-bearing 指令。绑定 Python CLI + uv + runner，可用 4 分档。`LESSONS_LEARNED.md` 的「评测生成必须 fail closed、答案键不进任务」值得深挖时逐条对照本库 golden。
+- [ ] **`DeadHead04/skillEd`**（Apache-2.0，72⭐，2112KB）：**未读透，不下终判**。README 含 `curl … | bash` 安装 → **C 级：只读文档，未采纳任何代码与安装命令**。价值点：`validate/run/compare --fail-on-regression`、保存 before/after 报告对比、真实案例 18 cases 72.2%→100%。本库等价物＝golden 逐字节 + 退出码三态 + 正反自测（r26 已做注入演练），**不新增**。
+- [ ] **`8ddieHu0314/Skill-Lab`**（Apache-2.0，55⭐）：**只记录**。pushed 2026-04-21，7 个月未推送，迭代能力档 0，结论可能过期；且整包未读透。
+- [ ] **`Cassie07/AgentSkill_Survey`**（无许可，31⭐，EMNLP2026 综述）：**只读思路，一个字不抄**。纯 md + 图，无可执行脚本（不触发红线 7），但无许可即不可复制原文。
+- [ ] **`pskoett/pskoett-ai-skills`**（无许可，338⭐）：**只读思路**。无许可；且 r1 已评过同作者 `self-improving-agent`（79 分），不重复调研。
+- [x] ~~`JayAminu/LLM-Prompt-Evaluation-Rubric`~~（无许可，0⭐，2KB，**已读透**）：**只记录**，综合 **48**（安全 30 / 功能 6 / 密度 5 / 迭代 0 / 可用 7）。本库已有五维 rubric + 14 域水位 + 域基线维护规则，它体量仅为口号级，远低于元域 86。**已下终判，无需再读**。
+
+**本轮净结论**：7 个候选**一条判据都没吸收**。按 `vetting-protocol.md` 准入双条件——真实失败是「包根文档漂移且不在闸内」（已由 V6 扩展解决），不需要新判据；外部框架能力本库已有等价物（不为想象中的需求建接口）。

@@ -31,12 +31,12 @@ agent_created: true
 
 ### 1. 取基线（先做，否则后面全是自嗨）
 ```
-memory_project 项目=指令库          # 拿上一轮的基线分与 todo
-memory_search query="自我迭代 基线 评分"
+读 `.workbuddy/memory/MEMORY.md` 与最近一份 `.workbuddy/memory/YYYY-MM-DD.md`（工作区记忆，不要臆造工具名）
+读 `docs/自我迭代表.md` §2（当前水位与下一轮目标，比翻历史日志可靠）
 ls skills/                          # 现有技能清单
 wc -l skills/*/SKILL.md skills/*/references/*.md   # 体量水位
 ```
-**先查 `references/domain-baselines.md`（域基线表）**——那里有各域当前水位与依据，比 memory 检索可靠。
+**先查 `references/domain-baselines.md`（域基线表）**——那里有各域当前水位与依据，比翻日志可靠；**再查 `docs/自我迭代表.md`**——那里有「本轮该做哪条」。
 把基线写进本轮报告的表头：`上轮综合分 / 上轮新增知识点数 / 上轮日期`。
 **没找到上轮基线 = 本轮就是基线轮**，如实标注；定完分顺手补进域基线表。
 
@@ -47,7 +47,7 @@ wc -l skills/*/SKILL.md skills/*/references/*.md   # 体量水位
 | GitHub 仓库搜索 | `gh search repos "<关键词>" --limit 8 --json fullName,stargazersCount,updatedAt,description` | **已登录，优先用这个**；比网页快且不被限流 |
 | 仓库内文件 | `gh api repos/<r>/git/trees/HEAD?recursive=1 --jq '.tree[]\|select(.type=="blob").path'` | 先看结构再决定读什么 |
 | 读正文 | `gh api "repos/<r>/contents/<path>" --jq .content \| base64 -d \| head -c 12000` | **直接打到 stdout，不要落盘**（本机 `work/` 下 `mkdir` 被沙箱拒，写文件用 write 工具） |
-| 网页 | `web_fetch` | 仅在已知 URL 时用 |
+| 网页 | `WebFetch` / `WebSearch` 工具 | 仅在已知 URL 时用 |
 | 视频站 | 简介/评论区找仓库链接 | **B 站 API 会 412、内置浏览器 Electron 缺失时不可用**——见 `references/candidate-discovery.md` 的降级路径 |
 
 **搜索关键词矩阵**（每条至少跑一次）：
