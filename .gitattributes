@@ -1,0 +1,10 @@
+# 行尾策略（r27）
+#
+# 本仓库 core.autocrlf=true。corpus/ 是**字节级语料快照**，由
+# tools/clean_corpus.py 确定性生成，G7（--check）对全部产物逐字节对拍。
+# 若 checkout 时把 LF 转成 CRLF，重算产物（LF）与工作区（CRLF）不一致，
+# G7 会报 DRIFT 假红——闸门自己不可信，等于重犯「纸面判据」。
+#
+# 显式 -text 关闭该目录的 eol 转换，保证语料在任何机器检出后字节一致。
+# 只作用于 corpus/；golden 与其余文本沿用仓库既有行为，不改动。
+corpus/** -text

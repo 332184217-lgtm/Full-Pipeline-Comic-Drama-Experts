@@ -237,6 +237,12 @@ class CleanCorpusTest(unittest.TestCase):
             self.assertIn("UNWASHED", r.stdout)
             self.assertIn("bad.md", r.stdout)
 
+    def test_15_gitattributes_protects_corpus_eol(self):
+        """G7 逐字节对拍的前提：corpus/** 必须 -text，否则 autocrlf=true 检出后假红。"""
+        ga = ROOT / ".gitattributes"
+        self.assertTrue(ga.is_file(), "缺少 .gitattributes")
+        self.assertIn("corpus/** -text", ga.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
