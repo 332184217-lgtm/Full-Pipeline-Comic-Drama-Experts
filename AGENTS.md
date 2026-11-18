@@ -4,11 +4,13 @@
 
 **这个仓库是一个漫剧分镜生产系统**（7 技能 / 51 条 lint / 3 专家包 / 《照雪行》40 集）。零背景接手：
 
-1. 读 **`docs/交接-指令库-2026-11-12.md`**（全库交接手册：目录地图、技能路由、判据治理、待办、验收命令）
-2. 跑该文档 §13 的七条验收命令，全过才算接手完成
-3. 改判据前必看 `docs/adr/` 三份 ADR 与 `docs/lint-rule-backlog.md` 台账
-4. **判据只认 `skills/*/references/`**（执行层）；`docs/kb-absorption/` 与 `work/self-iteration/` 已冻结
-5. 专家团另有 `专家团/交接-漫剧分镜工坊-2026-11-06.md`（讲团）与 manju 包内 `HANDOFF.md`（讲人；老唐/剧灵以包内 README 与使用手册为准）
+1. 读 **`docs/自我迭代表.md`**（长期主控表：当前水位、四阶段任务、**下一轮该做哪条**、开工/收工规程）；本轮按表选目标，不另起一套进度
+2. 读 **`docs/交接-指令库-2026-11-12.md`**（全库交接手册：目录地图、技能路由、判据治理、待办、验收命令）；方向性问题另见 `docs/自我全面迭代计划-2026-11-18.md`
+3. 跑该文档 §13 的七条验收命令，全过才算接手完成
+4. 改判据前必看 `docs/adr/` 三份 ADR 与 `docs/lint-rule-backlog.md` 台账
+5. **判据只认 `skills/*/references/`**（执行层）；`docs/kb-absorption/` 与 `work/self-iteration/` 已冻结
+6. 专家团另有 `专家团/交接-漫剧分镜工坊-2026-11-06.md`（讲团）与 manju 包内 `HANDOFF.md`（讲人；老唐/剧灵以包内 README 与使用手册为准）
+7. 收工：按主控表 §1 更新状态与轮次记录，跑 `python tools/check_iteration_table.py`（G6），**不绿不许提交**
 
 ## Agent skills
 
