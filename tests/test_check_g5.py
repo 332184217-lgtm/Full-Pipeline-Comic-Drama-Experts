@@ -106,9 +106,17 @@ class CheckG5Test(unittest.TestCase):
             self.assertIn("两份文件一起改", r.stdout)
 
     def test_06_head_table_sum_tampered(self):
-        """合计造假：§一 带特征判据 137 改 136 → 分域合计对不上 → SUM-MISMATCH。"""
+        """合计造假：§一 首个分域行带特征判据减 1 → 分域合计对不上 → SUM-MISMATCH。
+
+        篡改目标动态取自当前对照表（r31 实测行值为 160，硬编码会随口径更新腐化——
+        本条 2026-11-22 r31 实测踩过：靶值 137 已随 §一 更新而失效）。"""
         with tempfile.TemporaryDirectory() as t:
-            root = make_root(Path(t), table_patch=lambda s: s.replace("| 137 |", "| 136 |", 1))
+            def bump(s):
+                m = re.search(
+                    r"\|\s*(cinematic-storyboard-prompt（22 份）)\s*\|\s*(\d+)", s)
+                self.assertTrue(m, "对照表 §一 cinematic 行未找到")
+                return s[:m.start(2)] + str(int(m.group(2)) - 1) + s[m.end(2):]
+            root = make_root(Path(t), table_patch=bump)
             r = run(root)
             self.assertEqual(r.returncode, 1, r.stdout)
             self.assertIn("SUM-MISMATCH", r.stdout)
