@@ -8,6 +8,8 @@
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,6 +19,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "tools" / "clean_corpus.py"
+
+try:
+    import pypdf  # noqa: F401
+    HAS_PYPDF = True
+except ImportError:
+    HAS_PYPDF = False
 
 
 def make_env(with_zip: bool = True, with_docx: bool = True):
@@ -63,6 +71,23 @@ def run(src: Path, out: Path, check: bool = False) -> subprocess.CompletedProces
     if check:
         cmd.append("--check")
     return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def run_blocked_pypdf(src: Path, out: Path, check: bool = False) -> subprocess.CompletedProcess:
+    """跑 CLI 但屏蔽 pypdf：PYTHONPATH 影子模块在 import 时抛 ImportError，
+    模拟 r28 接手实测的「环境缺依赖」（不依赖环境里 pypdf 的真实有无）。"""
+    shadow = Path(tempfile.mkdtemp(prefix="pypdf-shadow-"))
+    try:
+        (shadow / "pypdf.py").write_text(
+            "raise ImportError('blocked for test')\n", encoding="utf-8")
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(shadow) + os.pathsep + env.get("PYTHONPATH", "")
+        cmd = [sys.executable, str(SCRIPT), "--source", str(src), "--out", str(out)]
+        if check:
+            cmd.append("--check")
+        return subprocess.run(cmd, capture_output=True, text=True, env=env)
+    finally:
+        shutil.rmtree(shadow, ignore_errors=True)
 
 
 def manifest(out: Path) -> list[dict]:
@@ -242,6 +267,44 @@ class CleanCorpusTest(unittest.TestCase):
         ga = ROOT / ".gitattributes"
         self.assertTrue(ga.is_file(), "缺少 .gitattributes")
         self.assertIn("corpus/** -text", ga.read_text(encoding="utf-8"))
+
+    def test_16_pdf_dep_missing_is_exit2_not_drift(self):
+        """r28 接手实测病：pypdf 缺失被 except 吞成 unreadable → G7 假报 DRIFT。
+        修复后：依赖缺失 = 没查成 exit 2，不报对拍不一致 / 未洗成 / 覆盖数。"""
+        tmp, src, out = make_env(with_zip=False, with_docx=False)
+        with tmp:
+            (src / "doc.pdf").write_bytes(b"%PDF-1.4 fake-for-dep-test")
+            r = run_blocked_pypdf(src, out, check=True)
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn("没查成", r.stderr)
+            self.assertIn("pypdf", r.stderr)
+            # 依赖缺失绝不能误报成语料问题（三态边界：没查成 ≠ 查出问题）
+            self.assertNotIn("DRIFT", r.stdout)
+            self.assertNotIn("UNWASHED", r.stdout)
+            self.assertNotIn("COVERAGE", r.stdout)
+
+    def test_17_dep_missing_rebuild_writes_nothing(self):
+        """清洗模式同样不许在缺依赖时落盘：写出的产物会把 PDF 段悄悄变少。"""
+        tmp, src, out = make_env(with_zip=False, with_docx=False)
+        with tmp:
+            (src / "doc.pdf").write_bytes(b"%PDF-1.4 fake-for-dep-test")
+            r = run_blocked_pypdf(src, out)   # 清洗模式
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn("没查成", r.stderr)
+            self.assertFalse((out / "manifest.jsonl").exists(),
+                             "缺依赖时不得写任何产物")
+
+    @unittest.skipUnless(HAS_PYPDF, "pypdf 不在环境里时跳过（此时真盘 G7 本就报 exit 2）")
+    def test_18_broken_pdf_with_pypdf_is_unwashed(self):
+        """对照：pypdf 在场时真打不开的 PDF 仍是「未洗成」exit 1——
+        修复只改「依赖缺失」的归类，不碰「文件真坏」的路径。"""
+        tmp, src, out = make_env(with_zip=False, with_docx=False)
+        with tmp:
+            (src / "doc.pdf").write_bytes(b"%PDF-1.4 fake-broken")
+            r = run(src, out, check=True)
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("UNWASHED", r.stdout)
+            self.assertIn("doc.pdf", r.stdout)
 
 
 if __name__ == "__main__":

@@ -19,6 +19,10 @@ UTF-8 BOM、1 组重复、22G 是单个剧本压缩包。历史 r2/r16 只做过
     0 通过 / 1 查出问题（产物对拍不一致、严格解码失败、覆盖数不符）
     / 2 没查成（源盘缺失或读失败——此时绝不能退化成 0）
 
+**依赖前置（r28 接手实测踩过）**：PDF 抽取需要 `pypdf`（`python -m pip install pypdf`）。
+依赖缺失属「没查成」exit 2，**不报 DRIFT**——源盘与产物都没变，是环境问题不是语料漂移；
+清洗模式同样在落盘前拦下（缺依赖写出的产物会把 PDF 段悄悄变少）。
+
 **stdout 必须显式列出「没洗成 / 没覆盖」的项**，避免「0 项」假绿（tests/test_silent_fail.py 一族）。
 
 用法：
@@ -138,8 +142,17 @@ def docx_text(p: Path) -> tuple[str, str]:
 
 
 def pdf_text(p: Path) -> tuple[str, str]:
+    """抽 pdf 正文 → (text, status)；status ∈ ok / unreadable / dep-missing。
+
+    dep-missing 单列（r28 接手实测踩过）：环境缺 pypdf 时 ImportError 若被下面的
+    except Exception 吞成 unreadable，G7 会把「依赖缺失」误报成「语料漂移」——
+    实测源盘与产物指纹完全没变。依赖缺失 ≠ 文件不可读，调用方必须区别处理。
+    """
     try:
         from pypdf import PdfReader
+    except ImportError:
+        return "", "dep-missing"
+    try:
         r = PdfReader(str(p))
         t = "\n".join((pg.extract_text() or "") for pg in r.pages)
         t = t.replace("\r\n", "\n")
@@ -259,7 +272,10 @@ def scan(source: Path) -> tuple[list[dict], dict[str, str], list[str]]:
             rec.update(enc=enc, action=action, note=note)
         elif cat == "PDF":
             t, status = pdf_text(p)
-            if status != "ok":
+            if status == "dep-missing":
+                rec.update(enc="?", action="未洗成", note="缺依赖 pypdf（环境缺包，非语料问题）")
+                notes.append(f"DEP-MISSING {rel}")
+            elif status != "ok":
                 rec.update(enc="?", action="未洗成", note="pdf 抽取失败")
                 notes.append(f"UNREADABLE {rel}")
             else:
@@ -394,6 +410,13 @@ def run_check(source: Path, out_dir: Path, verbose: bool) -> int:
         print("[G7] 未跑：扫描 / 编码归一 / 去重 / 产物对拍（全部未执行）", file=sys.stderr)
         return 2
     records, texts, notes = scan(source)
+    # 依赖缺失单独拦（r28 接手实测：pypdf 丢失时重算抽不出 PDF 段，会连带假报 DRIFT）
+    dep = [n.split(" ", 1)[1] for n in notes if n.startswith("DEP-MISSING")]
+    if dep:
+        print(f"[G7] 没查成：Python 环境缺 pypdf（{len(dep)} 个 PDF 无法重算抽取，如 {dep[0]}）"
+              "→ python -m pip install pypdf 后重跑", file=sys.stderr)
+        print("[G7] 未跑：PDF 抽取 / 产物对拍——依赖缺失是环境问题，不是语料漂移", file=sys.stderr)
+        return 2
     products = build_products(records, texts, notes)
 
     problems: list[str] = []
@@ -462,6 +485,13 @@ def main() -> int:
         print("[clean] 未跑：扫描 / 清洗 / 落盘（全部未执行）", file=sys.stderr)
         return 2
     records, texts, notes = scan(args.source)
+    # 缺依赖时不得落盘：写出的产物会把 PDF 段悄悄变少，把环境问题固化成语料缺陷
+    dep = [n for n in notes if n.startswith("DEP-MISSING")]
+    if dep:
+        print(f"[clean] 没查成：Python 环境缺 pypdf（{len(dep)} 个 PDF 无法抽取）"
+              "→ python -m pip install pypdf 后重跑", file=sys.stderr)
+        print("[clean] 未跑：落盘（缺依赖时写出的产物不完整）", file=sys.stderr)
+        return 2
     products = build_products(records, texts, notes)
     write_products(args.out, products)
     return run_check(args.source, args.out, args.verbose)
