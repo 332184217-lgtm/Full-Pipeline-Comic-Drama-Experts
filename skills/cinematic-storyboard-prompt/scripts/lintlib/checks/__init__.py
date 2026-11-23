@@ -5,7 +5,7 @@
 逐字节比对的，调换任意两个 check 的先后都会让它红——这是有意的：
 报告顺序变了，人看的顺序就变了，这属于契约变更，不该顺手发生。
 """
-from . import (dialogue, field, format, gap, metadata, pacing, redundancy,
+from . import (dialogue, field, format, gap, metadata, pacing, physiology, redundancy,
                sequence, size, structure, timecode, visibility, wording)
 
 
@@ -32,6 +32,7 @@ def run_checks(lines, units, args, rep):
     size.check(lines, units, args, rep)          # W-31 画面内容超长
     sequence.check(lines, units, args, rep)      # W-32 同景别连串
     field.check(lines, units, args, rep)         # W-37 焦点写成参数说明
+    physiology.check(lines, units, args, rep)    # W-39 眼部毒词（r34 实装）
 
     # 12) 参考图汇总
     allrefs = set()

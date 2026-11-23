@@ -70,7 +70,9 @@ def run(src: Path, out: Path, check: bool = False) -> subprocess.CompletedProces
     cmd = [sys.executable, str(SCRIPT), "--source", str(src), "--out", str(out)]
     if check:
         cmd.append("--check")
-    return subprocess.run(cmd, capture_output=True, text=True)
+    # 入口钉 UTF-8（tools/_console），父进程按 UTF-8 解，否则 GBK 解码崩。
+    return subprocess.run(cmd, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
 
 
 def run_blocked_pypdf(src: Path, out: Path, check: bool = False) -> subprocess.CompletedProcess:
@@ -85,7 +87,8 @@ def run_blocked_pypdf(src: Path, out: Path, check: bool = False) -> subprocess.C
         cmd = [sys.executable, str(SCRIPT), "--source", str(src), "--out", str(out)]
         if check:
             cmd.append("--check")
-        return subprocess.run(cmd, capture_output=True, text=True, env=env)
+        return subprocess.run(cmd, capture_output=True, text=True, env=env,
+                              encoding="utf-8", errors="replace")
     finally:
         shutil.rmtree(shadow, ignore_errors=True)
 

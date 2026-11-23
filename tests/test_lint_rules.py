@@ -499,5 +499,48 @@ class TestDialogueSpeedDual(unittest.TestCase):
         self.assertNotIn("W-23", out)
 
 
+class TestEyePoison(unittest.TestCase):
+    """W-39：眼部毒词（r33 从专家包收编的 F-01 闸门，r34 实装成机检）。
+
+    为什么不能当措辞问题放过：「眼眶泛红」不是抽象，它明确要求渲染眼球表面——
+    模型做不到中间态，只给整体充血或高光，出片就是红眼圈/玻璃眼。而这一条
+    40 集只命中 1 处（第 12 集「脸上满是烟灰，眼眶泛红」），所以只做提示级。
+    """
+
+    def test_poison_word_is_reported(self):
+        out, code = run_lint(_nine_field([("中景", "她眼眶泛红，死死攥着刀。", "固定", "雨声")] * 2))
+        self.assertIn("眼部毒词「眼眶泛红」", out)
+        self.assertEqual(code, 0, "提示级，不该阻断")
+
+    def test_concrete_physiology_passes(self):
+        """L1–L4 的落点是合法写法，不能报。"""
+        out, _ = run_lint(_nine_field(
+            [("中景", "眼白布满血丝，下眼睑发红；睫毛成束，眨眼后未干。", "固定", "雨声")] * 2))
+        self.assertNotIn("眼部毒词", out)
+
+    def test_synonym_poison_still_reported(self):
+        """「热泪盈眶」「眼睛里含着泪」都是同一类：换成同义毒词不算改好。"""
+        out, _ = run_lint(_nine_field([("特写", "热泪盈眶。", "固定", "雨声")] * 2))
+        self.assertIn("热泪盈眶", out)
+
+    def test_related_script_quote_is_exempt(self):
+        """关联剧本行是引文：剧本原文里的「眼眶泛红」不能报，也不能改。"""
+        import tempfile
+        from pathlib import Path
+        body = ['### 生成单元 01 ｜ 4.0 秒 ｜ 覆盖 镜头 1-2 ｜ 场 1-1 测试场',
+                '参考：@图1 = 沈照', '']
+        for n in (1, 2):
+            body += [f'镜头编号：{n}', f'时长：2 秒（{(n - 1) * 2}-{n * 2}）',
+                     '景别：中景', '运镜提示：固定',
+                     '关联剧本 (Related Script)：她脸上满是烟灰，眼眶泛红。',
+                     '画面描述：雪粒斜织，她抬手抹了把脸。',
+                     '音效：风声', '焦点：沈照的手', '衔接逻辑：承接',
+                     '情绪&节奏：紧绷（2秒）', '']
+        p = Path(tempfile.mkdtemp()) / 'u.md'
+        p.write_text('\n'.join(body), encoding='utf-8')
+        out, _ = run_lint(p)
+        self.assertNotIn('眼部毒词', out)
+
+
 if __name__ == "__main__":
     unittest.main()

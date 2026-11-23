@@ -16,6 +16,8 @@ def run(root):
     return subprocess.run(
         [sys.executable, str(SCRIPT), "--root", str(root)],
         capture_output=True, text=True,
+        # 入口钉的是 UTF-8（tools/_console.force_utf8_stdout），这里必须同口径解。
+        encoding="utf-8", errors="replace",
     )
 
 

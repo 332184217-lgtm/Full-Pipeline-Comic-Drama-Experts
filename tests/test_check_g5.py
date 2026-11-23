@@ -56,8 +56,12 @@ def make_root(tmp: Path, table_patch=None, backlog_patch=None) -> Path:
 
 
 def run(root: Path) -> subprocess.CompletedProcess:
+    # 子进程入口自己把 stdout 钉成 UTF-8（tools/_console.force_utf8_stdout），
+    # 父进程不显式给 encoding 就会按 locale(GBK) 解，reader 线程 UnicodeDecodeError
+    # → r.stdout 变 None → 断言报 TypeError。解码口径必须与子进程输出口径一致。
     return subprocess.run([sys.executable, str(SCRIPT), "--root", str(root)],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
 
 
 class CheckG5Test(unittest.TestCase):
@@ -113,7 +117,7 @@ class CheckG5Test(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             def bump(s):
                 m = re.search(
-                    r"\|\s*(cinematic-storyboard-prompt（22 份）)\s*\|\s*(\d+)", s)
+                    r"\|\s*(cinematic-storyboard-prompt（\d+ 份）)\s*\|\s*(\d+)", s)
                 self.assertTrue(m, "对照表 §一 cinematic 行未找到")
                 return s[:m.start(2)] + str(int(m.group(2)) - 1) + s[m.end(2):]
             root = make_root(Path(t), table_patch=bump)

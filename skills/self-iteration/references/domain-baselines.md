@@ -11,7 +11,7 @@
 
 | 域 | 基线分 | 依据（最后定分的那一轮） | 主要载体 |
 |:--|:-:|:--|:--|
-| **叙事分镜** | **97** | 2026-11-05 r10（Δ=0） | `cinematic-storyboard-prompt`（17 refs + 51 条 lint） |
+| **叙事分镜** | **97** | 2026-11-05 r10（Δ=0） | `cinematic-storyboard-prompt`（17 refs + 52 条 lint） |
 | **故事机理** | **97** | 2026-11-11 r12（老唐 s3.3 整包收编） | `story-craft`（7 refs，2026-11-12 建） |
 | 压缩配平 | 97 | 2026-11-10（script-writing-studio 分域） | `cinematic/references/unit-compression.md` |
 | 剧本创作·开发 | 95 | 同上 | 剧灵 8 专科族（`script-writing-studio`） |
@@ -21,7 +21,7 @@
 | 剧本创作·本土化 | 84 | 2026-11-10 | 剧灵族 |
 | Seedance 适配 | 81 | 2026-11-10（77 → 81） | `seedance2-prompt-gates.md` |
 | 口播 B-roll | **93**（可迁移层） | 2026-11-05 r4（整包 72，剥掉联网/LibTV 绑定后 93） | `b-roll-prompt`（3 refs） |
-| 表情层（FACS） | **84** | 2026-11-13（short-drama-director 部分吸收首建） | `cinematic/references/facs-micro-expression.md` |
+| 表情层（FACS） | **88** | 2026-11-22 r33（眼部毒词闸门 88 入库，Δ=+4） | `cinematic/references/facs-micro-expression.md` |
 | 场面调度决策 | **82** | 2026-11-13（同上首建） | `cinematic/references/blocking-direction.md` |
 | 前期规划与资产 | **78** | 2026-11-22 r30（基线轮，锚点化自评；依据链见 §六） | `ai-video-preproduction`（12 refs） |
 | 跨集台账 | **70** | 2026-11-22 r30（基线轮，锚点化自评；依据链见 §六） | `script-continuity`（schema + revision-discipline + 3 scripts） |
@@ -52,6 +52,7 @@
 - 新增技能时，若它是某个已有域的延伸（如 `story-craft` 之于故事机理），沿用该域基线并在第二节补一段「为什么是这个数」；若是全新域，标「基线轮」。
 - **r26**：元域重评 81→86 先写入本表再写报告；两个「待定」域标 `unknown—待分诊`，定分依赖 `1-1` 通电率普查的逐条判据清点。
 - **r30**：`1-1` 普查（r28）产出分诊证据 → 两个 unknown 域定分（前期规划与资产 78 / 跨集台账 70，锚点化自评依据链见 §六），`dependency` 分诊标 resolved；同轮 `scoring-rubric.md` 新增评分程序层（双通道 / 双评校偏 / 证据锚定 / 口径声明 / 盲评）。
+- **r33**：`script-writing-studio` v1.6.1 拆解吸收（主理人指令）。表情层 84→**88**（眼部毒词闸门模块 88 入库，闸门直接落在该域唯一判据文件）；压缩配平维持 **97**（去水模块 92 < 97，只收四功能/六水型/三档/禁区/集级节奏机制，不整包）；**前期规划与资产维持 78**——出图结构层模块 94 与合规增量 86 已入库，但该域含 12 份文件、前期采集与确认层未重验，**域分须待整域重验按 §六 锚点法重算，不据单文件模块分直接跳档**（避免「一个文件好＝整个域好」的第二类虚高）。
 
 ---
 
@@ -64,7 +65,7 @@
 | 依据类型 | 涉及域 | 节奏 | 验证状态 | 处置 |
 |:--|:--|:--|:--|:--|
 | `decision` | 叙事分镜 97 / 故事机理 97 / 压缩配平 97 / 剧本创作·开发 95 / 打斗 93 / 写作 90 / 剧本医生 88 / 本土化 84 / **自我迭代（元）86** | slow | 元域 **verified（r26 重评）**；其余 pending | 保留；`1-1` 普查时批量重验 |
-| `reality` | Seedance 适配 81 / 表情层 84 / 场面调度 82 / 口播 B-roll 93 | medium | pending | 模型或来源改版时强制重验 |
+| `reality` | Seedance 适配 81 / 表情层 **88** / 场面调度 82 / 口播 B-roll 93 | medium | 表情层 **verified（r33 吸收眼部毒词闸门后重评，84→88）**；其余 pending | 模型或来源改版时强制重验 |
 | `dependency` | 前期规划与资产 **78** / 跨集台账 **70**（r30 基线轮定分，分诊证据 = r28 对照表逐条清点） | `unknown→fast` | **resolved（r30）** | 后续按 fast 节奏重验（依赖外部平台口径） |
 
 **两个「待定」域不定分**：r26 实测 `ai-video-preproduction` 13 md / 2889 行、`script-continuity` 3 md / 378 行，测试覆盖近零、无独立评测机制。按「判断不出来就写 `unknown`，先分诊再依赖」，本轮不硬给暂定分；定分需 `1-1` 的逐条判据清点结果。

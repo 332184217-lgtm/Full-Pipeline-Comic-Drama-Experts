@@ -6,7 +6,7 @@ r30 落地（推进计划 §二①）。G5 原是登记纪律（台账 §四第 
 纯人脑纪律已被全库 19 条勘误证明不可靠，本闸把它机械化。
 
 五项检查（互相独立，查出任何一项即 exit 1）：
-  1. UNMAPPED   spec.py 51 条规则号必须全部出现在对照表 §2.1「已机检」节
+  1. UNMAPPED   spec.py 52 条规则号必须全部出现在对照表 §2.1「已机检」节
                 （范围记法如 P-01~P-03 / 斜杠组 W-03/W-09 均展开后再比）。
   2. NO-SUCH-RULE 对照表引用的规则号必须真实存在：
                 P/W 码 ⊆ spec.py；L/C/E 码 ⊆ 对应审计工具脚本文本。
@@ -28,6 +28,11 @@ import argparse
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _console import force_utf8_stdout  # noqa: E402
+
+force_utf8_stdout()
 
 SPEC = Path("skills/cinematic-storyboard-prompt/scripts/lintlib/spec.py")
 TABLE = Path("docs/判据执行对照表.md")

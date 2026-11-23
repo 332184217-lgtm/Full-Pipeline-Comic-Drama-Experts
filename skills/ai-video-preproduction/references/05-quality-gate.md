@@ -5,7 +5,7 @@
 **输出**：六级评分报告 + 降级方案汇总 + 补镜头计划 + 声音字幕策略 + 交付规格
 **下一阶段**：06 完成校验
 
-> **延伸参考**：片段质量检查项与缺陷修复（含「切/挡/替/修」四字诀）见 [creation-library.md](creation-library.md) 第 14 节；关键镜头测试清单见第 11 节。
+> **延伸参考**：片段质量检查项与缺陷修复（含「切/挡/替/修」四字诀）见 [creation-library.md](creation-library.md) 第 14 节；关键镜头测试清单见第 11 节。**眼部渲染穿帮**（「眼眶泛红／泪光闪烁」类 10 词禁用与 L1–L4 四档替代）见 `skills/cinematic-storyboard-prompt/references/facs-micro-expression.md` §十。
 
 ## 5.1 素材评级标准预设
 

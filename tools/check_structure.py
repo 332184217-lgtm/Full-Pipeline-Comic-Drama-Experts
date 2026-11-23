@@ -21,6 +21,11 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _console import force_utf8_stdout  # noqa: E402
+
+force_utf8_stdout()
+
 CN = "零一二三四五六七八九"
 
 

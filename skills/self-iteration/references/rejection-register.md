@@ -57,7 +57,7 @@
 
 **综合 82（安全 24/功能 20/密度 18/迭代 13/可用 7），判定＝部分吸收**：低于叙事分镜基线 97，不整包吸收；但含多个本地零覆盖类，走 r2/r4 先例的部分吸收出口——已吸收 4 项（FACS 表情层→新 ref `facs-micro-expression.md`；场面调度决策层→新 ref `blocking-direction.md`；H3 实战坑含 issue #17 互串缓解→`model-feeding-templates.md` §3.6；语速四档＋密度上下限→`dialogue-and-offscreen.md` §九，**与本地 W-23 的 4 字/秒闸门冲突已标注待主理人裁决、闸门未动**）。
 
-**拒绝其余的理由**：①主体（剧本/分镜/打戏/资产引擎）与本地 93–97 分域强覆盖等价或更弱，装进来＝两套真源；②C1~C30 机检体系与本地 51 条 lint 各自绑定自家稿格式，不可互换；③`sd-real-engine` 的 r1-combat-core 族是本地 `combat-storyboard` 的**上游同源**（.scratch/rc_* 即其旧版），本地已按 93 分口径蒸馏，重读无增量；④OpenClaw 锁系统/七段式投喂格式与本库 v2.2 契约不同构。
+**拒绝其余的理由**：①主体（剧本/分镜/打戏/资产引擎）与本地 93–97 分域强覆盖等价或更弱，装进来＝两套真源；②C1~C30 机检体系与本地 52 条 lint 各自绑定自家稿格式，不可互换；③`sd-real-engine` 的 r1-combat-core 族是本地 `combat-storyboard` 的**上游同源**（.scratch/rc_* 即其旧版），本地已按 93 分口径蒸馏，重读无增量；④OpenClaw 锁系统/七段式投喂格式与本库 v2.2 契约不同构。
 
 **未读透声明**：全包 141 份 md／约 127 万字，本轮实读约 800 行（facs/wenxi/dialogue-speed/blocking/h3-adapter 全文＋结构清单）＜总量 1%——**不下终判**，style-bible（74 导演卡）、emotion-beat-curve、vo-os-weaving、dialogue-doctor-7d、storyboard-sheet-template（面板链）排队下轮深挖。**→ r14（2026-11-14）已深挖该池 9 份约 1500 行：吸收 3 类（VO/OS 篇幅纪律、FACS 配方+六阶段、导演落地度），其余只记录（理由见 r14 报告）。→ r15（2026-11-14）按用户指令「完全拆解吸收为止」四路代理拆完全包 143 份：吸收 34 份（约 60 类判据落库、3 新参考文件）、只记录 84、拒绝 25（明细见 `work/self-iteration/2026-11-14-r2-完全拆解.md`）。终局：该包拆解完毕，候选池清空。**
 
@@ -454,3 +454,39 @@
 **替代方案**：无（既有判据覆盖；第 09 集草稿交付前人工过 continuity-audit L200 清单即可）。
 
 **引用**：work/self-iteration/2026-11-22-r30-语料评分第一批与G5闸.md §二
+
+---
+
+### 2026-11-22｜script-writing-studio v1.6.1：五组拒收（r33）
+
+**请求原话**：「OK，我更新了大包了，尤其是提示词方面的，你给我拆解评分吸收」。
+
+**拒掉的五组，逐条理由**：
+
+| 拒收项 | 为什么不做 |
+|:--|:--|
+| `action.md` 整套动作层（动作三问 / 镜头级八要素 / 力学链 / 打击线三型 / 守方对位） | 打斗域 93，`combat-storyboard` 与 `打斗-分段生成与跨镜流畅.md`（r11）已覆盖且更细；唯一新东西是「动作三问」的问法，不构成判据缺口 |
+| 微表情 0.3–0.8 秒与三段式（触发→变化→回落） | `facs-micro-expression.md` §五 已有强度三档（痕 10–25% / 显 30–55% / 强 60–80%）与起-hold-落，同机制两种写法 |
+| `99-crew-playbook` 经验传承机制 | 与本库轮次报告 + 拒收档案 + 候选台账同一机制，本库准入更硬（G5「谁查它」＋「没有分不许改判据」）；只取 2 条实测判据（切点前置 → S-07、眼眶泛红＝红眼圈 → F-01） |
+| 平台时长分档 2.5 = 30s ／ 1900 字符上限 | r31 `seedance2-prompt-gates.md` 已写「≤1900 目标 / 2000 硬上限」，重复 |
+| 3 个 Python 机械闸门 + `02d-scorecard.md` 评分卡 | 本库 52 条 lint + golden + 三态退出码更强；该包自己在 v1.6.1 里把 5 个文件删了（DEL），作者已放弃这条路线 |
+
+**替代方案**：无。四组已有等价物；playbook 只取判据不取机制。
+
+**引用**：`work/self-iteration/2026-11-22-r33-新版专家包拆解吸收.md` §二/§四
+
+---
+
+### 2026-11-22｜r32 `dramaExpert-skill.zip`（本机 zip，主理人直接投喂）只记录
+
+**请求原话**：「拆解一下这个技能 D:\文件\技能\dramaExpert-skill.zip，看是否有值得吸收的」。
+
+**候选构成**：`dramaExpert/SKILL.md` + `references/{action,camera,guard,platforms}.md`，纯 Markdown，无可执行文件，**无 LICENSE（license=none）**。
+
+**综合 47 < 基线 81（Seedance 适配域）**：安全 24（纯 md 但无许可，按 vetting-protocol「只能读思路，一个字不能抄」）／功能 6（同域本库 cinematic+combat+model-feeding-templates 更完整）／密度 10（原则性居多，带依据判据极少）／迭代 0（一次性发布）／可用 7（平台参数表与本库官方投喂模版不同构，需替换）。
+
+**为什么不吸收**：四份 references 逐一对位后均是「同领域但只是写法不同」——action.md 与本库 combat-storyboard 出招三问/力学链/打击线终点=接触帧同构；camera.md 弱于 shot-language/shot-grammar；guard.md 被 rendering-rules + cinematic-checklist 覆盖；platforms.md 的 Seedance 2.5/2.0、JiMeng 3.0、Kling、Runway 参数表属时效数据，与 model-feeding-templates 官方模版体系非同一格式。叠加无许可 → 连照搬原文这条退路也关闭。
+
+**替代方案**：无（本库同域覆盖更强）。
+
+**引用**：`work/self-iteration/2026-11-22-r32-外部技能-dramaExpert-吸收评估.md`

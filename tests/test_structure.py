@@ -231,10 +231,15 @@ class TestLintPackageSplit(unittest.TestCase):
         整句跨 Script 行拼接不连续（ep10 实测整句级 71/85＝83.5%，14 条假阳全是拼接造成），
         台词行自洽（实测 13/13＝100%，零假阳）。语料只有 ep10 一份 v2 稿有原文块，
         所以阈值取「找不到即报」，等后续 38 集转 v2 后按台账复核。
+
+        2026-11-23 r34 W 38→39：新增 `W-39` 眼部毒词（`眼眶泛红`/`泪光闪烁`/`热泪盈眶` 等 10 词）——
+        这类词是标签不是画面，写的人以为在传情绪，模型只能照着画一对红眼睛；同义替换会绕开白名单，
+        所以定成扫到即改、不看语境；只扫画面描述行与时间轴 body，关联剧本/原文块引文豁免（那里是原文）。
+        **提示**级不阻断。
         """
         p = [c for c in L.RULES if c.startswith("P")]
         w = [c for c in L.RULES if c.startswith("W")]
-        self.assertEqual((len(p), len(w)), (13, 38),
+        self.assertEqual((len(p), len(w)), (13, 39),
                          f"规则总数变了：P {len(p)} / W {len(w)}")
 
 

@@ -41,6 +41,11 @@ import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _console import force_utf8_stdout  # noqa: E402
+
+force_utf8_stdout()
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = Path("D:/文件/视频/资料")
 DEFAULT_OUT = ROOT / "corpus"

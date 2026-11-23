@@ -40,7 +40,9 @@ def run(root, table=None):
     cmd = [sys.executable, str(SCRIPT), "--root", str(root)]
     if table is not None:
         cmd += ["--table", str(table)]
-    return subprocess.run(cmd, capture_output=True, text=True)
+    # 入口钉 UTF-8（tools/_console），父进程按 UTF-8 解，否则 GBK 解码崩。
+    return subprocess.run(cmd, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace")
 
 
 def make_env(current="r1", tasks=None, rounds=None, with_report=True):
@@ -138,7 +140,8 @@ class TestIterationTable(unittest.TestCase):
 
     def test_real_table_passes(self):
         """真实主控表必须通过——表写坏了 V1 立刻红。"""
-        r = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True)
+        r = subprocess.run([sys.executable, str(SCRIPT)], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("迭代表通过", r.stdout)
 

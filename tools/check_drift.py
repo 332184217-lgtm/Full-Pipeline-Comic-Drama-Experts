@@ -25,6 +25,11 @@ import hashlib
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _console import force_utf8_stdout  # noqa: E402
+
+force_utf8_stdout()
+
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "skills"
 PKG = ROOT / "专家团/manju-storyboard-studio/skills"
