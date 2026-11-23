@@ -1,0 +1,1940 @@
+{
+  "font_size": 0.4,
+  "font_color": "#FFFFFF",
+  "background_alpha": 0.5,
+  "background_color": "#9C27B0",
+  "Stroke": "none",
+  "type": "AIsubtitle",
+  "lang": "zh",
+  "version": "sync-v1.7.0.4",
+  "body": [
+    {
+      "from": 0.32,
+      "to": 1.6,
+      "sid": 1,
+      "location": 2,
+      "content": "咱们先看一下这一段",
+      "music": 0.0
+    },
+    {
+      "from": 1.6,
+      "to": 4.16,
+      "sid": 2,
+      "location": 2,
+      "content": "你感觉一下这个分镜怎么样",
+      "music": 0.0
+    },
+    {
+      "from": 12.44,
+      "to": 14.94,
+      "sid": 3,
+      "location": 2,
+      "content": "这段婚姻怎么样呢",
+      "music": 0.0
+    },
+    {
+      "from": 14.94,
+      "to": 15.88,
+      "sid": 4,
+      "location": 2,
+      "content": "很难说",
+      "music": 0.0
+    },
+    {
+      "from": 15.88,
+      "to": 16.49,
+      "sid": 5,
+      "location": 2,
+      "content": "对不对",
+      "music": 0.0
+    },
+    {
+      "from": 16.49,
+      "to": 18.41,
+      "sid": 6,
+      "location": 2,
+      "content": "就是好像呢也挺热闹的",
+      "music": 0.0
+    },
+    {
+      "from": 18.41,
+      "to": 20.09,
+      "sid": 7,
+      "location": 2,
+      "content": "你看这么多角度乱七八糟的",
+      "music": 0.0
+    },
+    {
+      "from": 20.09,
+      "to": 21.43,
+      "sid": 8,
+      "location": 2,
+      "content": "切起来挺顺滑的",
+      "music": 0.0
+    },
+    {
+      "from": 21.43,
+      "to": 23.67,
+      "sid": 9,
+      "location": 2,
+      "content": "但是呀好像内容不太清晰",
+      "music": 0.0
+    },
+    {
+      "from": 23.67,
+      "to": 24.56,
+      "sid": 10,
+      "location": 2,
+      "content": "就是看完之后啊",
+      "music": 0.0
+    },
+    {
+      "from": 24.56,
+      "to": 25.64,
+      "sid": 11,
+      "location": 2,
+      "content": "没有什么印象",
+      "music": 0.0
+    },
+    {
+      "from": 25.64,
+      "to": 28.66,
+      "sid": 12,
+      "location": 2,
+      "content": "或者说正是因为他挺热闹的",
+      "music": 0.0
+    },
+    {
+      "from": 28.66,
+      "to": 30.5,
+      "sid": 13,
+      "location": 2,
+      "content": "导致内容不清晰",
+      "music": 0.0
+    },
+    {
+      "from": 30.5,
+      "to": 31.14,
+      "sid": 14,
+      "location": 2,
+      "content": "同意吗",
+      "music": 0.0
+    },
+    {
+      "from": 31.14,
+      "to": 35.28,
+      "sid": 15,
+      "location": 2,
+      "content": "所以呢咱们这个视频给大家讲一个所谓的万能的分镜思路",
+      "music": 0.0
+    },
+    {
+      "from": 35.28,
+      "to": 38.2,
+      "sid": 16,
+      "location": 2,
+      "content": "这不是标题党哈啊咱们说套路没法是万能的",
+      "music": 0.0
+    },
+    {
+      "from": 38.2,
+      "to": 40.42,
+      "sid": 17,
+      "location": 2,
+      "content": "但是思路可以是通用的",
+      "music": 0.0
+    },
+    {
+      "from": 40.42,
+      "to": 42.2,
+      "sid": 18,
+      "location": 2,
+      "content": "咱管它叫万能的好了",
+      "music": 0.0
+    },
+    {
+      "from": 42.2,
+      "to": 45.32,
+      "sid": 19,
+      "location": 2,
+      "content": "有朋友说老白这个不就是你切的镜头太多了吗",
+      "music": 0.0
+    },
+    {
+      "from": 45.32,
+      "to": 47.24,
+      "sid": 20,
+      "location": 2,
+      "content": "咱给他少切一点试一下",
+      "music": 0.0
+    },
+    {
+      "from": 47.24,
+      "to": 48.52,
+      "sid": 21,
+      "location": 2,
+      "content": "比如说一个内容啊",
+      "music": 0.0
+    },
+    {
+      "from": 48.52,
+      "to": 50.94,
+      "sid": 22,
+      "location": 2,
+      "content": "咱给他保留一个镜头",
+      "music": 0.0
+    },
+    {
+      "from": 54.24,
+      "to": 55.68,
+      "sid": 23,
+      "location": 2,
+      "content": "诶好像好多了",
+      "music": 0.0
+    },
+    {
+      "from": 55.68,
+      "to": 56.16,
+      "sid": 24,
+      "location": 2,
+      "content": "是不是啊",
+      "music": 0.0
+    },
+    {
+      "from": 56.16,
+      "to": 56.96,
+      "sid": 25,
+      "location": 2,
+      "content": "不是没有问题啊",
+      "music": 0.0
+    },
+    {
+      "from": 56.96,
+      "to": 57.64,
+      "sid": 26,
+      "location": 2,
+      "content": "咱们等会再说",
+      "music": 0.0
+    },
+    {
+      "from": 57.64,
+      "to": 58.18,
+      "sid": 27,
+      "location": 2,
+      "content": "先往后走",
+      "music": 0.0
+    },
+    {
+      "from": 58.18,
+      "to": 59.74,
+      "sid": 28,
+      "location": 2,
+      "content": "他进了这个小屋",
+      "music": 0.0
+    },
+    {
+      "from": 59.74,
+      "to": 61.44,
+      "sid": 29,
+      "location": 2,
+      "content": "看到桌上有个招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 61.44,
+      "to": 63.19,
+      "sid": 30,
+      "location": 2,
+      "content": "诶往外看",
+      "music": 0.0
+    },
+    {
+      "from": 63.19,
+      "to": 65.09,
+      "sid": 31,
+      "location": 2,
+      "content": "刚才那个招财猫不见了",
+      "music": 0.0
+    },
+    {
+      "from": 65.09,
+      "to": 66.27,
+      "sid": 32,
+      "location": 2,
+      "content": "再往里看",
+      "music": 0.0
+    },
+    {
+      "from": 66.27,
+      "to": 68.13,
+      "sid": 33,
+      "location": 2,
+      "content": "里边儿这个招财猫也不见了",
+      "music": 0.0
+    },
+    {
+      "from": 68.13,
+      "to": 68.51,
+      "sid": 34,
+      "location": 2,
+      "content": "嘶",
+      "music": 0.0
+    },
+    {
+      "from": 68.51,
+      "to": 70.15,
+      "sid": 35,
+      "location": 2,
+      "content": "诶感觉怎么样呢",
+      "music": 0.0
+    },
+    {
+      "from": 70.15,
+      "to": 71.99,
+      "sid": 36,
+      "location": 2,
+      "content": "本身这个内容感觉也还行",
+      "music": 0.0
+    },
+    {
+      "from": 71.99,
+      "to": 73.93,
+      "sid": 37,
+      "location": 2,
+      "content": "就是门口放了一个招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 73.93,
+      "to": 76.15,
+      "sid": 38,
+      "location": 2,
+      "content": "小屋里竟然出现了招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 76.15,
+      "to": 77.38,
+      "sid": 39,
+      "location": 2,
+      "content": "门口的招财猫不见了",
+      "music": 0.0
+    },
+    {
+      "from": 77.38,
+      "to": 79.52,
+      "sid": 40,
+      "location": 2,
+      "content": "屋里的招财猫也不见了哦",
+      "music": 0.0
+    },
+    {
+      "from": 79.52,
+      "to": 81.92,
+      "sid": 41,
+      "location": 2,
+      "content": "你看这个悬疑的感觉出现了是吧",
+      "music": 0.0
+    },
+    {
+      "from": 81.92,
+      "to": 83.18,
+      "sid": 42,
+      "location": 2,
+      "content": "像个鬼片似的",
+      "music": 0.0
+    },
+    {
+      "from": 83.18,
+      "to": 85.36,
+      "sid": 43,
+      "location": 2,
+      "content": "但是咱分镜呈现完了之后啊",
+      "music": 0.0
+    },
+    {
+      "from": 85.36,
+      "to": 86.42,
+      "sid": 44,
+      "location": 2,
+      "content": "这很平淡",
+      "music": 0.0
+    },
+    {
+      "from": 86.42,
+      "to": 87.54,
+      "sid": 45,
+      "location": 2,
+      "content": "不是内容的问题",
+      "music": 0.0
+    },
+    {
+      "from": 87.54,
+      "to": 90.68,
+      "sid": 46,
+      "location": 2,
+      "content": "就是呈现内容的思路的问题",
+      "music": 0.0
+    },
+    {
+      "from": 90.68,
+      "to": 92.86,
+      "sid": 47,
+      "location": 2,
+      "content": "诶咱们就是有点平铺直叙了",
+      "music": 0.0
+    },
+    {
+      "from": 92.86,
+      "to": 94.06,
+      "sid": 48,
+      "location": 2,
+      "content": "那可不就平吗",
+      "music": 0.0
+    },
+    {
+      "from": 94.06,
+      "to": 100.0,
+      "sid": 49,
+      "location": 2,
+      "content": "也就是说我们要分别的向观众强调这一些重点",
+      "music": 0.0
+    },
+    {
+      "from": 100.0,
+      "to": 100.58,
+      "sid": 50,
+      "location": 2,
+      "content": "同意吗",
+      "music": 0.0
+    },
+    {
+      "from": 100.58,
+      "to": 102.38,
+      "sid": 51,
+      "location": 2,
+      "content": "他才会出现这个悬疑的感觉",
+      "music": 0.0
+    },
+    {
+      "from": 102.38,
+      "to": 104.22,
+      "sid": 52,
+      "location": 2,
+      "content": "而不是去拍什么拖鞋了",
+      "music": 0.0
+    },
+    {
+      "from": 104.22,
+      "to": 105.02,
+      "sid": 53,
+      "location": 2,
+      "content": "钥匙这些诶",
+      "music": 0.0
+    },
+    {
+      "from": 105.02,
+      "to": 106.02,
+      "sid": 54,
+      "location": 2,
+      "content": "这个思路很好理解",
+      "music": 0.0
+    },
+    {
+      "from": 106.02,
+      "to": 106.4,
+      "sid": 55,
+      "location": 2,
+      "content": "对不对",
+      "music": 0.0
+    },
+    {
+      "from": 106.4,
+      "to": 107.64,
+      "sid": 56,
+      "location": 2,
+      "content": "我想给观众看的东西",
+      "music": 0.0
+    },
+    {
+      "from": 107.64,
+      "to": 108.64,
+      "sid": 57,
+      "location": 2,
+      "content": "想给观众强烈的东西",
+      "music": 0.0
+    },
+    {
+      "from": 108.64,
+      "to": 109.7,
+      "sid": 58,
+      "location": 2,
+      "content": "我使劲给他看",
+      "music": 0.0
+    },
+    {
+      "from": 109.7,
+      "to": 110.36,
+      "sid": 59,
+      "location": 2,
+      "content": "反复的拍",
+      "music": 0.0
+    },
+    {
+      "from": 110.36,
+      "to": 110.86,
+      "sid": 60,
+      "location": 2,
+      "content": "给他看",
+      "music": 0.0
+    },
+    {
+      "from": 110.86,
+      "to": 113.69,
+      "sid": 61,
+      "location": 2,
+      "content": "而不想让观众注意到的东西就不给他看",
+      "music": 0.0
+    },
+    {
+      "from": 113.69,
+      "to": 115.37,
+      "sid": 62,
+      "location": 2,
+      "content": "比如说他进屋呀",
+      "music": 0.0
+    },
+    {
+      "from": 115.37,
+      "to": 116.39,
+      "sid": 63,
+      "location": 2,
+      "content": "我都用全景来拍",
+      "music": 0.0
+    },
+    {
+      "from": 116.39,
+      "to": 119.5,
+      "sid": 64,
+      "location": 2,
+      "content": "然后招财猫单独切一下",
+      "music": 0.0
+    },
+    {
+      "from": 119.94,
+      "to": 121.76,
+      "sid": 65,
+      "location": 2,
+      "content": "然后他再进这个小屋",
+      "music": 0.0
+    },
+    {
+      "from": 121.76,
+      "to": 122.22,
+      "sid": 66,
+      "location": 2,
+      "content": "哎",
+      "music": 0.0
+    },
+    {
+      "from": 122.22,
+      "to": 124.3,
+      "sid": 67,
+      "location": 2,
+      "content": "一下子这一段重点就清晰了",
+      "music": 0.0
+    },
+    {
+      "from": 124.3,
+      "to": 124.74,
+      "sid": 68,
+      "location": 2,
+      "content": "同意吗",
+      "music": 0.0
+    },
+    {
+      "from": 124.74,
+      "to": 125.54,
+      "sid": 69,
+      "location": 2,
+      "content": "就是招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 125.54,
+      "to": 127.72,
+      "sid": 70,
+      "location": 2,
+      "content": "你看这不就思路就来了嘛",
+      "music": 0.0
+    },
+    {
+      "from": 127.72,
+      "to": 129.82,
+      "sid": 71,
+      "location": 2,
+      "content": "就是我想给观众看的东西啊",
+      "music": 0.0
+    },
+    {
+      "from": 129.82,
+      "to": 132.35,
+      "sid": 72,
+      "location": 2,
+      "content": "多拍不想给观众看的东西呢",
+      "music": 0.0
+    },
+    {
+      "from": 132.35,
+      "to": 134.29,
+      "sid": 73,
+      "location": 2,
+      "content": "少拍甚至不拍诶",
+      "music": 0.0
+    },
+    {
+      "from": 134.29,
+      "to": 135.17,
+      "sid": 74,
+      "location": 2,
+      "content": "问题就来了",
+      "music": 0.0
+    },
+    {
+      "from": 135.17,
+      "to": 137.3,
+      "sid": 75,
+      "location": 2,
+      "content": "咱们这一段就想让观众看招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 137.3,
+      "to": 140.31,
+      "sid": 76,
+      "location": 2,
+      "content": "那这个走路为什么要让观众看呢",
+      "music": 0.0
+    },
+    {
+      "from": 140.31,
+      "to": 141.59,
+      "sid": 77,
+      "location": 2,
+      "content": "那你说老白怎么办呢",
+      "music": 0.0
+    },
+    {
+      "from": 141.59,
+      "to": 142.55,
+      "sid": 78,
+      "location": 2,
+      "content": "这不是走位吗",
+      "music": 0.0
+    },
+    {
+      "from": 142.55,
+      "to": 143.93,
+      "sid": 79,
+      "location": 2,
+      "content": "走位能不表现吗",
+      "music": 0.0
+    },
+    {
+      "from": 143.93,
+      "to": 145.72,
+      "sid": 80,
+      "location": 2,
+      "content": "咱可以这么来拍",
+      "music": 0.0
+    },
+    {
+      "from": 145.72,
+      "to": 147.2,
+      "sid": 81,
+      "location": 2,
+      "content": "进门儿还用这个镜头",
+      "music": 0.0
+    },
+    {
+      "from": 147.2,
+      "to": 147.82,
+      "sid": 82,
+      "location": 2,
+      "content": "为啥呀",
+      "music": 0.0
+    },
+    {
+      "from": 147.82,
+      "to": 149.32,
+      "sid": 83,
+      "location": 2,
+      "content": "招财猫在他手里啊",
+      "music": 0.0
+    },
+    {
+      "from": 149.32,
+      "to": 150.14,
+      "sid": 84,
+      "location": 2,
+      "content": "挺显眼的",
+      "music": 0.0
+    },
+    {
+      "from": 150.14,
+      "to": 152.43,
+      "sid": 85,
+      "location": 2,
+      "content": "就比那个全景进门要好",
+      "music": 0.0
+    },
+    {
+      "from": 152.43,
+      "to": 154.15,
+      "sid": 86,
+      "location": 2,
+      "content": "然后放招财猫的时候呢",
+      "music": 0.0
+    },
+    {
+      "from": 154.15,
+      "to": 155.17,
+      "sid": 87,
+      "location": 2,
+      "content": "用这个角度",
+      "music": 0.0
+    },
+    {
+      "from": 155.17,
+      "to": 158.13,
+      "sid": 88,
+      "location": 2,
+      "content": "它就可以在这一个镜头之内完成走位",
+      "music": 0.0
+    },
+    {
+      "from": 158.13,
+      "to": 161.6,
+      "sid": 89,
+      "location": 2,
+      "content": "而我们想让观众看到招财猫一直处在画面重要的位置",
+      "music": 0.0
+    },
+    {
+      "from": 161.6,
+      "to": 164.0,
+      "sid": 90,
+      "location": 2,
+      "content": "那么咱们想给观众呈现的重点就做到了",
+      "music": 0.0
+    },
+    {
+      "from": 164.0,
+      "to": 165.58,
+      "sid": 91,
+      "location": 2,
+      "content": "就是门口放了一个招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 165.58,
+      "to": 166.6,
+      "sid": 92,
+      "location": 2,
+      "content": "咱们用的什么手法呢",
+      "music": 0.0
+    },
+    {
+      "from": 166.6,
+      "to": 168.1,
+      "sid": 93,
+      "location": 2,
+      "content": "就是想让观众看到东西多拍",
+      "music": 0.0
+    },
+    {
+      "from": 168.1,
+      "to": 170.3,
+      "sid": 94,
+      "location": 2,
+      "content": "不想让观众看到东西呢少拍甚至不拍",
+      "music": 0.0
+    },
+    {
+      "from": 170.3,
+      "to": 172.6,
+      "sid": 95,
+      "location": 2,
+      "content": "那么咱就做到了强调的效果",
+      "music": 0.0
+    },
+    {
+      "from": 172.6,
+      "to": 174.22,
+      "sid": 96,
+      "location": 2,
+      "content": "哎咱们强调的手法不止这一个",
+      "music": 0.0
+    },
+    {
+      "from": 174.22,
+      "to": 174.96,
+      "sid": 97,
+      "location": 2,
+      "content": "往后看",
+      "music": 0.0
+    },
+    {
+      "from": 174.96,
+      "to": 177.56,
+      "sid": 98,
+      "location": 2,
+      "content": "他进了门之后看到招财猫了",
+      "music": 0.0
+    },
+    {
+      "from": 177.56,
+      "to": 179.22,
+      "sid": 99,
+      "location": 2,
+      "content": "我们是不是就切招财猫呢",
+      "music": 0.0
+    },
+    {
+      "from": 179.22,
+      "to": 180.9,
+      "sid": 100,
+      "location": 2,
+      "content": "不是先卖一会儿关子",
+      "music": 0.0
+    },
+    {
+      "from": 180.9,
+      "to": 182.18,
+      "sid": 101,
+      "location": 2,
+      "content": "甚至我还在切一个镜头呢",
+      "music": 0.0
+    },
+    {
+      "from": 182.18,
+      "to": 183.12,
+      "sid": 102,
+      "location": 2,
+      "content": "看看他的反应",
+      "music": 0.0
+    },
+    {
+      "from": 183.12,
+      "to": 184.54,
+      "sid": 103,
+      "location": 2,
+      "content": "那么这个能起到什么效果呢",
+      "music": 0.0
+    },
+    {
+      "from": 184.54,
+      "to": 186.7,
+      "sid": 104,
+      "location": 2,
+      "content": "观众就会觉得哎什么东西看见什么了",
+      "music": 0.0
+    },
+    {
+      "from": 186.7,
+      "to": 187.3,
+      "sid": 105,
+      "location": 2,
+      "content": "快给我看",
+      "music": 0.0
+    },
+    {
+      "from": 187.3,
+      "to": 189.02,
+      "sid": 106,
+      "location": 2,
+      "content": "那么观众就瞪大眼睛等着看了",
+      "music": 0.0
+    },
+    {
+      "from": 189.02,
+      "to": 191.14,
+      "sid": 107,
+      "location": 2,
+      "content": "然然后我们再出现招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 191.14,
+      "to": 193.26,
+      "sid": 108,
+      "location": 2,
+      "content": "那么观众就会一下注意到了",
+      "music": 0.0
+    },
+    {
+      "from": 193.26,
+      "to": 193.62,
+      "sid": 109,
+      "location": 2,
+      "content": "为什么呀",
+      "music": 0.0
+    },
+    {
+      "from": 193.62,
+      "to": 195.18,
+      "sid": 110,
+      "location": 2,
+      "content": "因为他前头已经提起注意力了",
+      "music": 0.0
+    },
+    {
+      "from": 195.18,
+      "to": 196.02,
+      "sid": 111,
+      "location": 2,
+      "content": "准备好看了",
+      "music": 0.0
+    },
+    {
+      "from": 196.02,
+      "to": 198.58,
+      "sid": 112,
+      "location": 2,
+      "content": "那么这个手法呢咱们管它叫控制信息",
+      "music": 0.0
+    },
+    {
+      "from": 198.58,
+      "to": 199.56,
+      "sid": 113,
+      "location": 2,
+      "content": "就是撑着啊",
+      "music": 0.0
+    },
+    {
+      "from": 199.56,
+      "to": 200.5,
+      "sid": 114,
+      "location": 2,
+      "content": "明明有信息",
+      "music": 0.0
+    },
+    {
+      "from": 200.5,
+      "to": 201.1,
+      "sid": 115,
+      "location": 2,
+      "content": "我要给你看",
+      "music": 0.0
+    },
+    {
+      "from": 201.1,
+      "to": 202.18,
+      "sid": 116,
+      "location": 2,
+      "content": "就是桌上放了一个招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 202.18,
+      "to": 203.48,
+      "sid": 117,
+      "location": 2,
+      "content": "但是我前面先不给你看",
+      "music": 0.0
+    },
+    {
+      "from": 203.48,
+      "to": 204.2,
+      "sid": 118,
+      "location": 2,
+      "content": "我撑着",
+      "music": 0.0
+    },
+    {
+      "from": 204.2,
+      "to": 205.24,
+      "sid": 119,
+      "location": 2,
+      "content": "那么你会特别想看",
+      "music": 0.0
+    },
+    {
+      "from": 205.24,
+      "to": 206.44,
+      "sid": 120,
+      "location": 2,
+      "content": "然后我再呈现给你的时候",
+      "music": 0.0
+    },
+    {
+      "from": 206.44,
+      "to": 208.1,
+      "sid": 121,
+      "location": 2,
+      "content": "你会有一种哎呦这个效果",
+      "music": 0.0
+    },
+    {
+      "from": 208.1,
+      "to": 209.9,
+      "sid": 122,
+      "location": 2,
+      "content": "那么就起到了强调的作用",
+      "music": 0.0
+    },
+    {
+      "from": 209.9,
+      "to": 211.26,
+      "sid": 123,
+      "location": 2,
+      "content": "你看又学了一个手法",
+      "music": 0.0
+    },
+    {
+      "from": 211.26,
+      "to": 211.86,
+      "sid": 124,
+      "location": 2,
+      "content": "还没完呢",
+      "music": 0.0
+    },
+    {
+      "from": 211.86,
+      "to": 213.94,
+      "sid": 125,
+      "location": 2,
+      "content": "用咱们前面那个想给观众看的东西",
+      "music": 0.0
+    },
+    {
+      "from": 213.94,
+      "to": 215.06,
+      "sid": 126,
+      "location": 2,
+      "content": "多拍这个思路",
+      "music": 0.0
+    },
+    {
+      "from": 215.06,
+      "to": 217.08,
+      "sid": 127,
+      "location": 2,
+      "content": "咱再多给招财猫一些镜头",
+      "music": 0.0
+    },
+    {
+      "from": 217.08,
+      "to": 218.22,
+      "sid": 128,
+      "location": 2,
+      "content": "给点局部的镜头",
+      "music": 0.0
+    },
+    {
+      "from": 218.22,
+      "to": 219.72,
+      "sid": 129,
+      "location": 2,
+      "content": "再给一个放在桌上的镜头",
+      "music": 0.0
+    },
+    {
+      "from": 219.72,
+      "to": 223.16,
+      "sid": 130,
+      "location": 2,
+      "content": "那么这个点咱们就做到了下一个点呀",
+      "music": 0.0
+    },
+    {
+      "from": 223.16,
+      "to": 224.18,
+      "sid": 131,
+      "location": 2,
+      "content": "不好做了",
+      "music": 0.0
+    },
+    {
+      "from": 224.18,
+      "to": 226.56,
+      "sid": 132,
+      "location": 2,
+      "content": "咱们要强调他有咱多拍可以呀",
+      "music": 0.0
+    },
+    {
+      "from": 226.56,
+      "to": 228.28,
+      "sid": 133,
+      "location": 2,
+      "content": "那强调他没有怎么拍呢",
+      "music": 0.0
+    },
+    {
+      "from": 228.28,
+      "to": 228.88,
+      "sid": 134,
+      "location": 2,
+      "content": "不好拍",
+      "music": 0.0
+    },
+    {
+      "from": 228.88,
+      "to": 230.12,
+      "sid": 135,
+      "location": 2,
+      "content": "咱们可以用这个方法",
+      "music": 0.0
+    },
+    {
+      "from": 230.12,
+      "to": 233.38,
+      "sid": 136,
+      "location": 2,
+      "content": "就是前头他有的时候那个画面啊",
+      "music": 0.0
+    },
+    {
+      "from": 233.38,
+      "to": 234.5,
+      "sid": 137,
+      "location": 2,
+      "content": "给观众留下印象",
+      "music": 0.0
+    },
+    {
+      "from": 234.5,
+      "to": 235.9,
+      "sid": 138,
+      "location": 2,
+      "content": "保留足够长的时间",
+      "music": 0.0
+    },
+    {
+      "from": 235.9,
+      "to": 240.38,
+      "sid": 139,
+      "location": 2,
+      "content": "而当他没有的这个画面呢跟前边有的那个画面形成对比",
+      "music": 0.0
+    },
+    {
+      "from": 240.38,
+      "to": 241.99,
+      "sid": 140,
+      "location": 2,
+      "content": "那观众就意识到了哦",
+      "music": 0.0
+    },
+    {
+      "from": 241.99,
+      "to": 242.99,
+      "sid": 141,
+      "location": 2,
+      "content": "它消失了",
+      "music": 0.0
+    },
+    {
+      "from": 242.99,
+      "to": 243.91,
+      "sid": 142,
+      "location": 2,
+      "content": "那么同样的思路呢",
+      "music": 0.0
+    },
+    {
+      "from": 243.91,
+      "to": 245.51,
+      "sid": 143,
+      "location": 2,
+      "content": "咱们下一个点就好做了是吧",
+      "music": 0.0
+    },
+    {
+      "from": 245.51,
+      "to": 246.38,
+      "sid": 144,
+      "location": 2,
+      "content": "用对比来做",
+      "music": 0.0
+    },
+    {
+      "from": 246.38,
+      "to": 249.96,
+      "sid": 145,
+      "location": 2,
+      "content": "同时呢咱希望跟上一个点的用法呀稍有不同",
+      "music": 0.0
+    },
+    {
+      "from": 249.96,
+      "to": 251.62,
+      "sid": 146,
+      "location": 2,
+      "content": "那么咱控制信息就不要了",
+      "music": 0.0
+    },
+    {
+      "from": 251.62,
+      "to": 252.48,
+      "sid": 147,
+      "location": 2,
+      "content": "咱们反用",
+      "music": 0.0
+    },
+    {
+      "from": 252.48,
+      "to": 254.78,
+      "sid": 148,
+      "location": 2,
+      "content": "咱可以让观众比角色早知道这个信息",
+      "music": 0.0
+    },
+    {
+      "from": 254.78,
+      "to": 256.72,
+      "sid": 149,
+      "location": 2,
+      "content": "然后咱们再加上一点镜头运动",
+      "music": 0.0
+    },
+    {
+      "from": 256.72,
+      "to": 257.88,
+      "sid": 150,
+      "location": 2,
+      "content": "咱们之前讲过镜头运动",
+      "music": 0.0
+    },
+    {
+      "from": 257.88,
+      "to": 259.2,
+      "sid": 151,
+      "location": 2,
+      "content": "一方面可以起到强调作用",
+      "music": 0.0
+    },
+    {
+      "from": 259.2,
+      "to": 259.92,
+      "sid": 152,
+      "location": 2,
+      "content": "前头没有到",
+      "music": 0.0
+    },
+    {
+      "from": 259.92,
+      "to": 260.5,
+      "sid": 153,
+      "location": 2,
+      "content": "这儿有了",
+      "music": 0.0
+    },
+    {
+      "from": 260.5,
+      "to": 264.3,
+      "sid": 154,
+      "location": 2,
+      "content": "再一个呢就是能够建立两个元素之间的连接",
+      "music": 0.0
+    },
+    {
+      "from": 264.3,
+      "to": 267.04,
+      "sid": 155,
+      "location": 2,
+      "content": "产生蒙太奇的效果",
+      "music": 0.0
+    },
+    {
+      "from": 271.96,
+      "to": 273.48,
+      "sid": 156,
+      "location": 2,
+      "content": "哎这个点也就做到了",
+      "music": 0.0
+    },
+    {
+      "from": 273.48,
+      "to": 274.36,
+      "sid": 157,
+      "location": 2,
+      "content": "你看咱们这样的话",
+      "music": 0.0
+    },
+    {
+      "from": 274.36,
+      "to": 277.66,
+      "sid": 158,
+      "location": 2,
+      "content": "就把想给观众强调的东西给强调了出来",
+      "music": 0.0
+    },
+    {
+      "from": 277.66,
+      "to": 279.96,
+      "sid": 159,
+      "location": 2,
+      "content": "咱们这一段啊就不平铺直叙了",
+      "music": 0.0
+    },
+    {
+      "from": 279.96,
+      "to": 281.5,
+      "sid": 160,
+      "location": 2,
+      "content": "它就不会显得平淡了",
+      "music": 0.0
+    },
+    {
+      "from": 281.5,
+      "to": 283.26,
+      "sid": 161,
+      "location": 2,
+      "content": "你说老白有没有别的强调手法",
+      "music": 0.0
+    },
+    {
+      "from": 283.26,
+      "to": 284.02,
+      "sid": 162,
+      "location": 2,
+      "content": "我还想学呢",
+      "music": 0.0
+    },
+    {
+      "from": 284.02,
+      "to": 284.88,
+      "sid": 163,
+      "location": 2,
+      "content": "还有音乐呢",
+      "music": 0.0
+    },
+    {
+      "from": 284.88,
+      "to": 286.02,
+      "sid": 164,
+      "location": 2,
+      "content": "就是没出事的时候",
+      "music": 0.0
+    },
+    {
+      "from": 286.02,
+      "to": 286.86,
+      "sid": 165,
+      "location": 2,
+      "content": "咱不加音乐",
+      "music": 0.0
+    },
+    {
+      "from": 286.86,
+      "to": 289.54,
+      "sid": 166,
+      "location": 2,
+      "content": "出事那个点的时候给它加上音乐",
+      "music": 0.0
+    },
+    {
+      "from": 289.54,
+      "to": 290.92,
+      "sid": 167,
+      "location": 2,
+      "content": "等一会儿咱们加上音乐",
+      "music": 0.0
+    },
+    {
+      "from": 290.92,
+      "to": 292.74,
+      "sid": 168,
+      "location": 2,
+      "content": "看一下完整的这一小段儿片儿",
+      "music": 0.0
+    },
+    {
+      "from": 292.74,
+      "to": 294.68,
+      "sid": 169,
+      "location": 2,
+      "content": "那咱现在说回到咱这个标题",
+      "music": 0.0
+    },
+    {
+      "from": 294.68,
+      "to": 296.16,
+      "sid": 170,
+      "location": 2,
+      "content": "所谓的万能思路",
+      "music": 0.0
+    },
+    {
+      "from": 296.16,
+      "to": 297.74,
+      "sid": 171,
+      "location": 2,
+      "content": "那到底是什么思路呢",
+      "music": 0.0
+    },
+    {
+      "from": 297.74,
+      "to": 300.25,
+      "sid": 172,
+      "location": 2,
+      "content": "就是我想让观众注意到的东西呢",
+      "music": 0.0
+    },
+    {
+      "from": 300.25,
+      "to": 306.03,
+      "sid": 173,
+      "location": 2,
+      "content": "强调不想让观众注意到的东西呢弱化甚至完全删掉",
+      "music": 0.0
+    },
+    {
+      "from": 306.03,
+      "to": 306.93,
+      "sid": 174,
+      "location": 2,
+      "content": "那有人说老白",
+      "music": 0.0
+    },
+    {
+      "from": 306.93,
+      "to": 309.52,
+      "sid": 175,
+      "location": 2,
+      "content": "你现在这个哈也许你这些手法都是有用的",
+      "music": 0.0
+    },
+    {
+      "from": 309.52,
+      "to": 311.88,
+      "sid": 176,
+      "location": 2,
+      "content": "但是我自己在做的时候没有头啊",
+      "music": 0.0
+    },
+    {
+      "from": 311.88,
+      "to": 313.22,
+      "sid": 177,
+      "location": 2,
+      "content": "不知道从哪下手啊",
+      "music": 0.0
+    },
+    {
+      "from": 313.22,
+      "to": 315.8,
+      "sid": 178,
+      "location": 2,
+      "content": "那咱就要提到咱们主镜的概念了",
+      "music": 0.0
+    },
+    {
+      "from": 315.8,
+      "to": 316.62,
+      "sid": 179,
+      "location": 2,
+      "content": "什么叫主镜呢",
+      "music": 0.0
+    },
+    {
+      "from": 316.62,
+      "to": 318.26,
+      "sid": 180,
+      "location": 2,
+      "content": "就是呀我现在有四个小点儿",
+      "music": 0.0
+    },
+    {
+      "from": 318.26,
+      "to": 322.08,
+      "sid": 181,
+      "location": 2,
+      "content": "每一个点呢我先用一张画面来呈现它",
+      "music": 0.0
+    },
+    {
+      "from": 322.08,
+      "to": 323.68,
+      "sid": 182,
+      "location": 2,
+      "content": "你看门口放了一个招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 323.68,
+      "to": 326.0,
+      "sid": 183,
+      "location": 2,
+      "content": "因为我知道后边我要用这个角度去做对比",
+      "music": 0.0
+    },
+    {
+      "from": 326.0,
+      "to": 326.7,
+      "sid": 184,
+      "location": 2,
+      "content": "刚才咱们讲过",
+      "music": 0.0
+    },
+    {
+      "from": 326.7,
+      "to": 331.34,
+      "sid": 185,
+      "location": 2,
+      "content": "所以我用这样的角度招财猫和进门那个位置去做呼应",
+      "music": 0.0
+    },
+    {
+      "from": 331.34,
+      "to": 333.02,
+      "sid": 186,
+      "location": 2,
+      "content": "屋里竟然出现了招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 333.02,
+      "to": 334.78,
+      "sid": 187,
+      "location": 2,
+      "content": "那就是这么个画面",
+      "music": 0.0
+    },
+    {
+      "from": 334.78,
+      "to": 337.56,
+      "sid": 188,
+      "location": 2,
+      "content": "建立招财猫和这个角色的一个关系",
+      "music": 0.0
+    },
+    {
+      "from": 337.56,
+      "to": 338.08,
+      "sid": 189,
+      "location": 2,
+      "content": "第三条",
+      "music": 0.0
+    },
+    {
+      "from": 338.08,
+      "to": 339.2,
+      "sid": 190,
+      "location": 2,
+      "content": "门口招财猫不见了",
+      "music": 0.0
+    },
+    {
+      "from": 339.2,
+      "to": 340.12,
+      "sid": 191,
+      "location": 2,
+      "content": "我们刚才说过了",
+      "music": 0.0
+    },
+    {
+      "from": 340.12,
+      "to": 341.8,
+      "sid": 192,
+      "location": 2,
+      "content": "同样的角度只是招财猫没有了",
+      "music": 0.0
+    },
+    {
+      "from": 341.8,
+      "to": 342.72,
+      "sid": 193,
+      "location": 2,
+      "content": "这俩去做对比",
+      "music": 0.0
+    },
+    {
+      "from": 342.72,
+      "to": 343.56,
+      "sid": 194,
+      "location": 2,
+      "content": "它就有效果",
+      "music": 0.0
+    },
+    {
+      "from": 343.56,
+      "to": 344.88,
+      "sid": 195,
+      "location": 2,
+      "content": "屋里的招财猫也不见了",
+      "music": 0.0
+    },
+    {
+      "from": 344.88,
+      "to": 346.92,
+      "sid": 196,
+      "location": 2,
+      "content": "一样的思路跟这个去做对比",
+      "music": 0.0
+    },
+    {
+      "from": 346.92,
+      "to": 349.21,
+      "sid": 197,
+      "location": 2,
+      "content": "这四个画面就是我们的主镜",
+      "music": 0.0
+    },
+    {
+      "from": 349.21,
+      "to": 350.91,
+      "sid": 198,
+      "location": 2,
+      "content": "我现在有了这四个画面之后",
+      "music": 0.0
+    },
+    {
+      "from": 350.91,
+      "to": 353.79,
+      "sid": 199,
+      "location": 2,
+      "content": "我就可以基于这四个画面去做发散",
+      "music": 0.0
+    },
+    {
+      "from": 353.79,
+      "to": 354.97,
+      "sid": 200,
+      "location": 2,
+      "content": "加入其他的镜头",
+      "music": 0.0
+    },
+    {
+      "from": 354.97,
+      "to": 356.82,
+      "sid": 201,
+      "location": 2,
+      "content": "那么一开始我需要一个人进门的镜头",
+      "music": 0.0
+    },
+    {
+      "from": 356.82,
+      "to": 358.74,
+      "sid": 202,
+      "location": 2,
+      "content": "我为了让观众能看清招财猫呢",
+      "music": 0.0
+    },
+    {
+      "from": 358.74,
+      "to": 361.14,
+      "sid": 203,
+      "location": 2,
+      "content": "让这个角色呀把招财猫拿到显眼的位置上",
+      "music": 0.0
+    },
+    {
+      "from": 361.14,
+      "to": 362.3,
+      "sid": 204,
+      "location": 2,
+      "content": "那么这轱辘就可以了",
+      "music": 0.0
+    },
+    {
+      "from": 362.3,
+      "to": 363.34,
+      "sid": 205,
+      "location": 2,
+      "content": "要做第二个点呢",
+      "music": 0.0
+    },
+    {
+      "from": 363.34,
+      "to": 364.3,
+      "sid": 206,
+      "location": 2,
+      "content": "我不能一下子出来",
+      "music": 0.0
+    },
+    {
+      "from": 364.3,
+      "to": 365.66,
+      "sid": 207,
+      "location": 2,
+      "content": "我可以用控制信息的方法",
+      "music": 0.0
+    },
+    {
+      "from": 365.66,
+      "to": 367.44,
+      "sid": 208,
+      "location": 2,
+      "content": "我要先拍人的反应",
+      "music": 0.0
+    },
+    {
+      "from": 367.44,
+      "to": 368.94,
+      "sid": 209,
+      "location": 2,
+      "content": "然后再出现招财猫",
+      "music": 0.0
+    },
+    {
+      "from": 368.94,
+      "to": 370.72,
+      "sid": 210,
+      "location": 2,
+      "content": "然后招财猫我还得多拍一拍呢",
+      "music": 0.0
+    },
+    {
+      "from": 370.72,
+      "to": 372.1,
+      "sid": 211,
+      "location": 2,
+      "content": "首先有一个它正面的",
+      "music": 0.0
+    },
+    {
+      "from": 372.1,
+      "to": 373.44,
+      "sid": 212,
+      "location": 2,
+      "content": "我还可以拍拍它的局部",
+      "music": 0.0
+    },
+    {
+      "from": 373.44,
+      "to": 377.5,
+      "sid": 213,
+      "location": 2,
+      "content": "那么后边肯定得跟一个这个角色看到招财猫之后的反应啊",
+      "music": 0.0
+    },
+    {
+      "from": 377.5,
+      "to": 380.46,
+      "sid": 214,
+      "location": 2,
+      "content": "不要直接接到这个还是一样的控制信息的这个思路",
+      "music": 0.0
+    },
+    {
+      "from": 380.46,
+      "to": 381.58,
+      "sid": 215,
+      "location": 2,
+      "content": "先拍他的反应",
+      "music": 0.0
+    },
+    {
+      "from": 381.58,
+      "to": 383.36,
+      "sid": 216,
+      "location": 2,
+      "content": "然后招财猫不见了",
+      "music": 0.0
+    },
+    {
+      "from": 383.36,
+      "to": 384.76,
+      "sid": 217,
+      "location": 2,
+      "content": "然后我就可以直接到这个镜头",
+      "music": 0.0
+    },
+    {
+      "from": 384.76,
+      "to": 385.6,
+      "sid": 218,
+      "location": 2,
+      "content": "这个镜头怎么强调啊",
+      "music": 0.0
+    },
+    {
+      "from": 385.6,
+      "to": 386.36,
+      "sid": 219,
+      "location": 2,
+      "content": "加点镜头运动",
+      "music": 0.0
+    },
+    {
+      "from": 386.36,
+      "to": 387.76,
+      "sid": 220,
+      "location": 2,
+      "content": "那么再往后延伸的话",
+      "music": 0.0
+    },
+    {
+      "from": 387.76,
+      "to": 390.62,
+      "sid": 221,
+      "location": 2,
+      "content": "就肯定是他看到招财猫不见了之后的反应",
+      "music": 0.0
+    },
+    {
+      "from": 390.62,
+      "to": 393.08,
+      "sid": 222,
+      "location": 2,
+      "content": "然后就是揭示一下招财猫到底到哪去了",
+      "music": 0.0
+    },
+    {
+      "from": 393.08,
+      "to": 396.84,
+      "sid": 223,
+      "location": 2,
+      "content": "这个就是咱们所谓的分镜的万能的思路",
+      "music": 0.0
+    },
+    {
+      "from": 396.84,
+      "to": 397.98,
+      "sid": 224,
+      "location": 2,
+      "content": "先出主镜",
+      "music": 0.0
+    },
+    {
+      "from": 397.98,
+      "to": 401.48,
+      "sid": 225,
+      "location": 2,
+      "content": "主镜就是我想向观众呈现的核心的内容",
+      "music": 0.0
+    },
+    {
+      "from": 401.48,
+      "to": 404.3,
+      "sid": 226,
+      "location": 2,
+      "content": "就是将来我要向观众强调的内容",
+      "music": 0.0
+    },
+    {
+      "from": 404.3,
+      "to": 405.48,
+      "sid": 227,
+      "location": 2,
+      "content": "然后加入其他镜头",
+      "music": 0.0
+    },
+    {
+      "from": 405.48,
+      "to": 406.6,
+      "sid": 228,
+      "location": 2,
+      "content": "加其他镜头的时候呢",
+      "music": 0.0
+    },
+    {
+      "from": 406.6,
+      "to": 408.94,
+      "sid": 229,
+      "location": 2,
+      "content": "我都围绕着这个主镜去做",
+      "music": 0.0
+    },
+    {
+      "from": 408.94,
+      "to": 410.5,
+      "sid": 230,
+      "location": 2,
+      "content": "按照这种思路做下来",
+      "music": 0.0
+    },
+    {
+      "from": 410.5,
+      "to": 412.46,
+      "sid": 231,
+      "location": 2,
+      "content": "这里边就不可能有废的镜头",
+      "music": 0.0
+    },
+    {
+      "from": 412.46,
+      "to": 416.07,
+      "sid": 232,
+      "location": 2,
+      "content": "所有的镜头都在帮助我们干什么呀",
+      "music": 0.0
+    },
+    {
+      "from": 416.35,
+      "to": 417.33,
+      "sid": 233,
+      "location": 2,
+      "content": "讲故事",
+      "music": 0.0
+    },
+    {
+      "from": 417.33,
+      "to": 419.53,
+      "sid": 234,
+      "location": 2,
+      "content": "那么他肯定就不会平淡",
+      "music": 0.0
+    },
+    {
+      "from": 419.53,
+      "to": 421.19,
+      "sid": 235,
+      "location": 2,
+      "content": "那么也许他不是特别牛逼",
+      "music": 0.0
+    },
+    {
+      "from": 421.19,
+      "to": 423.47,
+      "sid": 236,
+      "location": 2,
+      "content": "主要是那个内容本身也一般哈",
+      "music": 0.0
+    },
+    {
+      "from": 423.47,
+      "to": 425.56,
+      "sid": 237,
+      "location": 2,
+      "content": "但是至少他不会平淡好了",
+      "music": 0.0
+    },
+    {
+      "from": 425.56,
+      "to": 427.04,
+      "sid": 238,
+      "location": 2,
+      "content": "这就是咱们所谓的万能的思路",
+      "music": 0.0
+    },
+    {
+      "from": 427.04,
+      "to": 428.0,
+      "sid": 239,
+      "location": 2,
+      "content": "大家觉得有帮助吗",
+      "music": 0.0
+    },
+    {
+      "from": 428.0,
+      "to": 429.12,
+      "sid": 240,
+      "location": 2,
+      "content": "也请大家多多支持",
+      "music": 0.0
+    },
+    {
+      "from": 429.12,
+      "to": 431.74,
+      "sid": 241,
+      "location": 2,
+      "content": "接下来咱们看一下这一小段的完成品",
+      "music": 0.0
+    }
+  ]
+}
