@@ -6,7 +6,7 @@
 报告顺序变了，人看的顺序就变了，这属于契约变更，不该顺手发生。
 """
 from . import (dialogue, field, format, gap, metadata, pacing, physiology, redundancy,
-               sequence, size, structure, timecode, visibility, wording)
+               sequence, setup, size, structure, timecode, visibility, wording)
 
 
 def run_checks(lines, units, args, rep):
@@ -33,6 +33,7 @@ def run_checks(lines, units, args, rep):
     sequence.check(lines, units, args, rep)      # W-32 同景别连串
     field.check(lines, units, args, rep)         # W-37 焦点写成参数说明
     physiology.check(lines, units, args, rep)    # W-39 眼部毒词（r34 实装）
+    setup.check(lines, units, args, rep)         # W-40 同 setup 连切（r36 实装）
 
     # 12) 参考图汇总
     allrefs = set()

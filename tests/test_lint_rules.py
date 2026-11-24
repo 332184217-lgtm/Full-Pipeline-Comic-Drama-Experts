@@ -542,5 +542,64 @@ class TestEyePoison(unittest.TestCase):
         self.assertNotIn('眼部毒词', out)
 
 
+class TestSameSetupCut(unittest.TestCase):
+    """W-40：同 setup 连切（同一说话人＋同景别＋同运镜）。
+
+    为什么不能当风格偏好放过：两刀切出来的画面三项全同，观众看到的是同一个镜头
+    抖了一下——这是跳切，不是换镜头；而 W-32 只数景别重复（第 4 个才报），
+    管不了「只换台词、不换画面」的两连。八字段稿里同 setup 相邻每集几十对，
+    换说话人的都是合法正反打，所以只报同说话人、且定位提示级：40 集命中 4 处。
+    """
+
+    def test_same_setup_pair_reported(self):
+        """同说话人＋近景＋同运镜（动机不同也算同 setup）：报，且不阻断。"""
+        out, code = run_lint(_nine_field([
+            ("近景", "沈照盯着门外。", "短距推入面部后收住，焦点锁眼（动机：逼迫）",
+             '完整台词 沈照（直述）："我们走"'),
+            ("近景", "沈照攥紧刀柄。", "短距推入面部后收住，焦点锁眼（动机：锁定）",
+             '完整台词 沈照（直述）："现在就走"'),
+        ]))
+        self.assertIn("同一 setup", out)
+        self.assertEqual(code, 0, "提示级，不该阻断")
+
+    def test_reverse_shot_passes(self):
+        """正反打：同景别同运镜但换说话人——角度可能不同，不报。"""
+        out, _ = run_lint(_nine_field([
+            ("近景", "沈照盯着门外。", "短距推入面部后收住，焦点锁眼",
+             '完整台词 沈照（直述）："我们走"'),
+            ("近景", "沈青松抬眼。", "短距推入面部后收住，焦点锁眼",
+             '完整台词 沈青松（直述）："去哪儿"'),
+        ]))
+        self.assertNotIn("同一 setup", out)
+
+    def test_different_size_passes(self):
+        """换了景别就不是同一 setup：近景→特写是正常的推进。"""
+        out, _ = run_lint(_nine_field([
+            ("近景", "沈照盯着门外。", "短距推入面部后收住，焦点锁眼",
+             '完整台词 沈照（直述）："我们走"'),
+            ("特写", "沈照攥紧刀柄。", "短距推入面部后收住，焦点锁眼",
+             '完整台词 沈照（直述）："现在就走"'),
+        ]))
+        self.assertNotIn("同一 setup", out)
+
+    def test_different_move_passes(self):
+        """同景别同说话人但运镜不同：切点变了，不报。"""
+        out, _ = run_lint(_nine_field([
+            ("近景", "沈照盯着门外。", "短距推入面部后收住，焦点锁眼",
+             '完整台词 沈照（直述）："我们走"'),
+            ("近景", "沈照攥紧刀柄。", "手持微晃（动机：怒意震荡）",
+             '完整台词 沈照（直述）："现在就走"'),
+        ]))
+        self.assertNotIn("同一 setup", out)
+
+    def test_no_dialogue_passes(self):
+        """无台词的两镜同 setup 不算「一句台词一镜」：空镜连切可能是刻意的静场。"""
+        out, _ = run_lint(_nine_field([
+            ("近景", "沈照盯着门外。", "短距推入面部后收住，焦点锁眼", "雨声"),
+            ("近景", "沈照攥紧刀柄。", "短距推入面部后收住，焦点锁眼", "雨声"),
+        ]))
+        self.assertNotIn("同一 setup", out)
+
+
 if __name__ == "__main__":
     unittest.main()

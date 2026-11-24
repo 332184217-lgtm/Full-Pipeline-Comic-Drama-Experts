@@ -236,10 +236,15 @@ class TestLintPackageSplit(unittest.TestCase):
         这类词是标签不是画面，写的人以为在传情绪，模型只能照着画一对红眼睛；同义替换会绕开白名单，
         所以定成扫到即改、不看语境；只扫画面描述行与时间轴 body，关联剧本/原文块引文豁免（那里是原文）。
         **提示**级不阻断。
+
+        2026-11-23 r36 W 39→40：新增 `W-40` 同 setup 连切（同一说话人＋同景别＋同运镜）——
+        `W-32` 只数景别重复，管不了「两刀切出来画面一模一样」：三项全同的两镜连切是跳切。
+        机位不是字段，30° 线判不了，所以只判能证成的同一 setup；八字段稿的景别行取前两段
+        （景别＋机位角度）作键，实测 4 处 / 3 集，**提示**级不阻断。
         """
         p = [c for c in L.RULES if c.startswith("P")]
         w = [c for c in L.RULES if c.startswith("W")]
-        self.assertEqual((len(p), len(w)), (13, 39),
+        self.assertEqual((len(p), len(w)), (13, 40),
                          f"规则总数变了：P {len(p)} / W {len(w)}")
 
 
