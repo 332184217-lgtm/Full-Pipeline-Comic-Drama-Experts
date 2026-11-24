@@ -11,7 +11,7 @@
 
 | 域 | 基线分 | 依据（最后定分的那一轮） | 主要载体 |
 |:--|:-:|:--|:--|
-| **叙事分镜** | **97** | 2026-11-05 r10（Δ=0） | `cinematic-storyboard-prompt`（17 refs + 52 条 lint） |
+| **叙事分镜** | **97** | 2026-11-05 r10（Δ=0） | `cinematic-storyboard-prompt`（23 refs + 53 条 lint） |
 | **故事机理** | **97** | 2026-11-11 r12（老唐 s3.3 整包收编） | `story-craft`（7 refs，2026-11-12 建） |
 | 压缩配平 | 97 | 2026-11-10（script-writing-studio 分域） | `cinematic/references/unit-compression.md` |
 | 剧本创作·开发 | 95 | 同上 | 剧灵 8 专科族（`script-writing-studio`） |

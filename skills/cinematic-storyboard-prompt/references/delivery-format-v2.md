@@ -325,7 +325,7 @@ v2 立起来当天就拿第 10 集（64 镜 / 104 秒 / 单场）做了真实迁
 |:--|:--|:--|
 | `scripts/to_v2.py` | **八字段 → v2 迁移器**（40 集存量的入口）＋原文块＋台词漏收审计 | `python to_v2.py 第10集_分镜.txt --refs _规范/资产索引.md --out 第10集_v2.md` |
 | `scripts/insert_source_block.py` | 给**已人工补完**的 v2 稿回填原文块（幂等，不冲人工内容） | `python insert_source_block.py 第10集_v2.md --src 第10集_分镜.txt --inplace` |
-| `scripts/storyboard_lint.py` | 52 条规则，三种格式都认 | `python storyboard_lint.py <稿> --scenes "7-1:27-31"` |
+| `scripts/storyboard_lint.py` | 53 条规则，三种格式都认 | `python storyboard_lint.py <稿> --scenes "7-1:27-31"` |
 | `scripts/emit_feed.py` | v2 → 九字段投喂视图，一字不改只搬字段（**不含原文块**） | `--check` 校验派生前后一致 |
 | `scripts/emotion_curve.py` | 按集查曲线（段落级阶段由它统计） | 交付前跑 |
 | `scripts/audit_continuity.py` | 跨镜连贯（衔接列与人眼清单互校） | 交付前跑 |
