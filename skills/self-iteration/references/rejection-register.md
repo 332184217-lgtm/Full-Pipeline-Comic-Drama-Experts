@@ -518,3 +518,39 @@
 **替代方案**：无（本库无飞书依赖，专家团当前也不接飞书）。
 
 **引用**：`work/self-iteration/2026-11-26-r52-lark包零判据判定与整包删除.md`
+
+---
+
+### 2026-11-26｜r53 `shenma-workbench`（本机存量，17 项 / 796 KB）判零判据残值 + `神马/` 两 zip（404 KB）重复包
+
+**来源**：`技能/技能分类/01_短剧创作流水线/shenma-workbench/`（`SKILL.md` 59 行 / 9,062 B、references 五份 418 行、703 KB 编译运行时 `runtime/dist/main.js`）与 `技能/技能分类/神马/` 两 zip（`shenma-cli-workbuddy-0.8.10` 18 条目＝同一包的发行版；`二部快线制片流程_神马版_便携包_20260930` 54 条目＝README／install.sh／manifest ＋ r46 已吸收的 `character-prop-asset-director` 与 r50 已吸收的 `fastlane-drama-orchestrator` 两个技能目录）。
+
+**候选构成**：整包是**神马 CLI 的操作手册**——登录（Device Code＋后台进程读 auth_browser_url）、报价与授权（`points quote`／`production create` 冻结清单）、任务与引用（`--from-task` 返工、revision 冻结身份、`asset confirm-image`）、并行生产（`DISPATCH_GATE`、禁止子代理发视频、禁止未知结果再买一次）、gateway 协议（envelope／payload_hash／device_id／observability）、CLI 更新（`update check/download`＋SHA-256 核验）。
+
+**判定：零判据残值**。包体不带分镜、剧本、资产、节奏或评审判据；其中「一段 = 一整段可独立生成的视频提示词、段内可含多镜」与本库 `rendering-rules.md` §十四「一次生成＝一个连续镜头」方向相反，属**另一条产线的提交模型**，不能混入判据。库内无任何脚本依赖神马 CLI。
+
+**只收 1 组**（grep 零覆盖的投喂自检，落 `seedance2-prompt-gates.md` §四 第 6/7 条）：①`@图片N`／`@音频N`／`@视频N` 三类标签**各自独立连续编号、等长同序**，与提交清单同类资产顺序一一对应，缺一个就整段错位、禁跨类共用序号；②**音频标签贴着该角色台词写**，不堆段尾；标签只进投喂稿与参考列，正文叙事句不写裸编号。Seedance 适配 83→**84**。
+
+**不收**：①`scene_shots` 段内多镜与禁按镜拆（与 §十四 相反）；②「全部视频模型禁文生视频／首帧／首尾帧／纯音频参考」（与 Seedance 官方 `role=first_frame/last_frame` 冲突，是神马平台专属合同）；③视频首行「推荐时长：N秒」（提交稿格式非创作判据）；④CLI 登录／报价／积分／并行／协议／`update.md`（运行规程，写进专家包 agents 而非 references）；⑤`二部快线…便携包` zip（含两个已吸收包＋安装脚本，无新增）；⑥`shenma-cli-workbuddy` zip（同包发行副本）。
+
+**处置**：`shenma-workbench/` 17 项、`神马/` 两 zip、`01_短剧创作流水线/说明.txt` 全部删除；`00_总览.txt`（2026-10-19 归档副本的索引，11 个技能清单）移入 `archive/技能分类-总览-2026-10-19.txt` 留档；`技能/技能分类/` 目录清空后删除 —— **11-2 逐包拆解到此收官**。
+
+**11 个归档包处置总表（`技能/技能分类/`）**
+
+| 分类 | 包 | 体积 | 处置 | 轮次 |
+|:--|:--|--:|:--|:--|
+| 01_短剧创作流水线 | storyboard-director-no-refs | 100 KB | 三组残值吸收（接镜成对／氛围三层／场景锚点五机位）后删 | r47 |
+| 01_短剧创作流水线 | storyboard-compressor | 28 KB | 判 r33 已全量吸收（零残值）直接删 | r47 |
+| 01_短剧创作流水线 | character-prop-asset-director | 84 KB | 定妆/道具资产板版式 A-21~A-29 吸收后删 | r46 |
+| 01_短剧创作流水线 | scene-anchor-director | 16 KB | 场景背景板调度锚点 A-14~A-20 吸收后删 | r45 |
+| 01_短剧创作流水线 | combat-prompt-optimizer | 244 KB | 去重吸收四文件（段落级节拍／动作段编排／画外音边界／特效词库）后删 | r49 |
+| 01_短剧创作流水线 | jimeng-prompt | 28 KB | 图像侧残值 A-10~A-13 吸收后删（官方文档 5 份与 2 zip 同批删） | r44 |
+| 01_短剧创作流水线 | fastlane-drama-orchestrator | 236 KB | 去重吸收两组验收判据后删 | r50 |
+| 01_短剧创作流水线 | shenma-workbench | 796 KB | 判零判据残值，收 1 组标签自检后删 | r53 |
+| 03_飞书协作 | lark-unified | 524 KB | 判零判据残值，整包删 | r52 |
+| 02_办公与表格 | xlsx | — | 归档副本未落地本机（无目录），本库无 Excel 判据需求 | — |
+| 04_工具与账号 | buddy-checkin | — | 归档副本未落地本机（无目录），签到类工具非判据 | — |
+
+**替代方案**：无（专家团当前产线不接神马 CLI；将来接时按官方 `cli-downloads` 重装，不在判据库留副本）。
+
+**引用**：`work/self-iteration/2026-11-26-r53-shenma包零判据判定与11-2收官.md`
