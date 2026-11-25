@@ -554,3 +554,22 @@
 **替代方案**：无（专家团当前产线不接神马 CLI；将来接时按官方 `cli-downloads` 重装，不在判据库留副本）。
 
 **引用**：`work/self-iteration/2026-11-26-r53-shenma包零判据判定与11-2收官.md`
+
+---
+
+### 2026-11-26｜`AI STUDIO洋子 V3.3.1 热修版` 首轮判据复核（整链仍不安装，只补两组）
+
+**载体**：`D:/文件/视频/资料/本地知识库从剧本到视频提示词 V3 版本/AI STUDIO洋子-本地知识库从剧本到成片-V3.1-热修版.zip`（3,641,694 B，271 条目，内部目录名 V3.3.1）；同目录 `剧本知识库.zip` 23.1 GB（r2 已判「语料不进技能层」，未展开）。
+
+**构成**：11 个阶段技能（01 synopsis → 08 cinedance，另有 router／expert-bridge／knowledge-bridge／characters／lira-assets／acting／screenplay／treatment／worldbuilding），每个技能 = 阶段 SKILL.md + 方法正文；根目录自带 `00_project/artifact-registry.md` 版本化文件体系与路由。
+
+**判定**：**整链仍不安装**（r2 结论不变）——自带路由与项目模板，装进来就是两个真源；本轮只补判据。
+
+**已收 2 组（零覆盖）**：①跨镜连续性两态台账／世界位置 vs 画面位置双写／首尾帧三档复用／缺图停「待补参考图」／过期链／投喂禁指代词 → `continuity-audit.md` §十三；②资产变更单与咨询／执行隔离 → `03-asset-lock.md` §3.16。
+
+**不收**：三段版本化文件体系与阶段路由（第二套真源，与 ADR-003 相反）；导演顾问交接锁、模型菜单（流程）；`2.5–3.2 字/秒` 预算（本库四档＋W-23 4 字/秒更严）；`film-expert-bridge/references/library/` 词库（28 篇打斗词条、情绪库 75.9 KB —— 属具体项目提示词词条，待 r56 单列）；`film-knowledge-bridge` 三个索引脚本、`ai-film-router` 路由与 `project-rules`（运行规程）；课程文档与课程图片。
+
+**处置**：载体**保留**（未吸收完：词库与 6 份 `source.md` 未逐行读），解压临时目录 `work/tmp/aiyoko` 保留待后续轮。
+
+**引用**：`work/self-iteration/2026-11-26-r55-洋子知识库首轮与连续性台账.md`
+
