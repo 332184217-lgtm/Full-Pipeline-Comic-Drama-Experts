@@ -3,28 +3,28 @@
   "by_action": {
     "抽取文本": 3,
     "排除": 109,
-    "登记": 147,
-    "纳入": 109
+    "登记": 123,
+    "纳入": 102
   },
   "by_category": {
     "DOC": 2,
     "DOCX": 3,
-    "IMAGE": 92,
+    "IMAGE": 72,
     "JUNK": 109,
-    "MEDIA": 42,
+    "MEDIA": 39,
     "OTHER": 6,
     "PDF": 1,
-    "TEXT": 105,
-    "ZIP": 8
+    "TEXT": 98,
+    "ZIP": 7
   },
   "by_encoding": {
-    "binary": 142,
+    "binary": 119,
     "docx-xml": 3,
     "n/a": 109,
     "pdf": 1,
-    "utf-8": 104,
+    "utf-8": 97,
     "utf-8-sig": 1,
-    "zip": 8
+    "zip": 7
   },
   "excluded_junk": 109,
   "need_convert": 2,
@@ -32,13 +32,12 @@
     "NEED-CONVERT 剧本/撤离.doc",
     "NEED-CONVERT 剧本/撤离1.doc",
     "ZIP-JUNK-EXCLUDED Gaven的AI落地笔记/17第17期青绿风格SKILL提示词/03gaven-qinglu-allegory.zip: 排除 12 个 macOS 资源叉条目",
-    "ZIP-REGISTERED 24舞编王海欣(1).zip: 共 20 条目；按历史裁定只登记、按需抽取",
     "ZIP-REGISTERED 本地知识库从剧本到视频提示词 V3 版本/剧本知识库.zip: 共 7755 条目；按历史裁定只登记、按需抽取",
     "ZIP-REGISTERED 深白色的AI世界/00整合包及AI工具/去水印去字幕工具/Video-subtitle-removerv1.4.0-test/vsr-v1.4.0-windows-cpu-release.zip: 共 5109 条目；按历史裁定只登记、按需抽取",
     "ZIP-REGISTERED 深白色的AI世界/00整合包及AI工具/去水印去字幕工具/Video-subtitle-removerv1.4.0-test/vsr-v1.4.0-windows-directml-release.zip: 共 5111 条目；按历史裁定只登记、按需抽取",
     "ZIP-REGISTERED 深白色的AI世界/00整合包及AI工具/高清补帧软件/Topaz Video Pro 1.1(1).2 中文版安装教程（内含安装包+AI模型）/Topaz Video 1.1.2 中文版.zip: 共 4 条目；按历史裁定只登记、按需抽取"
   ],
-  "source_files": 368,
-  "text_segments": 359,
+  "source_files": 337,
+  "text_segments": 352,
   "unwashed": 0
 }
