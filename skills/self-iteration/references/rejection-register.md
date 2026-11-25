@@ -44,6 +44,16 @@
 
 ## 四、档案
 
+### 2026-11-25｜r44 即梦官方 Prompt 文档残值（3.1 风格词典 + 能力参数）
+
+**请求原话**：主理人「审核质量不达标的删」，本轮把 4 份官方文档（即梦图 4.0 / 文生图 3.1 / 视频 3.0 / Seedance2.0 指南）按「已吸收则删」处置。
+
+**为什么不做**：① 3.1 的商用风格词典（野兽派 / 酸性设计 / 棚拍摄影等 30 余个风格词）与本库域审美（古装漫剧、一致性优先）不兼容，收进来只诱导风格漂移；② 产品能力参数（4K、多图上限 15、人像美化、比例智能适配）是接口规格不是判据，进 references 每轮花 token 且靠模型自觉；③ 视频 3.0 结构与 Seedance 指南主体已分落 `seedance2-prompt-gates.md` §一~§七 与 `model-feeding-templates.md`。
+
+**替代方案**：图像侧残值 4 条（A-10 改图三段式 / A-11 多图参考逐图指认 / A-12 图内文字引号法与其边界 / A-13 组图触发词）已进 `ai-video-preproduction/references/asset-prompt-templates.md` §十；源文件按指令删除，来源 URL 留在该节注脚。
+
+**引用**：`work/self-iteration/2026-11-25-r44-资料处置与图像提示词残值吸收.md`
+
 ### 2026-11-14｜r17 线上窄垂类词四候选
 
 **淘汰 2（红线 7）**：`liangdabiao/ecom-video-seedance-prompt`（128⭐，none＋ds_client/replicate/analyze.py；域为电商带货视觉复刻，思路只读）｜`jiebao360/video-remaster-auto`（9⭐，none＋video_downloader/shot_detect.py，含视频下载功能）。**128⭐ 不救无许可**——反作弊第 1 条活例。
