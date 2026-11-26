@@ -241,10 +241,15 @@ class TestLintPackageSplit(unittest.TestCase):
         `W-32` 只数景别重复，管不了「两刀切出来画面一模一样」：三项全同的两镜连切是跳切。
         机位不是字段，30° 线判不了，所以只判能证成的同一 setup；八字段稿的景别行取前两段
         （景别＋机位角度）作键，实测 4 处 / 3 集，**提示**级不阻断。
+
+        2026-11-26 r95 W 40→41：新增 `W-41` 落差节律（连续 3 镜内无 ≥2 级景别落差）——
+        `W-32` 数同景别重复，管不了「每步只差一级」的邻档平铺：镜头一直在切、画框松紧没变。
+        按平原（级差全程 <2 的极大段）≥3 报一次，不按滑窗重复；正反打对切免报；缺景别不判。
+        40 集实测 443 段、ep8 4 条，**提示**级不阻断。
         """
         p = [c for c in L.RULES if c.startswith("P")]
         w = [c for c in L.RULES if c.startswith("W")]
-        self.assertEqual((len(p), len(w)), (13, 40),
+        self.assertEqual((len(p), len(w)), (13, 41),
                          f"规则总数变了：P {len(p)} / W {len(w)}")
 
 
