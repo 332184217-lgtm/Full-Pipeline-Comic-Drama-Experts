@@ -69,10 +69,18 @@ class G8Test(unittest.TestCase):
         self.assertIn("OUT-OF-RANGE", r.stdout)
 
     def test_saturated_without_ledger(self) -> None:
-        self.patch("| 叙事分镜 | 107 | +7 |", "| 电子分镜 | 107 | +7 |")
+        # 满分 100 的行必须在 §七 溢出清单留痕；r71 重评后清单只留历史两行，
+        # 故改用不在清单里的 Seedance 适配注入满分。
+        self.patch_cell("Seedance 适配", 1, "**100**")
         r = run(self.tmp)
         self.assertEqual(r.returncode, 1)
         self.assertIn("SATURATED-NO-LEDGER", r.stdout)
+
+    def test_saturated_with_ledger_passes(self) -> None:
+        # 反面：清单里有的域给满分 → 不报红（防闸门把合法满分一律判死）
+        self.patch_cell("叙事分镜", 1, "**100**")
+        r = run(self.tmp)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_missing_evidence(self) -> None:
         self.patch_cell("叙事分镜", 2, "无依据")
