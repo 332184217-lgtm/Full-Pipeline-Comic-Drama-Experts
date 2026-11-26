@@ -255,7 +255,6 @@
 {"action": "登记", "bytes": 99110, "cat": "DOC", "enc": "binary", "mtime": 1787619551, "note": "老二进制 doc/wps，无可靠抽取器；需转换后才可入语料；重复（同 sha256，保留 剧本/撤离.doc）", "sha256": "5f8d0c63722a1fe7d49910b57a80fffc267b72672f3d6b206665a5a552e4b8cf", "src": "剧本/撤离1.doc"}
 {"action": "纳入", "bytes": 14127, "cat": "TEXT", "enc": "utf-8-sig", "mtime": 1789611659, "note": "清洗后入分册", "sha256": "a73795b67ccc3d29e8df245ad684e9e0455d8603a37c7f7a569c3ac28abae760", "src": "剧本/撤离_extracted.txt"}
 {"action": "纳入", "bytes": 641, "cat": "TEXT", "enc": "utf-8", "mtime": 1788511229, "note": "清洗后入分册", "sha256": "c7e19b180814a65628c2cde396e8c17fd45efc50f8537ffb35849597c0f8e036", "src": "剪辑/剪辑节奏.txt"}
-{"action": "登记", "bytes": 28861938, "cat": "MEDIA", "enc": "binary", "mtime": 1794470921, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "大师镜头：8个运镜让你轻松走进角色内心/1.大师镜头：8个运镜让你轻松走进角色内心(Av815212031,P1).mp4"}
 {"action": "登记", "bytes": 37931311, "cat": "MEDIA", "enc": "binary", "mtime": 1789633774, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "对话概述.mp4"}
 {"action": "纳入", "bytes": 16248, "cat": "TEXT", "enc": "utf-8", "mtime": 1792598494, "note": "清洗后入分册", "sha256": "a12fb16aee64a640d7022697c752a89913d6832739883ff68a016819c681a5cb", "src": "小墨个人分镜skill/小墨个人分镜SKILL3.0.md"}
 {"action": "纳入", "bytes": 126112, "cat": "TEXT", "enc": "utf-8", "mtime": 1792598494, "note": "清洗后入分册", "sha256": "b9bea49c427a90c6f1e0bc830991d85041566af77c3911f3ba307be2aef3b96b", "src": "小墨个人分镜skill/小墨个人分镜SKILL6.0（画面优化）.md"}
