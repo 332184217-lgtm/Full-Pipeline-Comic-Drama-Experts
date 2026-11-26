@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "frozen_at": "2026-11-26",
+ "scale": "C 覆盖 25 / X 可执行 25 / E 依据 20 / N 反例 15 / M 可机检 15",
+ "note": "r71 全域重评所用盲评片段的冻结副本。锚点字节一变历史评分即不可比；源文件漂移须显式重评或重冻结。专家团/ 下的源不入 git，故 source_sha256 仅在本机可验。",
+ "anchors": [
+  {
+   "tag": "S01",
+   "domain": "叙事分镜",
+   "file": "S01.md",
+   "sha256": "0bb257831eba85e619f0267ff1f9df442a0fe274e7b2c18914cdaded9c6f2da2",
+   "lines": 39,
+   "source": "skills/cinematic-storyboard-prompt/references/shot-grammar.md",
+   "source_kind": "file",
+   "source_sha256": "8f499e9dd740b439406d13a4945c958b2855141a8ac6dcb47e12a334475562f8"
+  },
+  {
+   "tag": "S02",
+   "domain": "故事机理",
+   "file": "S02.md",
+   "sha256": "17c1406a68f54867c468a596de35cc4927afcce4b5cbbee9407186d2a6b501ed",
+   "lines": 42,
+   "source": "skills/story-craft/references/structure.md",
+   "source_kind": "file",
+   "source_sha256": "cbf0668bcc0b807f5ccdad46e88f3f0bb216807bb654b48228d5d1ed383c59bd"
+  },
+  {
+   "tag": "S03",
+   "domain": "压缩配平",
+   "file": "S03.md",
+   "sha256": "7f30cfc3ea67ee7cd3e472d2deeacff31d7a40182641ab57c3a0da5f9b51a9d2",
+   "lines": 42,
+   "source": "skills/cinematic-storyboard-prompt/references/unit-compression.md",
+   "source_kind": "file",
+   "source_sha256": "61da35a3191cfab99143d0f0f770b824c4416f626e179050745bd219a8fdf4a9"
+  },
+  {
+   "tag": "S04",
+   "domain": "剧本创作·开发",
+   "file": "S04.md",
+   "sha256": "ebbcdbee5a9b02723021e316f0440ec3902518bd4896b923c78cb23d95d378e5",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/01-script-creation.md",
+   "source_kind": "file",
+   "source_sha256": "15538eec263887c5a5a19fabf22697d9a3c401a7d380f1cfc13e359009bba5e6"
+  },
+  {
+   "tag": "S04b",
+   "domain": "剧本创作·开发（重抽）",
+   "file": "S04b.md",
+   "sha256": "129c46f20e5f845962e0688ec5dc45310c74c60522f8ea26c3139eff6baa8bdb",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/01b-rhythm-matrix.md",
+   "source_kind": "file",
+   "source_sha256": "dedaa3b56411f86a5d6fe947bd99f2a5199a07269277691d44dbb1f03f27875e"
+  },
+  {
+   "tag": "S05",
+   "domain": "打斗",
+   "file": "S05.md",
+   "sha256": "df749ea3bf89197dd868cf7acdcbf50673a928afcf566d1960286b59da2144a9",
+   "lines": 40,
+   "source": "skills/combat-storyboard/references/打斗-节奏与时间操控.md",
+   "source_kind": "file",
+   "source_sha256": "2a4026e0982aca12d4fadcdd07cf586ef7dab846a947c687d3b0e4a93f134467"
+  },
+  {
+   "tag": "S06",
+   "domain": "剧本创作·写作",
+   "file": "S06.md",
+   "sha256": "c5ab750229ebd0c651e0f3057033d9af5abec4bf257a9d93cc6583711c0b1d4d",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/03-dialogue-expert.md",
+   "source_kind": "file",
+   "source_sha256": "c057de12093e0c9812b3543fd6388ff005db00159af8e32813dad43fb1410214"
+  },
+  {
+   "tag": "S06b",
+   "domain": "剧本创作·写作（重抽）",
+   "file": "S06b.md",
+   "sha256": "2777ba1ab38e4050435f3d4b4c5a3693f80611c5a07a92950c1ca3923aa5509c",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/03-dialogue-expert.md",
+   "source_kind": "file",
+   "source_sha256": "c057de12093e0c9812b3543fd6388ff005db00159af8e32813dad43fb1410214"
+  },
+  {
+   "tag": "S07",
+   "domain": "剧本医生",
+   "file": "S07.md",
+   "sha256": "6ca3d4d1bc99d22d696ad2dcf0a0c13b75ee519d212f52cc4b3e04082f136727",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/02-script-doctor.md",
+   "source_kind": "file",
+   "source_sha256": "3e3a99eaced5334cc0f3013a1ac7267733b6b76526137f937d5198f4f07a1689"
+  },
+  {
+   "tag": "S07b",
+   "domain": "剧本医生（重抽）",
+   "file": "S07b.md",
+   "sha256": "4bf5b225210346f3f07c4b5cb741ba5b15899c5374e9d11768bb28724bc14c55",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/02b-logic-audit.md",
+   "source_kind": "file",
+   "source_sha256": "af6e45b77348064e5c18d63427ec45c238eb7f6a3e0654564a89370bfb660386"
+  },
+  {
+   "tag": "S08",
+   "domain": "本土化",
+   "file": "S08.md",
+   "sha256": "5b7c7dbdc30d7eac927f4c42e8902bea2040bb1a6a2b3124bd8c0d97b9d02887",
+   "lines": 42,
+   "source": "专家团/script-writing-studio/skills/script-writing-studio/references/02c-localization.md",
+   "source_kind": "file",
+   "source_sha256": "31c9e3c9a0cdae5786b89cda6f575a47b3983e6eba8a840b3dcbc66936b3262e"
+  },
+  {
+   "tag": "S09",
+   "domain": "Seedance 适配",
+   "file": "S09.md",
+   "sha256": "a5640578690a4d0bc7403f4d2d92cff07bfd81c20cb9369f0dfd822d29a7bfae",
+   "lines": 42,
+   "source": "skills/cinematic-storyboard-prompt/references/seedance2-prompt-gates.md",
+   "source_kind": "file",
+   "source_sha256": "edca2e2495991a7fa883a82f2d63621a353fd859b1bde5a6655ab1d90ab8dec2"
+  },
+  {
+   "tag": "S10",
+   "domain": "口播 B-roll",
+   "file": "S10.md",
+   "sha256": "82c5640be24dc69479d5f1d149760a4a09d71d6f0c5d342073c37330af1baba2",
+   "lines": 42,
+   "source": "skills/b-roll-prompt/references",
+   "source_kind": "dir",
+   "source_sha256": "822420f99280e54167d2caab81d5653c7d19969da60353c65e85ac7af4e52ebb"
+  },
+  {
+   "tag": "S11",
+   "domain": "表情层",
+   "file": "S11.md",
+   "sha256": "705a5fbc55d692d41f88e8b0df8ed53e88c45f6cb0fad54b87e2fca041b7bbb4",
+   "lines": 42,
+   "source": "skills/cinematic-storyboard-prompt/references/facs-micro-expression.md",
+   "source_kind": "file",
+   "source_sha256": "9436c4b884f23c4fbe12c28f9bae6b794e9ac1cbee5f81f96a6d66950a928217"
+  },
+  {
+   "tag": "S12",
+   "domain": "场面调度",
+   "file": "S12.md",
+   "sha256": "b7cb50f537b3874a23ff603a407187c57a6c5413ad2f49faede40679bab53d40",
+   "lines": 42,
+   "source": "skills/cinematic-storyboard-prompt/references/blocking-direction.md",
+   "source_kind": "file",
+   "source_sha256": "0620b32f466a2a7ca0896fb7208bff301604bdc64114c96682f7806064223084"
+  },
+  {
+   "tag": "S13",
+   "domain": "前期规划与资产",
+   "file": "S13.md",
+   "sha256": "3cd65d7669501d27ac5d0a5d62ed0b4a851efaf9f2333d0e48953d29ba50774f",
+   "lines": 42,
+   "source": "skills/ai-video-preproduction/references/03-asset-lock.md",
+   "source_kind": "file",
+   "source_sha256": "c565ad190b2692e2541e46993041f3a1b25456101d54bbff392942e5c32f3156"
+  },
+  {
+   "tag": "S13b",
+   "domain": "前期规划与资产（重抽）",
+   "file": "S13b.md",
+   "sha256": "ab477953689d3e6c6abb636c539474ecac9139fa5c4c05d07902ad29a7de98c9",
+   "lines": 41,
+   "source": "skills/ai-video-preproduction/references/asset-prompt-templates.md",
+   "source_kind": "file",
+   "source_sha256": "9a6b6d663b8efa56f198ea8e199175a202aaeb50e55be00d1cc60b369f3e83b3"
+  },
+  {
+   "tag": "S14",
+   "domain": "跨集台账",
+   "file": "S14.md",
+   "sha256": "100b2fc105211db95456f58eca168e285fa9ff610281b919c2875f9b3a39ddf9",
+   "lines": 42,
+   "source": "skills/script-continuity/references/schema.md",
+   "source_kind": "file",
+   "source_sha256": "1fbb5296669c0ecbb43a7024622f4292440bfb1c29f9c2a4060450e43db68bf0"
+  },
+  {
+   "tag": "S15",
+   "domain": "元域",
+   "file": "S15.md",
+   "sha256": "3f74d62454d438d69043d7a47aafee5933ec3e9a7c9e448b4ae5084025bcba75",
+   "lines": 40,
+   "source": "skills/self-iteration/references/vetting-protocol.md",
+   "source_kind": "file",
+   "source_sha256": "10f2d5cffd14f92eab099681e9f7a1663123e77d763497e0b1e7d3f95920bbee"
+  }
+ ]
+}
