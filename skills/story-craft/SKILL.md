@@ -20,6 +20,7 @@ description: 故事构造、排集结构、单场写法、文风与去 AI 味、
 | ⑤ 定类型、判类型合同 | [genre.md](references/genre.md) | 类型承诺四项、可越界判据、喜剧目标合法性、爽剧正向配额（反派基线/受挫配额，r15）、海外剧语言纪律（四层证据/禁推项） |
 | ⑥ 从小说/长剧本改漫剧 | [adaptation.md](references/adaptation.md) | 删加改三分类、心理视觉化、容量折算 |
 | ⑦ 写完，文字像 AI / 要改稿 | [style-anti-ai.md](references/style-anti-ai.md) + `script-continuity/references/revision-discipline.md` | 黑名单、说明 ≤25%、修订三层、停止条件 |
+| ⑦.5 写完，先让机器过一遍明面写法 | `scripts/story_lint.py`（规则表 [story-lint-rules.md](references/story-lint-rules.md)） | 十项可数检查：单句 >40 字或逗号 3、称谓开口、问答链第 4 问、描述 >5 行、说明 >15%、单场 >7%、时间码倒置等；只判写法，不判故事好坏 |
 
 **改稿纪律不在本技能**：信息状态五账、依赖传播、修订三层、停止条件在 `script-continuity/references/revision-discipline.md`——那是跨集台账的本职（记谁在第几集知道了什么），改稿前先过那一层，再回本技能的判据查内容。
 
