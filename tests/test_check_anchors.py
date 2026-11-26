@@ -33,7 +33,8 @@ class CheckAnchorsTest(unittest.TestCase):
 
     def run_tool(self, strict=False):
         cmd = [sys.executable, TOOL, '--root', self.tmp] + (['--strict'] if strict else [])
-        p = subprocess.run(cmd, capture_output=True, text=True)
+        # 工具自己 force_utf8_stdout()，父进程必须按 UTF-8 解，否则 GBK 控制台下 out 变 None
+        p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
         return p.returncode, p.stdout
 
     def test_clean_passes(self):
