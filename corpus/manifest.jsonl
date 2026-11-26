@@ -258,7 +258,6 @@
 {"action": "登记", "bytes": 99110, "cat": "DOC", "enc": "binary", "mtime": 1787619551, "note": "老二进制 doc/wps，无可靠抽取器；需转换后才可入语料；重复（同 sha256，保留 剧本/撤离.doc）", "sha256": "5f8d0c63722a1fe7d49910b57a80fffc267b72672f3d6b206665a5a552e4b8cf", "src": "剧本/撤离1.doc"}
 {"action": "纳入", "bytes": 14127, "cat": "TEXT", "enc": "utf-8-sig", "mtime": 1789611659, "note": "清洗后入分册", "sha256": "a73795b67ccc3d29e8df245ad684e9e0455d8603a37c7f7a569c3ac28abae760", "src": "剧本/撤离_extracted.txt"}
 {"action": "纳入", "bytes": 641, "cat": "TEXT", "enc": "utf-8", "mtime": 1788511229, "note": "清洗后入分册", "sha256": "c7e19b180814a65628c2cde396e8c17fd45efc50f8537ffb35849597c0f8e036", "src": "剪辑/剪辑节奏.txt"}
-{"action": "登记", "bytes": 95789586, "cat": "MEDIA", "enc": "binary", "mtime": 1794471004, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "大师镜头：10个低成本超实用追逐镜头高级技巧/1.大师镜头：10个低成本超实用追逐镜头高级技巧(Av471512100,P1).mp4"}
 {"action": "登记", "bytes": 74069706, "cat": "MEDIA", "enc": "binary", "mtime": 1794470954, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "大师镜头：8个低成本打斗镜头的高级技巧/1.大师镜头：8个低成本打斗镜头的高级技巧(Av428741131,P1).mp4"}
 {"action": "登记", "bytes": 85987808, "cat": "MEDIA", "enc": "binary", "mtime": 1794471108, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "大师镜头：8个让观众产生紧张心理的镜头拍摄技巧/1.大师镜头：8个让观众产生紧张心理的镜头拍摄技巧(Av644889490,P1).mp4"}
 {"action": "登记", "bytes": 28861938, "cat": "MEDIA", "enc": "binary", "mtime": 1794470921, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "大师镜头：8个运镜让你轻松走进角色内心/1.大师镜头：8个运镜让你轻松走进角色内心(Av815212031,P1).mp4"}
