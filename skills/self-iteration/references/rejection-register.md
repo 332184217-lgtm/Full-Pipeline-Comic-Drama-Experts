@@ -659,3 +659,11 @@
   - `script-writing-studio.rar`（944,858 B）本机无 unrar／unar／bsdtar／7z／rar、python 无 rarfile → 列不出目录，**不明内容不删**，待工具。
   - `D:/文件/接口文件/SKILL.md` 是 Toonflow 技能文档（与已装 `toonflow` 同源）；`telecomAigw.ts`（1,322 行）是电信 AIGW 视频生成插件（`/v1/videos/generations`、万相 3.0 独立协议、MiniMax-H3 `/v1/videos`、OSS 上传、错误串映射）→ **执行层工具，非判据，不收不删**。
   - **引用**：轮报告 `work/self-iteration/2026-11-26-r92-格式窗召回标定与技能目录归档.md`。
+### 2026-11-26 r98：`D:/文件/技能/script-writing-studio.rar` 解压包判读（零真增量，整包删除）
+
+- **载体**：用户手动解压的 `D:/文件/技能/script-writing-studio/`（54 文件 / 1,554,694 B；`plugin.json` v1.0.0，2026-11-10 前后快照）＋原 rar（944,858 B）。
+- **对拍**：与库内 `专家团/script-writing-studio/`（79 文件，v1.6.2）逐文件 md5——**同 34／异 20／仅 rar 0／仅库 25**；异的 20 个全部是库内更大更新，唯一「rar 更大」的是 `storyboard-compressor/SKILL.md`（27,118 vs 26,215），系库版 2026-11-22 起去水重构，r33／r47 已有全量吸收记录。
+- **判不收（唯一候选增量）**：`storyboard-compressor` 的「校准记录」五测（2026-09-29，台词驱动型 1.5:1、12 集 92.5s→60s）——样本单一、属去水重构前口径；库版已换成 L1/L2/L3 实测台账（`SKILL.md:175-177`）与同卡两句台词上限（`:226`）。
+- **判不收（其余）**：rar 独有实质行 46 行，逐条为旧标题／旧措辞／旧编号（如 combat「4.5~5 字/秒」已升级为「4–5 字/秒、打斗 5–6」；`06-core-format` 的「6.0c 输出前双闸门」在库内以新编号落在 `06-diagnostics.md:21` 与 `06-seedance2-adapter.md:140`）——零判据增量。
+- **处置**：逐文件 sha256 校验删除（52 可见＋2 隐藏），rar 同法删除，合计 **2,499,552 B**；`D:/文件/技能/` 已空。
+- **引用**：轮报告 `work/self-iteration/2026-11-26-r98-技能rar包判读与删除.md`；`docs/自我迭代表.md` §3 `11-9`。
