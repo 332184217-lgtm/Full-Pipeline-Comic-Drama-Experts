@@ -31,3 +31,9 @@ __pycache__/
 debug.log
 # work 下本批未跟踪的过程稿（self-iteration 报告 work/self-iteration/ 不忽略，按需入库）
 work/听见石头说话/
+# work 下的临时/过程产物（r43 实测这些路径 0 个已跟踪文件；报告 work/self-iteration/ 仍不忽略、按需入库）
+work/tmp/
+work/tmp_emit/
+work/edit_plan/
+work/rhythm_audit/
+work/fidelity-report.json
