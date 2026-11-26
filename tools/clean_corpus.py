@@ -16,7 +16,7 @@ UTF-8 BOM、1 组重复、22G 是单个剧本压缩包。历史 r2/r16 只做过
   - `corpus/` 是**只读语料快照**，不是判据源：判据仍只认 `skills/*/references/`。
 
 **退出码三态（与本库其他脚本一致）**
-    0 通过 / 1 查出问题（产物对拍不一致、严格解码失败、覆盖数不符）
+    0 通过 / 1 查出问题（产物对拍不一致、陈旧残留文件、严格解码失败、覆盖数不符）
     / 2 没查成（源盘缺失或读失败——此时绝不能退化成 0）
 
 **依赖前置（r28 接手实测踩过）**：PDF 抽取需要 `pypdf`（`python -m pip install pypdf`）。
@@ -425,6 +425,15 @@ def run_check(source: Path, out_dir: Path, verbose: bool) -> int:
     products = build_products(records, texts, notes)
 
     problems: list[str] = []
+    # 产物目录里不许有重算不会生成的文件：源盘删了载体后，旧分册不会自己消失（r77 实测
+    # 两个陈旧分册一直躺在 corpus/text/ 里，G7 却报通过——它只查「应有而缺失/不一致」，
+    # 不查「多出来的」）。
+    known = set(products) | {"README.md"}
+    for p in sorted(out_dir.rglob("*")):
+        if p.is_file():
+            rel = p.relative_to(out_dir).as_posix()
+            if rel not in known:
+                problems.append(f"UNEXPECTED 陈旧文件（重算不会生成）：{rel}")
     # 逐字节对拍 manifest / stats / 分册
     for rel, data in sorted(products.items()):
         target = out_dir / rel

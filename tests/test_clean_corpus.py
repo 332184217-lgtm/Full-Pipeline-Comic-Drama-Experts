@@ -93,6 +93,29 @@ def run_blocked_pypdf(src: Path, out: Path, check: bool = False) -> subprocess.C
         shutil.rmtree(shadow, ignore_errors=True)
 
 
+class StaleProductTest(unittest.TestCase):
+    """r77：重算不会生成的陈旧文件必须报 UNEXPECTED（此前只查缺失与漂移，多余文件被放过）。"""
+
+    def test_stale_book_file_is_reported(self) -> None:
+        tmp, src, out = make_env(with_zip=False, with_docx=False)
+        with tmp:
+            self.assertEqual(run(src, out).returncode, 0, "基线必须先干净")
+            stale = out / "text" / "99-已删载体的旧分册.md"
+            stale.write_bytes("# 旧分册\n".encode("utf-8"))
+            r = run(src, out, check=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("UNEXPECTED", r.stdout)
+            self.assertIn("99-已删载体的旧分册.md", r.stdout)
+
+    def test_readme_md_is_allowed(self) -> None:
+        tmp, src, out = make_env(with_zip=False, with_docx=False)
+        with tmp:
+            self.assertEqual(run(src, out).returncode, 0)
+            (out / "README.md").write_bytes("# 语料底座说明\n".encode("utf-8"))
+            self.assertEqual(run(src, out, check=True).returncode, 0,
+                             "README.md 是人写说明，不算陈旧产物")
+
+
 def manifest(out: Path) -> list[dict]:
     return [json.loads(l) for l in
             (out / "manifest.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
