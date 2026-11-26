@@ -265,7 +265,6 @@
 {"action": "纳入", "bytes": 31901, "cat": "TEXT", "enc": "utf-8", "mtime": 1792598494, "note": "清洗后入分册", "sha256": "23011cdc56d714fa7dfc397a07361415c2dbb12d536fe05a2e33edd2b9254b79", "src": "小墨个人分镜skill/小墨个人资产提取SKILL.md"}
 {"action": "纳入", "bytes": 1737, "cat": "TEXT", "enc": "utf-8", "mtime": 1792598492, "note": "清洗后入分册", "sha256": "b9f4c774049a949282a2a9daf8265700c6dd7e6856c354378afef7002421ef73", "src": "小墨个人分镜skill/提示词以及视频同款视听升级版skill.txt"}
 {"action": "登记", "bytes": 167057, "cat": "IMAGE", "enc": "binary", "mtime": 1789613754, "note": "image 原件不动；不复制进语料库", "sha256": "5195560453020d1fb7400fa3dbb492683aa6b3ba7b958553a325fe89ca6521e1", "src": "微信图片_2026-09-17_105548_376.jpg"}
-{"action": "登记", "bytes": 11305499, "cat": "MEDIA", "enc": "binary", "mtime": 1794473865, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "打戏-没有台词怎么讲故事 - 1.打戏-没有台词怎么讲故事(Av116792877977786,P1).mp4"}
 {"action": "纳入", "bytes": 15892, "cat": "DOCX", "enc": "docx-xml", "mtime": 1791129869, "note": "抽 word/document.xml 正文入分册", "sha256": "b4e285defd2bf9b14004b6a64bcff06abfee514a4402732917b89d94c60dd285", "src": "抄的五个法门-通篇阅读笔记.docx"}
 {"action": "登记", "bytes": 322857224, "cat": "MEDIA", "enc": "binary", "mtime": 1791265256, "note": "media 原件不动；不复制进语料库", "sha256": "skipped-large", "src": "提示词工程.mp4"}
 {"action": "纳入", "bytes": 364224, "cat": "DOCX", "enc": "docx-xml", "mtime": 1791129446, "note": "抽 word/document.xml 正文入分册", "sha256": "2d7a742d782657e42e04ee61b0ad8d07da23de73184c3d87373ad935502a4c09", "src": "智能纪要：抄的五个法门 - Original 2026年10月4日.docx"}
