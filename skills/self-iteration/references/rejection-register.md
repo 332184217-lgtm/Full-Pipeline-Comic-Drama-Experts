@@ -593,3 +593,21 @@
 **处置**：载体**继续保留** —— 6 份阶段 `source.md`（4.4–29 KB）与 `modules/` 9 份尚未读，`work/tmp/aiyoko` 解压目录留 r57。
 
 **引用**：`work/self-iteration/2026-11-26-r56-洋子词库评估与成片回检.md`
+
+### 2026-11-26｜`AI STUDIO洋子 V3.3.1` 第三批：`modules/` 9 份与阶段 `source.md`（收 3 组判断层，载体读净后删）
+
+**载体**：同 r55/r56 的 zip（`D:/文件/视频/资料/本地知识库从剧本到视频提示词 V3 版本/AI STUDIO洋子-本地知识库从剧本到成片-V3.1-热修版.zip`，3,641,694 B）；解压副本 `work/tmp/aiyoko/`（234 文件 >1KB）。
+
+**构成**：`film-expert-bridge/references/modules/` 9 份（beat_rhythm 64 行／combat 34／director 39／director-source 92／master_cases 71／reference-art 27／reference-art-source 122／shot_grammar／ultimate）；6 份阶段 `source.md`（characters／acting／lira-assets／screenplay／synopsis／treatment／worldbuilding）。
+
+**判定**：整链仍不安装（r2/r55 结论不变）；本轮把 `modules/` 与阶段源文读完，只收 3 组 grep 零覆盖的判断层。
+
+**已收 3 组**：①单场戏五要素＋节拍→分镜参数（五档镜数/节奏/开场镜/收尾镜/标志手法＋张力最高点唯一）→ `04-storyboard.md` §4.7；②情绪需求→首选手法五条（暧昧／疏离／恐惧／重逢／告别，一场一锚、不引片名）→ `shot-language.md` §十四；③资产板骨架逐字复用／版式漂移即生成失败／色号两级用法／同阵营多角色七维区分 → `asset-prompt-templates.md` §十三。
+
+**不收（已覆盖）**：`combat.md` 动作链五条（本库段首钉职能「无撞击／撞击X／被撞击X」更严）；`ultimate.md` 五段链（§十 六层＋SKILL.md:119 四段已覆盖）；`shot_grammar.md` 景别/角度/构图/光线速查表（`shot-language.md`／`shot-grammar.md` 更细）；`director.md`／`director-source.md` 导演顾问流程、版本化文件、模型菜单（第二套真源）；`reference-art-source.md` 的 4 面板 2×2 版式（与本库 A-21「全图唯一清晰脸＋三格无脸全身」冲突）；`master_cases.md` 的大师案例锚（片名不进投喂文本）。
+
+**不收（阶段方法正文）**：6 份 `source.md` 属剧作/角色/世界观/表演/资产方法层，本库 `story-craft` 7 refs 与剧灵 8 专科族已覆盖同层；其中 `film-worldbuilding/references/source.md` 残留俄语模板（Мир и мифология／ПРАВИЛА МИРА／Локация／АРТЕФАКТЫ）判**质量不达标**。
+
+**处置**：载体读净，源 zip 与 `work/tmp/aiyoko/` 一并删除；判据与拒收留痕在本档案与轮报告。
+
+**引用**：`work/self-iteration/2026-11-26-r57-洋子modules与阶段源文判定.md`
