@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """台词三层：说话人必须是本场角色、声明承载就得给台词、台词不进画面描述。"""
+import re
+
 from ..patterns import (DLG_SPK_RE, DLG_CARRIER, DLG_IN_DESC, KINSHIP_OPEN_RE,
-                        SPK_EMO_TAIL)
+                        SPK_EMO_TAIL, DLG_QUOTE_RE, DLG_BODY_QUOTE_RE, SENT_SPLIT_RE)
 from ..parser import collect_names, match_name, shot_of
 
 
@@ -92,3 +94,36 @@ def check(lines, units, args, rep):
                           f"——角色名后面粘了表演词「{tail}」。表演写在括号里，"
                           f"角色名只留「{c}」，否则下游按名分配发音色会多出一个人",
                           unit=u["no"], shot=shot_of(u, i), line=i, key=f"spk:{tail}")
+
+    # 11m 单镜台词句数 >2（W-42，r97 实装；判据 shot-grammar.md §九「一镜对白 ≤2 句」）
+    # W-23 管「字数念不完」，这条管「一镜塞了几句」：两句压进一镜，生成时只有一张嘴
+    # 在动，观众分不清哪句是哪句。九字段稿台词在音效层（完整台词 … ："…"），
+    # v2.2 稿台词在画面描述层（角色（方式）："…"）——两种版面都数。
+    dlg_shots = 0
+    for u in units:
+        for sh in u["shots"]:
+            sound = sh.get("sound") or ""
+            body = sh.get("body") or ""
+            quotes = DLG_QUOTE_RE.findall(sound)
+            if not quotes:
+                quotes = DLG_BODY_QUOTE_RE.findall(body)
+            if not quotes:
+                continue
+            dlg_shots += 1
+            n = 0
+            for q in quotes:
+                for seg in SENT_SPLIT_RE.split(q):
+                    if re.search(r"[\u4e00-\u9fa5]", seg):
+                        n += 1
+            if n <= 2:
+                continue
+            first = "".join(quotes).strip()
+            if len(first) > 24:
+                first = first[:24] + "…"
+            rep.w("W-42",
+                  f"单元{u['no']:02d} 镜头{sh['n']}：这一镜台词 {n} 句（{first}）"
+                  f"——一镜超过 2 句，生成时会被压成一个口型；拆成两镜，"
+                  f"或删掉只为交代信息的句子（连发问句用反应镜隔开）",
+                  unit=u["no"], shot=sh["n"], line=sh.get("line"), key=f"句数{n}")
+    if dlg_shots == 0:
+        rep.coverage.append(("W-42", "本稿未见台词行（九字段「完整台词」或 v2.2 画面描述里的 角色（方式）：…），单镜台词句数未统计"))

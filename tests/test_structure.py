@@ -246,10 +246,15 @@ class TestLintPackageSplit(unittest.TestCase):
         `W-32` 数同景别重复，管不了「每步只差一级」的邻档平铺：镜头一直在切、画框松紧没变。
         按平原（级差全程 <2 的极大段）≥3 报一次，不按滑窗重复；正反打对切免报；缺景别不判。
         40 集实测 443 段、ep8 4 条，**提示**级不阻断。
+
+        2026-11-26 r97 W 41→42：新增 `W-42` 单镜台词超过 2 句——
+        `W-23` 只算字数念不念得完，管不了「一镜塞几句」：一镜 3–5 句，出来只有一张嘴
+        在动。九字段稿读音效层「完整台词」引文、v2.2 稿读画面描述层「角色（方式）：…」，
+        按句末标点切句、只数含汉字的片段；40 集 10 处 / 8 集，**提示**级不阻断。
         """
         p = [c for c in L.RULES if c.startswith("P")]
         w = [c for c in L.RULES if c.startswith("W")]
-        self.assertEqual((len(p), len(w)), (13, 41),
+        self.assertEqual((len(p), len(w)), (13, 42),
                          f"规则总数变了：P {len(p)} / W {len(w)}")
 
 
