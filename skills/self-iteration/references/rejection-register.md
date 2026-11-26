@@ -643,3 +643,9 @@
 - **维持 r70 判、本轮复核未变**：`D:/文件/ppt/`（434+6.3 MB＋16 MB pptx）、`D:/文件/0`（2.9 GB / 772 文件）、`1`（169 MB / 529）、`2`（108 MB / 7）、`3`（46 MB / 14）、`4`（900 MB / 14）、`D:/文件/cad/龙馨园5-1 陈总.dwg`（5.6 MB）——均与分镜／剧本／资产判据零交集，**不吸收不处置**（用户个人业务文件，非资料盘归档副本）。`D:/文件/广告`（64 文件 / 219.5 MB）维持「招商与课程物料、不吸收不删」。
 - **本轮实现（非资料判定，记位置）**：`tools/gate_selftest.py` —— 十闸各配一条已知缺陷、在仓库副本内跑、判退出码方向（rc=0／2 判 `GATE-BROKEN`，基线非 0 判 `FIXTURE-STALE`），首跑 10/10；回归 `tests/test_gate_selftest.py` 六例。规则来源是 r74 的「负样本必红」。
 - **引用**：主理人 m04231；`docs/自我迭代表.md` §3 `11-7`；轮报告 `work/self-iteration/2026-11-26-r76-散落资料面复判与十闸负样本跑法.md`。
+
+- **2026-11-26 r92｜`D:/文件/技能` 归档包与 `D:/文件/接口文件`**（载体层，非判据）：
+  - `script-writing-studio.zip`（969,007 B，md5 `9a36105140f539fb64db9657e5061c70`）解压后 69 文件与 `专家团/script-writing-studio/` 78 文件对拍：**ONLY-IN-ZIP 0**，缺的 9 个是 r73–r91 新增脚本与 `01c`／`03b`，6 个同名文件当前版更大 → 判**已吸收的旧备份，删**。
+  - `script-writing-studio.rar`（944,858 B）本机无 unrar／unar／bsdtar／7z／rar、python 无 rarfile → 列不出目录，**不明内容不删**，待工具。
+  - `D:/文件/接口文件/SKILL.md` 是 Toonflow 技能文档（与已装 `toonflow` 同源）；`telecomAigw.ts`（1,322 行）是电信 AIGW 视频生成插件（`/v1/videos/generations`、万相 3.0 独立协议、MiniMax-H3 `/v1/videos`、OSS 上传、错误串映射）→ **执行层工具，非判据，不收不删**。
+  - **引用**：轮报告 `work/self-iteration/2026-11-26-r92-格式窗召回标定与技能目录归档.md`。
