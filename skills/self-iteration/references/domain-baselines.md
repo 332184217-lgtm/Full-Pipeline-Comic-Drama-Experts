@@ -14,7 +14,7 @@
 | **叙事分镜** | **67** | 2026-11-26 **r75 重评**｜盲评三人均值 67.3（A 68／B 65／C 69，MAE 1.6、极差 4）｜抽 `04-storyboard.md` §4.7–§4.8（40 行）｜旧分 81 → **-14**（清 r72 待重评；r71 口径为 81.3） | `cinematic-storyboard-prompt`（23 refs + 53 条 lint） |
 | **故事机理** | **78** | 2026-11-26 **r71 全域重评**｜盲评三人均值 78.3（A 80／B 76／C 79，MAE 2.7）｜旧分 97 → **-19**（r65 前为 Δ 累加，虚高） | `story-craft`（7 refs，2026-11-12 建） |
 | 压缩配平 | **83** | 2026-11-26 **r71 全域重评**｜盲评三人均值 82.7（A 83／B 84／C 81，MAE 1.3）｜旧分 97 → **-14**（r65 前为 Δ 累加，虚高） | `cinematic/references/unit-compression.md` |
-| 剧本创作·开发 | **76** | 2026-11-26 **r82 复评**（Δ=0）：盲评三人 77／72／78，均值 75.7（MAE 2.4、极差 6）｜抽样＝`01c-pace-checks.md` 全节＋`pace_check.py` 档位参数与检查定义节选（窗口与 r80 不同，勿直比）｜分维 C 72%／X 77%／E **73%**（r80 时 33%）／N 73%／M 84%｜三人独立抓出「标称六项实列七项」→ 已改「六项节奏检查＋一项时长提示」 | 剧灵 8 专科族（`script-writing-studio`） |
+| 剧本创作·开发 | **76** | 2026-11-26 **r83 待重评**（Δ=0）：`pace_check.py` 改双版面（M1 块式可解析）＋dead／breath／scene 用 18 部真剧本校准（dead 6→8s、报警面 89%→17%），样本口径已变，下一评分轮连同 `01c` 新节复评｜r82 复评（Δ=0）：盲评三人 77／72／78，均值 75.7（MAE 2.4、极差 6）｜抽样＝`01c-pace-checks.md` 全节＋`pace_check.py` 档位参数与检查定义节选（窗口与 r80 不同，勿直比）｜分维 C 72%／X 77%／E **73%**（r80 时 33%）／N 73%／M 84%｜三人独立抓出「标称六项实列七项」→ 已改「六项节奏检查＋一项时长提示」 | 剧灵 8 专科族（`script-writing-studio`） |
 | 打斗 | **79** | 2026-11-26 **r71 全域重评**｜盲评三人均值 79.0（A 81／B 78／C 78，MAE 2.0）｜旧分 100 → **-21**（r65 前为 Δ 累加，虚高） | `combat-storyboard`（3 refs + lintlib 协同） |
 | 剧本创作·写作 | **47** | 2026-11-26 **r71 全域重评**｜盲评三人均值 46.7（A 56／B 44／C 40，MAE 10.7／极差 16 超阀 → `provisional`）｜旧分 90 → **-43**（r65 前为 Δ 累加，虚高）｜r73 补实现：`scripts/dialogue_check.py` 八项可机检 ← 七维映射（`references/03b-dialogue-checks.md`）；跨厂三模型复核 42.0（MiMo 52／DS 30／Qwen 44，极差 22 仍超阀，分数不动 → 仍 `provisional`） | 剧灵族 |
 | 剧本创作·剧本医生 | **66** | 2026-11-26 **r79 重评**｜盲评三人均值 65.7（A 62／B 69／C 66，MAE 2.4、极差 7）｜抽 `02-script-doctor.md` §4 防捧杀硬规则＋§5 会诊粒度（41 行）｜旧分 70 → **-4**（清 r78 待重评） | 剧灵族 |
@@ -277,4 +277,9 @@ r80 复评时三名 rater 一致把 E 判 6–8，原话「阈值与 4 字/秒�
 **通道限制（如实记）**：`GLM-5.3-Flash`、`MiniCPM5-2B` 只吐 reasoning 且 `finish_reason=length`（思考吃满 token），`Qwen3.8-Flash-Next` 返回 `model_not_found`，`DeepSeek-V4-Flash` 长期 429，`DeepSeek-V4-Flash-Vision-Exp`／`MinerU2.5-Pro` 报 unsupported。subagent 通道不允许 `amd`（`LLM provider "amd" is not allowed for this Session`），rater 一律直连 HTTP。
 
 **产物**：`work/tmp/r73_rate3.py`（DeepSeek 并发）、`work/tmp/r73_qwen_focus.py`（Qwen 定向）、`work/tmp/anchor_cross/{scores,scores2,qwen_focus}.jsonl`、`work/tmp/r73_agg3.py`（汇总与差值）。锚点集与守线闸：`tests/fixtures/scoring_anchors/` + `tools/check_anchors.py` + `tests/test_check_anchors.py`。
+### r83 解析器与阈值校准（新增一条待重评）
 
+r83 改的是「量具」不是分数：`pace_check.py` 原先只认行内式台词，对仓库自己的 M1 块式剧本一律退 2，等于闸门在真实工作稿上一次没跑过；本轮加双版面解析，并用 18 部真剧本（剔除 3 部公版古典戏曲）重定 dead／breath／scene 三类阈值——dead 6→8s 使报警面从 89% 降到 17%，慢段放行 2→1 处，单场提示取实测 p90 45s；冲突词表覆盖 36%→43%。
+
+因此剧本创作·开发域改标 `待重评`（**Δ=0**）：r82 的 76 分是在旧 01c 文本与旧阈值下测的，样本口径已变，旧分不能直接沿用。下一评分轮把 `01c` 新两节（能读哪些剧本版面／阈值是怎么定出来的）＋脚本节选一起盲评，再决定是否改分。**全表当前 `待重评` 挂账＝1 条，未超四域上限。**
+
