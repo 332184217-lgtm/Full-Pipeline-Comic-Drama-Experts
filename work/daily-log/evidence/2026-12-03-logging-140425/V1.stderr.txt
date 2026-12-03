@@ -1,0 +1,81 @@
+D:\指令库\tests\test_check_anchors.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8771\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(os.path.join(dst, 'manifest.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8771\\src/S01.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8771\\src/S02.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8771\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8772\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(os.path.join(dst, 'manifest.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8772\\src/S01.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8772\\src/S02.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8772\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8773\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(os.path.join(dst, 'manifest.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8773\\src/S01.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8773\\src/S02.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8773\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:63: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8773\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(self.man_path, encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:65: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8773\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(self.man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8774\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(os.path.join(dst, 'manifest.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8774\\src/S01.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8774\\src/S02.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8774\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8774\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(self.man_path, encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:56: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8774\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(self.man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8775\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(os.path.join(dst, 'manifest.json'), encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8775\\src/S01.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:25: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8775\\src/S02.md'>
+  a['source_sha256'] = hashlib.sha256(open(os.path.join(self.tmp, rel), 'rb').read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8775\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='w' encoding='utf-8'>
+  json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+D:\指令库\tests\test_check_anchors.py:46: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\Lenovo\\AppData\\Local\\Temp\\anchors_8775\\tests\\fixtures\\scoring_anchors\\manifest.json' mode='r' encoding='utf-8'>
+  man = json.load(open(self.man_path, encoding='utf-8'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+❌ 找不到剧本：C:\Users\Lenovo\AppData\Local\Temp\tmp10912\nope.txt
+   docx 先用 tools/extract_docx.py 抽成 txt
+----------------------------------------------------------------------
+Ran 474 tests in 60.211s
+
+OK (skipped=2)

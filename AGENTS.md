@@ -1,30 +1,14 @@
-# AGENTS.md
+# 接手导航
 
-## 接手先读
+这是漫剧生产技能与工具仓库。当前执行方向先读 `docs/维护与验收.md`；本轮目标、状态与下一步只查 `docs/自我迭代表.md`。术语见 `CONTEXT.md`。
 
-> **本文件是纯导航页，不含结论、不维护数字、不定义判据。** 全库唯一需通读的是 `docs/交接-总览-2026-11-18.md`——零背景接手只读它即可完整了解全部情况（结构、纪律、现状快照、勘误表、验收命令、接手第一件事均内嵌）。
+- 用户交办优先，按主控表登记；改进方法见 `skills/self-iteration/SKILL.md`。先固定真实失败与成功条件，再做产物对照。
+- 创作细则唯一源为 `skills/*/references/`；主入口只保存流程和分支指针。改判据前读相关 `docs/adr/` 与 `docs/lint-rule-backlog.md`，新增执行者按 G5 登记。
+- 生产阶段与质量声明见 `skills/ai-video-preproduction/references/production-feedback.md`。机检/文档分不代表成片提升；没有回片就保留待测。
+- 改库→同步仓库专家包→核实际安装副本。库内 drift=0 不能替代实际 DSH 专家目录检查。专家包入口与交接在包内 README/HANDOFF；只使用宿主真实可用工具。
+- 源盘与在制项目默认只读，当前改进任务不修改生产剧本/画布或生成媒体；具体授权以用户本轮任务为准。`corpus/` 是只读派生快照，不是判据源。
+- `docs/kb-absorption/` 和既有 `work/self-iteration/` 报告保留历史，只追加新轮；旧分数/旧拒绝理由不可冒充当前实证。历史交接 `docs/交接-总览-2026-11-18.md` 仅在追溯时读取。
+- 收工更新主控表与轮报告，按 `docs/维护与验收.md` 跑适用验收。报告真实退出码、覆盖范围与未测项，不为通过改 golden。
+- 每个工作日维护一份 `work/daily-log/YYYY-MM-DD.md`，同日各会话追加，收工汇总一次；按北京时间记录实际模型及其来源、各项工作的起止时间、内容、结果和证据，失败与未完成项也要记。跨日分记，模型或时间未核实则明记未知，历史补记注明来源与补记时间。
 
-**这个仓库是一个漫剧分镜生产系统**（7 技能 / 53 条 lint / 3 专家包 / 《照雪行》40 集）。零背景接手：
-
-1. 通读 **`docs/交接-总览-2026-11-18.md`**（唯一需通读的一份）；其 §15 是「接手后第一件事」，§12 是全库唯一数字口径
-2. 读 **`docs/自我迭代表.md`**（长期主控表：当前水位、四阶段任务、**下一轮该做哪条**、开工/收工规程）；本轮按表选目标，不另起一套进度。方向性问题另见 `docs/自我全面迭代计划-2026-11-18.md`
-3. 旧手册 `docs/交接-指令库-2026-11-12.md` **已归档**（r17 历史快照，含过期数字，正文不回改、不作结论来源），仅作历史检索
-4. 跑总览 §10.5 的 **V1–V7 七条验收命令**（命令真源在总览，带期望值），全过才算接手完成；每轮收工另跑 G6 / G7
-5. 改判据前必看 `docs/adr/` 三份 ADR 与 `docs/lint-rule-backlog.md` 台账
-6. **判据只认 `skills/*/references/`**（执行层）；`docs/kb-absorption/`（溯源层）与 `work/self-iteration/`（轮次层）**只追加、不改写判据，轮次继续**；`corpus/` 是**只读语料快照**（资料层），不是判据源，边界见 `corpus/README.md` §0
-7. 专家团另有 `专家团/交接-漫剧分镜工坊-2026-11-06.md`（讲团）与 manju 包内 `HANDOFF.md`（讲人；老唐/剧灵以包内 README 与使用手册为准）
-8. 收工：按主控表 §1 更新状态与轮次记录，跑 `python tools/check_iteration_table.py`（G6）与 `python tools/clean_corpus.py --check`（G7），**不绿不许提交**
-
-## Agent skills
-
-### Issue tracker
-
-Issues are tracked in this repo's GitHub Issues (`332184217-lgtm/shipingskill`), read and written through the deck plugin tools. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default five-role vocabulary (`needs-triage` / `needs-info` / `ready-for-agent` / `ready-for-human` / `wontfix`), plus the `wayfinder:*` labels — all created in the tracker. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-single-context — one root `CONTEXT.md` + `docs/adr/`, both created lazily. See `docs/agents/domain.md`.
+Issue 后端与工具约定见 `docs/agents/issue-tracker.md`；标签见 `docs/agents/triage-labels.md`；领域文档约定见 `docs/agents/domain.md`。不自动发布远端内容。

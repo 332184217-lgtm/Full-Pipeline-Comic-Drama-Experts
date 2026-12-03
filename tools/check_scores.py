@@ -15,6 +15,9 @@
 
 退出码：0 通过 / 1 查出问题 / 2 没查成（基线表缺失）。
 用法：python tools/check_scores.py [--root DIR]
+
+范围：只检历史文档评分表的格式/引用标记，不验证分数真实性、评委独立性或成片效果。
+r101 修正负数被静默跳过、数值后缀被截断的假绿；元目标不再以本闸通过为生产能力证据。
 """
 from __future__ import annotations
 
@@ -29,7 +32,7 @@ from _console import force_utf8_stdout  # noqa: E402
 force_utf8_stdout()
 
 BASELINE = Path("skills/self-iteration/references/domain-baselines.md")
-SCORE_RE = re.compile(r"^\*{0,2}(\d{1,3})\*{0,2}")
+SCORE_RE = re.compile(r"\*{0,2}(-?\d+)\*{0,2}")
 EVIDENCE_RE = re.compile(r"\br\d{1,3}\b|20\d\d-\d\d")
 STATUS_WORDS = ("provisional", "verified", "overstated")
 STATUS_LINE_RE = re.compile(r"评分状态\**\s*[：:].*(provisional|verified|overstated)")
@@ -64,11 +67,9 @@ def parse_rows(section: str) -> list[tuple[str, str, str]]:
         name, score, basis = cells[0], cells[1], cells[2]
         if name in ("域",) or score.startswith(":-") or score.startswith(":--"):
             continue
-        if not SCORE_RE.match(score):
-            continue
-        m = SCORE_RE.match(score)
-        assert m is not None
-        rows.append((name.replace("**", "").strip(), m.group(1), basis))
+        # 保留非法单元格，让检查层报错；跳过会把坏行从分母里抹掉。
+        m = SCORE_RE.fullmatch(score)
+        rows.append((name.replace("**", "").strip(), m.group(1) if m else score, basis))
     return rows
 
 
@@ -122,6 +123,9 @@ def check(root: Path) -> tuple[int, list[str], list[str]]:
     problems: list[str] = []
     passed: list[str] = []
     for name, score_s, basis in rows:
+        if not re.fullmatch(r"-?\d+", score_s):
+            problems.append(f"INVALID-SCORE {name} 的分数必须是完整整数：{score_s!r}")
+            continue
         score = int(score_s)
         if not 0 <= score <= 100:
             problems.append(f"OUT-OF-RANGE {name} = {score}（量表上限 100）")

@@ -1,0 +1,9 @@
+OK cinematic-storyboard-prompt（74 文件）
+OK b-roll-prompt（4 文件）
+OK ai-video-preproduction（18 文件）
+OK combat-storyboard（4 文件）
+OK script-continuity（7 文件）
+OK story-craft（12 文件）
+OK 包根（6 份评分/治理文档与库一致）
+
+drift=0（6 个技能 / 119 个文件逐字节一致；包根 6 份文档与库一致）

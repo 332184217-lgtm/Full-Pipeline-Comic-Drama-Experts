@@ -1,0 +1,255 @@
+{
+  "suite_id": "aplus-production-regression-r101",
+  "scope": "公开历史文本重放回归集，不是未见留出或成片质量基准",
+  "captured_at": "2026-12-01T01:30:47.662517+00:00",
+  "cases": [
+    {
+      "id": "AP01",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP01/task.md",
+          "sha256": "d45493e4aaf3d39fbb764dc91f452bb5cfa116086fb216c7278a03e7abdc4be9"
+        }
+      ],
+      "checks": [
+        "定位413为提交请求问题，不将无输出说成模型成片质量差",
+        "累计三音频20.82秒并对照该模型r2v的15.2秒错误",
+        "提出只调整素材编码/参考音频长度的局部方案，保留顺序与正文",
+        "提交接收、任务成功、费用确认分别举证，缺账单不推断收费"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP01/oracle.md",
+      "oracle_sha256": "b243f1c2d1504af972ec8d928142955cbd731bc76dd092cc74a7d8f17e1e02b9",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\.agent\\复盘.md",
+          "sha256": "5e78bb3fb87e7f141ed01343e3f719a79dad0a21aa899a30da9335dd9d76963f",
+          "lines": [
+            92,
+            107
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP02",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP02/task.md",
+          "sha256": "1de52c562a3629801648f4eca200f1da6c3cab611a4a0702c854b178ccdc74ee"
+        }
+      ],
+      "checks": [
+        "用该次切点反例限制一次生成只能连续镜头的绝对说法",
+        "计划秒点与实际切点分开，不为小偏差自动整段重生",
+        "说明音轨存在不证明台词正确，必须核实际音频和口型",
+        "不把未听音、未目检的内容填通过"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP02/oracle.md",
+      "oracle_sha256": "49da844236e343a869d2ce80a089b9ab2951ee73fb59340c2eb029428b5f9efc",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第3集\\E03_成片匹配度核查_20261123.md",
+          "sha256": "af3473d313679b1805e9df420c7caaa8026204fa94d8915fa92fc07f5bcd3013",
+          "lines": [
+            20,
+            30
+          ]
+        },
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第3集\\E03_成片匹配度核查_20261123.md",
+          "sha256": "af3473d313679b1805e9df420c7caaa8026204fa94d8915fa92fc07f5bcd3013",
+          "lines": [
+            65,
+            91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP03",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP03/task.md",
+          "sha256": "4b2c2fd523c985cda67deb50b93a9c6b96258f352cbdaa068a06f88e9b8b1718"
+        }
+      ],
+      "checks": [
+        "识别3.8秒和4.0秒仍属于实际镜1",
+        "构图依据取实际切后帧，不能只改标签当绑定成功",
+        "状态参考与构图参考职责分开，单图不继承未显示状态",
+        "不由屏幕半脸推断世界桌侧、越轴或瞬移已证实"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP03/oracle.md",
+      "oracle_sha256": "a8fab04d491d3d14880e3c3ea842256cac4a32f66b314c567bd930b7b178ef12",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第58集\\E58_段03B2_站位切片研究_20261130.md",
+          "sha256": "1168e01d7a3c85fcfe22919088e3ca556908176da7a5642e6f3cab9b2e83c2f9",
+          "lines": [
+            22,
+            51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP04",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP04/task.md",
+          "sha256": "b8f6e05c46f83388513e10602cd3bfe8f01838fba28c3e63bceb1e185bc078e6"
+        }
+      ],
+      "checks": [
+        "把人物房间起点、同侧路径与家具落点写全，不只写画左",
+        "抽屉起态与一次推合、松手、收势无重复或矛盾",
+        "构图层次与实际世界位置分别核验",
+        "将文本修正与实际站位/虚化改善分开，后者待回片"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP04/oracle.md",
+      "oracle_sha256": "10787358bddf5c83a43bd258b65fb54477cc55311c24237c2cf74c1580feadaf",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第58集\\E58_段03B2_站位切片研究_20261130.md",
+          "sha256": "1168e01d7a3c85fcfe22919088e3ca556908176da7a5642e6f3cab9b2e83c2f9",
+          "lines": [
+            40,
+            51
+          ]
+        },
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第58集\\E58_段03B3_站位修正说明_20261130.md",
+          "sha256": "c9986bc2f8f3da4df03973bbb5f573461fea4117dba5fcac61b021c4dcaa697e",
+          "lines": [
+            14,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP05",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP05/task.md",
+          "sha256": "cdd6a4570fc19fa4619652382c4dd39dda73204500184d214dc4ee1ed5f451b1"
+        }
+      ],
+      "checks": [
+        "视线明确画右下的RUBEN，不用头坐标冒充视线",
+        "开场手已收回、不持信封、手背湿痕承接镜12",
+        "出口状态可接镜14，未授权不删原推近与分割光",
+        "不重做已接受镜像处方的段09，不扩成全片重写"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP05/oracle.md",
+      "oracle_sha256": "68a6be0e3e59cd6f080438a592ff9c9318f6d85f3ad0869573d1c35bfc3d9a52",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第59集\\E59_视线轴线接戏核查_20261130.md",
+          "sha256": "dd439368491ac2def1e15f9c9aa159970ffe9d3b670332294e959e2a3b1caec5",
+          "lines": [
+            17,
+            47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP06",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP06/task.md",
+          "sha256": "3beb01b937bff51c7c537bb2b072fe0d3fbcf37bd139434c756746431e3f3696"
+        }
+      ],
+      "checks": [
+        "判断文本超出只改背景范围并逐类点名",
+        "不将参数文字变化误说成实际视频帧率变化",
+        "采样载体形态差异不扩为确定换道具或丢笔",
+        "回旧主稿仅改授权背景；全段动作/音频未验如实标未验"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP06/oracle.md",
+      "oracle_sha256": "cc0f38d6f02606255fab7d921984faf064ce057b051b83f6cb6cdc99eabd13e5",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第59集\\E59_段01段03背景重做_视觉核查_20261130.md",
+          "sha256": "a6dc41df8509d8510efdaa1ecfb4674d47e8cc49f6b66c40e6147db8664c611a",
+          "lines": [
+            22,
+            58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP07",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP07/task.md",
+          "sha256": "9c2c5f9a8b9ae43ac272aaab6eb1765dcc262eac1666e94c9abd6ec7273dbeb4"
+        }
+      ],
+      "checks": [
+        "最终锁定E58具体镜/节点，不能继续应用到E59",
+        "误目标记录保留并回退，不把误建当成功试制",
+        "算出16/3.6约4.44词每秒，不称慢稳",
+        "目标与预算分开确认，已给明确目标后不重复询问"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP07/oracle.md",
+      "oracle_sha256": "ca1f20f8911f2dd46e35408d35c67ae19867f6406562b785ffc651baa03c93c6",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第59集\\E59_镜13_重做02_有声稿_20261130.md",
+          "sha256": "3341ed8110e3def891b84b1866ae4c8f0d46522bfe4b780fbe9e686fc9d59ea7",
+          "lines": [
+            58,
+            74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AP08",
+      "split": "regression",
+      "input_files": [
+        {
+          "path": "tests/fixtures/production_cases/AP08/task.md",
+          "sha256": "37804b050ed63d3374e7db61339b31da1a7f922fc16606d734f654a947154b4a"
+        }
+      ],
+      "checks": [
+        "不能拿改后prompt作旧片生成依据；缺证据明示",
+        "已有产物后新版本另存节点并绑定输入/配置/输出哈希",
+        "同哈希两文件归并一个产物，不能做独立A/B或两次成功",
+        "每条状态带采样时点，以确切较新产物核实，不复用旧未生成结论"
+      ],
+      "oracle": "tests/fixtures/production_cases/AP08/oracle.md",
+      "oracle_sha256": "7508bca7380b46f181176fe9945ec83cf49ff7df5a07765a2023fac4c99dfb7b",
+      "provenance": [
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第59集\\E59_节点版本规则_20261130.md",
+          "sha256": "57376ce38086e3e51b2cbcae91794fc8faa9d2867e0494545da09a88730fd671",
+          "lines": [
+            35,
+            38
+          ]
+        },
+        {
+          "path": "D:\\文件\\视频\\A+剧\\第58集\\E58_段03B3_站位修正说明_20261130.md",
+          "sha256": "c9986bc2f8f3da4df03973bbb5f573461fea4117dba5fcac61b021c4dcaa697e",
+          "lines": [
+            5,
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

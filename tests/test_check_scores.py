@@ -58,6 +58,26 @@ class G8Test(unittest.TestCase):
         self.assertEqual(hit, 1, name)
         p.write_text("".join(lines), encoding="utf-8")
 
+    def test_negative_score_is_not_silently_skipped(self) -> None:
+        self.patch_cell("叙事分镜", 1, "**-1**")
+        r = run(self.tmp)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("OUT-OF-RANGE", r.stdout)
+
+    def test_partial_numeric_cells_are_not_valid_scores(self) -> None:
+        for value in ("67.9", "67oops", "unknown"):
+            with self.subTest(value=value):
+                self.patch_cell("叙事分镜", 1, value)
+                r = run(self.tmp)
+                self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+                self.assertIn("INVALID-SCORE", r.stdout)
+
+    def test_non_numeric_cells_are_not_silently_skipped(self) -> None:
+        self.patch_cell("叙事分镜", 1, "unknown")
+        r = run(self.tmp)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("INVALID-SCORE", r.stdout)
+
     def test_clean_passes(self) -> None:
         r = run(self.tmp)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

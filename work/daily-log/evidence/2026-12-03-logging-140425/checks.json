@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "python": "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "encoding": "UTF-8",
+  "attempts": [
+    {
+      "attempt": 1,
+      "state": "failed_after_G6",
+      "exit_code": 1,
+      "error": "UnicodeEncodeError: gbk cannot encode U+2705 in parent console; G6 output saved and G6 exit code 0 retained"
+    },
+    {
+      "attempt": 2,
+      "state": "continued_remaining_checks",
+      "note": "Parent console changed to UTF-8; no completed G6 call replayed"
+    }
+  ],
+  "scope": "G5/G6/V1-V7; V4=1 detects existing manuscript issues",
+  "results": [
+    {
+      "check": "G6",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "tools/check_iteration_table.py"
+      ],
+      "started_at": "2026-12-03T14:04:25+08:00",
+      "ended_at": "2026-12-03T14:04:25+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/G6.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/G6.stderr.txt"
+    },
+    {
+      "check": "G5",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "tools/check_g5.py"
+      ],
+      "started_at": "2026-12-03T14:07:57+08:00",
+      "ended_at": "2026-12-03T14:07:57+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/G5.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/G5.stderr.txt"
+    },
+    {
+      "check": "V1",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "started_at": "2026-12-03T14:07:57+08:00",
+      "ended_at": "2026-12-03T14:08:59+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V1.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V1.stderr.txt"
+    },
+    {
+      "check": "V2",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "skills/cinematic-storyboard-prompt/scripts/gen_rule_index.py",
+        "--check"
+      ],
+      "started_at": "2026-12-03T14:08:59+08:00",
+      "ended_at": "2026-12-03T14:08:59+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V2.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V2.stderr.txt"
+    },
+    {
+      "check": "V3",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_lint_golden.py",
+        "-q"
+      ],
+      "started_at": "2026-12-03T14:08:59+08:00",
+      "ended_at": "2026-12-03T14:08:59+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V3.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V3.stderr.txt"
+    },
+    {
+      "check": "V4",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py",
+        "--batch",
+        "照雪行40集分镜",
+        "--era",
+        "古装"
+      ],
+      "started_at": "2026-12-03T14:08:59+08:00",
+      "ended_at": "2026-12-03T14:09:01+08:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V4.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V4.stderr.txt"
+    },
+    {
+      "check": "V5",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py",
+        "照雪行40集分镜/生成稿/第31集_单元稿.md",
+        "--era",
+        "古装"
+      ],
+      "started_at": "2026-12-03T14:09:01+08:00",
+      "ended_at": "2026-12-03T14:09:01+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V5.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V5.stderr.txt"
+    },
+    {
+      "check": "V6",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "tools/check_drift.py"
+      ],
+      "started_at": "2026-12-03T14:09:01+08:00",
+      "ended_at": "2026-12-03T14:09:01+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V6.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V6.stderr.txt"
+    },
+    {
+      "check": "V7",
+      "command": [
+        "C:\\Users\\Lenovo\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "tools/check_structure.py"
+      ],
+      "started_at": "2026-12-03T14:09:01+08:00",
+      "ended_at": "2026-12-03T14:09:01+08:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "stdout": "work/daily-log/evidence/2026-12-03-logging-140425/V7.stdout.txt",
+      "stderr": "work/daily-log/evidence/2026-12-03-logging-140425/V7.stderr.txt"
+    }
+  ]
+}

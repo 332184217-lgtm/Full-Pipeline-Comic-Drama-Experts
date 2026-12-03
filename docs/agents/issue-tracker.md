@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues（远端仓库 `332184217-lgtm/shipingskill`）。
+Issues and specs for this repo live as GitHub issues（远端仓库 `332184217-lgtm/Full-Pipeline-Comic-Drama-Experts`）。
 
 ## 怎么做（先看这一节）
 

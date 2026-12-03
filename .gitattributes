@@ -8,3 +8,5 @@
 # 显式 -text 关闭该目录的 eol 转换，保证语料在任何机器检出后字节一致。
 # 只作用于 corpus/；golden 与其余文本沿用仓库既有行为，不改动。
 corpus/** -text
+# 冻结生产回归案例以sha256核字节，检出时保留原样。
+tests/fixtures/production_cases/** -text

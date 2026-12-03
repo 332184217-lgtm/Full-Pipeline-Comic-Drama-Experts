@@ -1,0 +1,19 @@
+{
+  "_status": "UNOBSERVED_TEMPLATE",
+  "_instruction": "Copy elsewhere and record measured attempts; this file is never a successful observation.",
+  "suite_id": "aplus-production-regression-r101",
+  "suite_sha256": "<sha256 of suite.json at capture time>",
+  "revision": "<exact source and config revision>",
+  "environment": {
+    "provider": "<provider>",
+    "model": "<model>",
+    "mode": "<mode>",
+    "settings": {
+      "attempt_budget_per_case": "<frozen positive integer>",
+      "currency": "CNY",
+      "max_usable_seconds_source": "each case in suite.json",
+      "notes": "<resolution, duration, seed and other frozen settings>"
+    }
+  },
+  "cases": "<one row per frozen case: {id, attempts:[{status, artifact:{path,sha256,usable_range}, cost, usable_seconds, checks, evidence}], user_corrections}>"
+}
