@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _console import force_utf8_stdout  # noqa: E402
+from build_manju_expert import _ignored, load_recipe  # noqa: E402
 
 force_utf8_stdout()
 
@@ -34,31 +35,27 @@ ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "skills"
 PKG = ROOT / "专家团/manju-storyboard-studio/skills"
 
-# 挂进包的生产技能（与 §8.1 / §8.4 / §13 V6 同一份名单）。
-# 包内出现名单外的技能目录 = 有人在包内加了东西（反模式 #7），按漂移报。
-SKILLS = [
-    "cinematic-storyboard-prompt", "b-roll-prompt", "ai-video-preproduction",
-    "combat-storyboard", "script-continuity", "story-craft",
-]
-
-# r26 起：manju 包根目录还躺着 6 份 self-iteration 评分/治理文档的副本
-# （scoring-rubric / domain-baselines / ...），它们不在任何技能目录内，
-# 原先 check_drift 完全没扫到。r26 实测 rejection-register.md 漂移 9 行，
-# 说明「快照纪律只覆盖 6 个技能」是个真实的未覆盖缺陷。库是权威源，
-# 这些副本必须与库内 references 逐字节一致。
-ROOT_DOCS = [
-    "scoring-rubric.md", "domain-baselines.md", "candidate-discovery.md",
-    "knowledge-decay.md", "rejection-register.md", "vetting-protocol.md",
-]
 REF_DIR = LIB / "self-iteration" / "references"
 PKG_ROOT = ROOT / "专家团/manju-storyboard-studio"
+RECIPE_PATH = PKG_ROOT / "package-sources.json"
+
+# 构建器和两道快照闸共用包内 recipe；保留公开常量供原有调用方使用。
+# 无法读取名单时不能退回旧硬编码，更不能把空名单当作零漂移。
+RECIPE_ERRORS = []
+try:
+    _recipe = load_recipe(RECIPE_PATH)
+    SKILLS = list(_recipe["skills"])
+    ROOT_DOCS = list(_recipe["root_docs"])
+except (OSError, ValueError, TypeError) as exc:
+    SKILLS, ROOT_DOCS = [], []
+    RECIPE_ERRORS = [f"包源清单没查成：{exc}"]
 
 
 def snapshot(root: Path) -> dict[str, str]:
-    """相对路径 → sha256。`__pycache__` 是编译产物，不是判据。"""
+    """相对路径 → sha256。缓存/编译产物与构建器采用同一排除口径。"""
     out: dict[str, str] = {}
     for p in sorted(root.rglob("*")):
-        if not p.is_file() or "__pycache__" in p.parts:
+        if not p.is_file() or _ignored(p.relative_to(root)):
             continue
         out[p.relative_to(root).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
     return out
@@ -66,6 +63,8 @@ def snapshot(root: Path) -> dict[str, str]:
 
 def compare(name: str) -> tuple[list[str], list[str], int]:
     """→ (漂移明细, 没查成的原因, 库侧文件数)。"""
+    if RECIPE_ERRORS:
+        return [], list(RECIPE_ERRORS), 0
     lib, pkg = LIB / name, PKG / name
     if not lib.is_dir():
         return [], [f"库技能目录不存在：{lib}"], 0
@@ -81,8 +80,10 @@ def compare(name: str) -> tuple[list[str], list[str], int]:
 def compare_root_docs(lib_ref: Path, pkg_root: Path) -> tuple[list[str], list[str], int]:
     """包根评分/治理文档副本 vs 库内 references。→ (漂移明细, 没查成原因, 比对份数)
 
-    纯函数：不读模块级常量，便于回归测试用临时目录做正反用例。
+    目录由调用方传入，名单取共享 recipe；可用临时目录做正反回归。
     """
+    if RECIPE_ERRORS:
+        return [], list(RECIPE_ERRORS), 0
     if not lib_ref.is_dir() or not pkg_root.is_dir():
         return [], [f"目录不存在：{lib_ref} 或 {pkg_root}"], 0
     drift: list[str] = []
@@ -99,6 +100,9 @@ def compare_root_docs(lib_ref: Path, pkg_root: Path) -> tuple[list[str], list[st
 
 
 def main() -> int:
+    if RECIPE_ERRORS:
+        print("\n".join(f"没查成：{reason}" for reason in RECIPE_ERRORS))
+        return 2
     if not PKG.is_dir():
         print(f"没查成：包内 skills 目录不存在 {PKG}")
         return 2
@@ -124,9 +128,11 @@ def main() -> int:
     doc_drift, doc_missing, doc_total = compare_root_docs(REF_DIR, PKG_ROOT)
     if doc_missing:
         missing += doc_missing
+        for reason in doc_missing:
+            print(f"没查成 包根：{reason}")
     if doc_drift:
         drift += ["DRIFT 包根评分文档"] + doc_drift
-    else:
+    elif not doc_missing:
         print(f"OK 包根（{doc_total} 份评分/治理文档与库一致）")
 
     if missing:

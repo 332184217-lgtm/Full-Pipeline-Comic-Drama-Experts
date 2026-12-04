@@ -1,13 +1,9 @@
 # -*- coding: utf-8 -*-
-"""守线：包根体系文档清单只有一批，两处定义必须同步。
+"""守线：两道闸读取同一 recipe 后仍须覆盖同一批六份包根治理文档。
 
-r26 起 `tools/check_drift.py` 用 `ROOT_DOCS` 守着「manju 包根 6 份 self-iteration
-评分/治理文档 = 库内 references 的逐字节快照」；r39 又把同一件事加进
-`专家团/manju-storyboard-studio/scripts/pack_check.py`，于是清单出现了第二份副本。
-
-两份副本不同步的后果是**静默的**：某个文件从一份清单里被删掉，另一道闸照样绿，
-漂移从此只有一道闸在看（r26 的 9 行漂移就是这么活下来的）。所以这里留一条会自动
-变红的测试，而不是靠「记得两处同步改」的注释。
+r26 的包根快照闸和 r39 的包自检现共用 package-sources.json，保留公开
+ROOT_DOCS 供旧调用方使用。本测试继续核对实际读取结果、固定六份数量及
+两侧文件存在性，防止任一道闸漏读名单或将缺失 recipe 当作空名单通过。
 
 包不在本机时（专家包单独外发）跳过——那是正常的分发形态，不是缺陷。
 """
@@ -49,8 +45,8 @@ class RootDocsSyncTest(unittest.TestCase):
         self.assertEqual(
             lib_docs,
             pkg_docs,
-            "tools/check_drift.py 的 ROOT_DOCS 与 pack_check.py 的 ROOT_DOCS 必须是同一批文件："
-            "两处都要改，漏一处会让一道闸静默失效",
+            "tools/check_drift.py 与 pack_check.py 必须从共享 recipe 读到同一批 ROOT_DOCS："
+            "任一道闸漏读都会使防线失效",
         )
         self.assertEqual(
             EXPECTED_COUNT,

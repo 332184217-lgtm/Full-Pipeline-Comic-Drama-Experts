@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "manju-storyboard-studio",
+  "skills": [
+    "cinematic-storyboard-prompt",
+    "b-roll-prompt",
+    "ai-video-preproduction",
+    "combat-storyboard",
+    "script-continuity",
+    "story-craft"
+  ],
+  "root_docs": [
+    "scoring-rubric.md",
+    "domain-baselines.md",
+    "candidate-discovery.md",
+    "knowledge-decay.md",
+    "rejection-register.md",
+    "vetting-protocol.md"
+  ],
+  "source_paths": [
+    ".codebuddy-plugin",
+    "agents",
+    "avatars",
+    "scripts",
+    "README.md",
+    "HANDOFF.md",
+    "LESSONS.md",
+    "PROJECTS.md",
+    "package-sources.json"
+  ]
+}

@@ -37,3 +37,15 @@ work/tmp_emit/
 work/edit_plan/
 work/rhythm_audit/
 work/fidelity-report.json
+
+# 工坊分发快照：由 package-sources.json 和库内权威源重建，不另存第二份源
+/专家团/manju-storyboard-studio/skills/
+/专家团/manju-storyboard-studio/candidate-discovery.md
+/专家团/manju-storyboard-studio/vetting-protocol.md
+/专家团/manju-storyboard-studio/scoring-rubric.md
+/专家团/manju-storyboard-studio/domain-baselines.md
+/专家团/manju-storyboard-studio/knowledge-decay.md
+/专家团/manju-storyboard-studio/rejection-register.md
+# 专家头像属于包源资产，精确例外于上方通用媒体忽略规则
+!/专家团/manju-storyboard-studio/avatars/*.png
+!/专家团/script-writing-studio/avatars/*.png

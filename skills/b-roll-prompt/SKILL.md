@@ -68,8 +68,9 @@ agent_created: true
 
 | 文件 | 用途 |
 |:--|:--|
-| `references/routing-and-evidence.md` | 时间依据三值、镜内 Cue 三要素与编排原则、五种信息关系的证据门禁、信息结构层与视觉语言层不得混 |
-| `references/reference-contract.md` | P/C/M 三层参考契约、do_not_copy 清单、关键帧按需启用、缺失素材阻断规则 |
+| `references/b-roll-review-checklist.md` | 全量覆盖索引与阶段/执行者映射；条件档位/分类枚举/冲突记录不扩增为新判据 | A |
+| `references/routing-and-evidence.md` | 时间依据三值、镜内 Cue 三要素与编排原则、五种信息关系的证据门禁、信息结构层与视觉语言层不得混 | A |
+| `references/reference-contract.md` | P/C/M 三层参考契约、do_not_copy 清单、关键帧按需启用、缺失素材阻断规则 | A |
 | `references/budget-and-prompt.md` | 三档复杂度预算的具体数字、八段提示词骨架、文字白名单写法、返修归因纪律 |
 
 ## 素材来源

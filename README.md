@@ -20,7 +20,18 @@
 - 远端 URL：`https://github.com/332184217-lgtm/Full-Pipeline-Comic-Drama-Experts.git`
 - Issue 与规格远端后端：GitHub `332184217-lgtm/Full-Pipeline-Comic-Drama-Experts`（已由 `shipingskill` 重命名）
 
-## 常用验收命令（在仓库根运行）
+## 构建工坊分发包
+
+干净检出包含包维护源，不包含工坊生成快照。按包内 `package-sources.json` 从权威库重建，默认只读检查，显式 `--apply` 才复制：
+
+```powershell
+python tools/build_manju_expert.py --apply
+python 专家团/manju-storyboard-studio/scripts/pack_check.py --library .
+```
+
+构建不部署；实际安装核验仍按 `docs/维护与验收.md`。来源分类及取舍见 `docs/adr/ADR-005-expert-sources-and-generated-packages.md`。
+
+## 常用验收命令（在仓库根运行，干净检出先构建）
 
 ```powershell
 python tools/check_iteration_table.py   # G6
@@ -42,7 +53,7 @@ python tools/check_structure.py         # V7
 | `docs/` | 架构、ADR、规则台账、接手文档 | 是 |
 | `work/self-iteration/` | 轮次报告与改进证据（按需入库） | 是 |
 | `work/daily-log/` | 每日工作日志（YYYY-MM-DD.md） | 是 |
-| `专家团/` | 三个专家包的分发副本，**不入库**，随包分发 | 否 |
+| `专家团/` | 包清单、角色、交接、检查脚本与头像等真正维护源入库；另两包无库内上游的技能也作为源。工坊六技能及六份治理文档由权威源构建，生成快照不重复入库 | 源入库，快照忽略 |
 | `照雪行40集分镜/` | 40 集分镜对照基准，**不入库**，作对照保留 | 否 |
 | `漫剧/` | 在制漫剧项目材料，**不入库**，源盘只读 | 否 |
 | `剧本写作/` | 个人剧本知识库素材，**不入库**，源材料 | 否 |
