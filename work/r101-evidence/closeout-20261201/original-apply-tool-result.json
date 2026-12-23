@@ -1,0 +1,49 @@
+{
+  "source": "C:/Users/Lenovo/.dsh/sessions/--D-~6307~4EE4~5E93--/session-5e92521a-06e2-490c-af34-1c7a22708494/session.v4.jsonl.zstd",
+  "source_sha256": "19eafe219c0bc145bc605e5940965efe1943014537ffd61f2defceffcd1005cc",
+  "source_seq": 1539,
+  "source_time": 1796094326843,
+  "calls": [
+    {
+      "type": "tool/call",
+      "seq": 1538,
+      "time": 1796094326812,
+      "data": {
+        "turn": 8,
+        "step": 67,
+        "callId": "call_jpVP1s8LYSJoNXWEtDyf95mc|fc_0b2d93f6183740dd016b0e397262a487d287f362e04e3ea599",
+        "name": "job_output",
+        "arguments": "{\"job_id\":\"pwsh-699773682a1f4480\",\"timeout_ms\":1000,\"wait\":false}"
+      }
+    }
+  ],
+  "record": {
+    "type": "tool/result",
+    "seq": 1539,
+    "time": 1796094326843,
+    "data": {
+      "turn": 8,
+      "step": 67,
+      "message": {
+        "role": "tool",
+        "source": {
+          "kind": "tool",
+          "callId": "call_jpVP1s8LYSJoNXWEtDyf95mc|fc_0b2d93f6183740dd016b0e397262a487d287f362e04e3ea599"
+        },
+        "toolCallId": "call_jpVP1s8LYSJoNXWEtDyf95mc|fc_0b2d93f6183740dd016b0e397262a487d287f362e04e3ea599",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"status\": \"SYNCED\", \"applied\": true, \"reasons\": [], \"limitations\": \"Disk hashes only; running-agent reload is not verified.\", \"source\": \"D:\\\\指令库\\\\专家团\\\\manju-storyboard-studio\", \"target\": \"C:\\\\Users\\\\Lenovo\\\\.dsh\\\\experts\\\\manju-storyboard-studio\", \"missing\": [\"HANDOFF.md\", \"LESSONS.md\", \"PROJECTS.md\", \"avatars/.gitkeep\", \"candidate-discovery.md\", \"domain-baselines.md\", \"knowledge-decay.md\", \"rejection-register.md\", \"scoring-rubric.md\", \"scripts/pack_check.py\", \"skills/ai-video-preproduction/references/production-feedback.md\", \"skills/cinematic-storyboard-prompt/references/tool-guide.md\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/cut.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/motion.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/physiology.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/setup.py\", \"skills/story-craft/references/story-lint-rules.md\", \"skills/story-craft/scripts/story_lint.py\", \"skills/story-craft/scripts/story_lint_recall.py\", \"skills/story-craft/tests/fixtures/story_lint_sample.md\", \"vetting-protocol.md\"], \"changed\": [\".codebuddy-plugin/plugin.json\", \"README.md\", \"agents/asset-keeper.md\", \"agents/broll-artist.md\", \"agents/combat-choreographer.md\", \"agents/manju-storyboard-studio-team-lead.md\", \"agents/qa-officer.md\", \"agents/rhythm-music-advisor.md\", \"agents/screenwriter.md\", \"agents/script-auditor.md\", \"agents/storyboard-artist.md\", \"skills/ai-video-preproduction/SKILL.md\", \"skills/ai-video-preproduction/references/03-asset-lock.md\", \"skills/ai-video-preproduction/references/04-storyboard.md\", \"skills/ai-video-preproduction/references/05-quality-gate.md\", \"skills/ai-video-preproduction/references/06-final-check.md\", \"skills/ai-video-preproduction/references/asset-prompt-templates.md\", \"skills/ai-video-preproduction/references/creation-library.md\", \"skills/b-roll-prompt/SKILL.md\", \"skills/cinematic-storyboard-prompt/SKILL.md\", \"skills/cinematic-storyboard-prompt/references/acting-motivation.md\", \"skills/cinematic-storyboard-prompt/references/blocking-direction.md\", \"skills/cinematic-storyboard-prompt/references/continuity-audit.md\", \"skills/cinematic-storyboard-prompt/references/delivery-format-v2.md\", \"skills/cinematic-storyboard-prompt/references/delivery-protocol.md\", \"skills/cinematic-storyboard-prompt/references/dialogue-and-offscreen.md\", \"skills/cinematic-storyboard-prompt/references/facs-micro-expression.md\", \"skills/cinematic-storyboard-prompt/references/rendering-rules.md\", \"skills/cinematic-storyboard-prompt/references/seedance2-prompt-gates.md\", \"skills/cinematic-storyboard-prompt/references/shot-grammar.md\", \"skills/cinematic-storyboard-prompt/references/shot-language.md\", \"skills/cinematic-storyboard-prompt/scripts/gen_rule_index.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/__init__.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/dialogue.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/patterns.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/spec.py\", \"skills/combat-storyboard/SKILL.md\", \"skills/combat-storyboard/references/打斗-分段生成与跨镜流畅.md\", \"skills/combat-storyboard/references/打斗-节奏与时间操控.md\", \"skills/script-continuity/SKILL.md\", \"skills/story-craft/SKILL.md\", \"skills/story-craft/references/scene-craft.md\", \"skills/story-craft/references/structure.md\"], \"extras\": [], \"same\": 87, \"source_file_count\": 151, \"target_file_count\": 130, \"backup\": {\"directory\": \"D:\\\\指令库\\\\work\\\\_deploy-backups\\\\manju-storyboard-studio-20261201T030503.945939Z-1ccfb0876b\", \"target_copy\": \"D:\\\\指令库\\\\work\\\\_deploy-backups\\\\manju-storyboard-studio-20261201T030503.945939Z-1ccfb0876b\\\\target\", \"manifest\": \"D:\\\\指令库\\\\work\\\\_deploy-backups\\\\manju-storyboard-studio-20261201T030503.945939Z-1ccfb0876b\\\\manifest.json\", \"manifest_sha256\": \"8ed67169dfab95ab3da63bb4d41ae952f7bc21d895bd077a2dad8461d9c8dcd6\", \"file_count\": 217}, \"rollback\": {\"automatic\": false, \"new_payload_files\": [\"HANDOFF.md\", \"LESSONS.md\", \"PROJECTS.md\", \"avatars/.gitkeep\", \"candidate-discovery.md\", \"domain-baselines.md\", \"knowledge-decay.md\", \"rejection-register.md\", \"scoring-rubric.md\", \"scripts/pack_check.py\", \"skills/ai-video-preproduction/references/production-feedback.md\", \"skills/cinematic-storyboard-prompt/references/tool-guide.md\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/cut.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/motion.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/physiology.py\", \"skills/cinematic-storyboard-prompt/scripts/lintlib/checks/setup.py\", \"skills/story-craft/references/story-lint-rules.md\", \"skills/story-craft/scripts/story_lint.py\", \"skills/story-craft/scripts/story_lint_recall.py\", \"skills/story-craft/tests/fixtures/story_lint_sample.md\", \"vetting-protocol.md\"], \"instruction\": \"Verify the backup manifest hash and target_copy hashes first. Restore the saved target manually; review new_payload_files separately before removing additions. Do not overwrite later edits blindly. The backup is retained permanently until an explicit cleanup decision.\"}, \"verified_files\": 151}\r\n[status: completed, exit code: 0]"
+          }
+        ],
+        "isError": false,
+        "id": "a98a2337-b061-46df-9176-10a49d3d7818"
+      }
+    },
+    "sourceEventSeqs": [
+      1538
+    ],
+    "surfaceOp": "append"
+  }
+}

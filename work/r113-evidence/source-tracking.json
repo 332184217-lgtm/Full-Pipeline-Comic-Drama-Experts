@@ -1,0 +1,27 @@
+﻿{
+    "sampled_at":  "2026-12-04T16:31:07.7735060+08:00",
+    "tracked_count":  3,
+    "tracked":  [
+                    "专家团/manju-storyboard-studio/package-sources.json",
+                    "专家团/manju-storyboard-studio/skills/cinematic-storyboard-prompt/references/model-feeding-templates.md",
+                    "专家团/manju-storyboard-studio/skills/cinematic-storyboard-prompt/references/seedance2-prompt-gates.md"
+                ],
+    "untracked_count":  26,
+    "untracked_sample":  [
+                             "专家团/manju-storyboard-studio/.codebuddy-plugin/plugin.json",
+                             "专家团/manju-storyboard-studio/HANDOFF.md",
+                             "专家团/manju-storyboard-studio/LESSONS.md",
+                             "专家团/manju-storyboard-studio/PROJECTS.md",
+                             "专家团/manju-storyboard-studio/README.md",
+                             "专家团/manju-storyboard-studio/agents/asset-keeper.md",
+                             "专家团/manju-storyboard-studio/agents/broll-artist.md",
+                             "专家团/manju-storyboard-studio/agents/combat-choreographer.md",
+                             "专家团/manju-storyboard-studio/agents/manju-storyboard-studio-team-lead.md",
+                             "专家团/manju-storyboard-studio/agents/qa-officer.md",
+                             "专家团/manju-storyboard-studio/agents/rhythm-music-advisor.md",
+                             "专家团/manju-storyboard-studio/agents/screenwriter.md",
+                             "专家团/manju-storyboard-studio/agents/script-auditor.md",
+                             "专家团/manju-storyboard-studio/agents/storyboard-artist.md",
+                             "专家团/manju-storyboard-studio/avatars/.gitkeep"
+                         ]
+}

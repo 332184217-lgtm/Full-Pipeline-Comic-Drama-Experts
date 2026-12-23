@@ -1,0 +1,2 @@
+# 每集跑 storyboard_lint.py --require-units 时用的 --scenes 参数（工具生成，勿手改）
+第09集_单元稿.md	--scenes "9-1:1-62"

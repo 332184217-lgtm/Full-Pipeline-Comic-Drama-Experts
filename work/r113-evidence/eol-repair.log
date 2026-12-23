@@ -1,0 +1,23 @@
+﻿[
+  {
+    "path": "docs/lint-rule-backlog.md",
+    "scoped_lines": [
+      135,
+      136
+    ],
+    "changed": true,
+    "before_sha256": "ec3f0b16dc4c8589fa23998ef3ff84523836b7be5aee5ed9a8ef8b372a041de0",
+    "after_sha256": "2602c8c36cb1ba5fa7285ebf53088638e4f6c39c63ca8a511b34a6e5909dce98"
+  },
+  {
+    "path": "skills/cinematic-storyboard-prompt/references/cinematic-checklist.md",
+    "scoped_lines": [
+      17,
+      18,
+      19
+    ],
+    "changed": true,
+    "before_sha256": "5e2089a906ee5ca249e088da63d8e9f3811d8acd26bb8e92dc12269f1f0524a5",
+    "after_sha256": "ceef3261455010be7e89c253f7042509bae957abe5048c815d624da18cf0b8d6"
+  }
+]

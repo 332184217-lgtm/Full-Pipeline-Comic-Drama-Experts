@@ -1,0 +1,208 @@
+{
+  "name": "manju-storyboard-studio",
+  "version": "2.0.0",
+  "description": "Evidence-driven comic-drama production: source, assets, storyboards, canary trials, media review and editing.",
+  "author": {
+    "name": "WorkBuddy User"
+  },
+  "agents": [
+    "./agents/manju-storyboard-studio-team-lead.md",
+    "./agents/screenwriter.md",
+    "./agents/script-auditor.md",
+    "./agents/asset-keeper.md",
+    "./agents/storyboard-artist.md",
+    "./agents/combat-choreographer.md",
+    "./agents/qa-officer.md",
+    "./agents/rhythm-music-advisor.md",
+    "./agents/broll-artist.md"
+  ],
+  "skills": [
+    "./skills/story-craft",
+    "./skills/cinematic-storyboard-prompt",
+    "./skills/ai-video-preproduction",
+    "./skills/combat-storyboard",
+    "./skills/script-continuity",
+    "./skills/b-roll-prompt"
+  ],
+  "expertType": "team",
+  "agentName": "manju-storyboard-studio-team-lead",
+  "teamInfo": {
+    "leadAgent": "manju-storyboard-studio-team-lead",
+    "memberAgents": [
+      "screenwriter",
+      "script-auditor",
+      "asset-keeper",
+      "storyboard-artist",
+      "combat-choreographer",
+      "qa-officer",
+      "rhythm-music-advisor",
+      "broll-artist"
+    ]
+  },
+  "displayName": {
+    "en": "Motion Comic Storyboard Studio",
+    "zh": "漫剧分镜工坊"
+  },
+  "profession": {
+    "en": "Motion Comic Storyboard Studio",
+    "zh": "漫剧分镜工坊"
+  },
+  "displayDescription": {
+    "en": "Evidence-driven comic-drama production: source, assets, storyboards, canary trials, media review and editing.",
+    "zh": "按真实制作证据组织剧本、资产、分镜、短段试制与回片验收，减少返工。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "核对当前项目最容易返工的一段，给出分镜与可核验试制包",
+    "en": "Inspect a difficult scene and prepare a verifiable production trial."
+  },
+  "plugin": "manju-storyboard-studio",
+  "tags": [
+    {
+      "en": "Storyboard Prompts",
+      "zh": "分镜提示词"
+    },
+    {
+      "en": "AI Video Production",
+      "zh": "AI视频制作"
+    },
+    {
+      "en": "Motion Comic",
+      "zh": "漫剧"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "核对这一段原文、资产与接戏，再给出最小返修",
+      "en": "Review source, assets and continuity, then propose the smallest repair."
+    },
+    {
+      "zh": "复核这段回片，列实际取用区间、后期处方和未验项",
+      "en": "Review this clip and list usable ranges, editing prescriptions and unknowns."
+    },
+    {
+      "zh": "用固定案例对照旧版与候选，判断是否值得采用",
+      "en": "Compare the baseline and candidate on frozen cases."
+    }
+  ],
+  "members": [
+    {
+      "id": "manju-storyboard-studio-team-lead",
+      "displayName": {
+        "en": "Bi Dabiao",
+        "zh": "毕达标"
+      },
+      "profession": {
+        "en": "Storyboard Delivery Director",
+        "zh": "分镜交付总监"
+      },
+      "avatar": "avatars/manju-storyboard-studio-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "screenwriter",
+      "displayName": {
+        "en": "Mo Chengpian",
+        "zh": "墨成篇"
+      },
+      "profession": {
+        "en": "Episode Screenwriter",
+        "zh": "剧本主笔"
+      },
+      "avatar": "avatars/screenwriter.png",
+      "role": "member"
+    },
+    {
+      "id": "script-auditor",
+      "displayName": {
+        "en": "Wen Zhaoshi",
+        "zh": "文照实"
+      },
+      "profession": {
+        "en": "Script Auditor",
+        "zh": "剧本审读师"
+      },
+      "avatar": "avatars/script-auditor.png",
+      "role": "member"
+    },
+    {
+      "id": "asset-keeper",
+      "displayName": {
+        "en": "Tu Youpu",
+        "zh": "图有谱"
+      },
+      "profession": {
+        "en": "Asset Keeper",
+        "zh": "资产管理员"
+      },
+      "avatar": "avatars/asset-keeper.png",
+      "role": "member"
+    },
+    {
+      "id": "storyboard-artist",
+      "displayName": {
+        "en": "Jing Ruhua",
+        "zh": "景如画"
+      },
+      "profession": {
+        "en": "Narrative Storyboard Artist",
+        "zh": "叙事分镜师"
+      },
+      "avatar": "avatars/storyboard-artist.png",
+      "role": "member"
+    },
+    {
+      "id": "combat-choreographer",
+      "displayName": {
+        "en": "Chang Pozhao",
+        "zh": "常破招"
+      },
+      "profession": {
+        "en": "Combat Choreographer",
+        "zh": "打斗分镜师"
+      },
+      "avatar": "avatars/combat-choreographer.png",
+      "role": "member"
+    },
+    {
+      "id": "qa-officer",
+      "displayName": {
+        "en": "Luo Wulou",
+        "zh": "罗无漏"
+      },
+      "profession": {
+        "en": "Storyboard QA Officer",
+        "zh": "分镜校验官"
+      },
+      "avatar": "avatars/qa-officer.png",
+      "role": "member"
+    },
+    {
+      "id": "rhythm-music-advisor",
+      "displayName": {
+        "en": "Bai Kadian",
+        "zh": "白卡点"
+      },
+      "profession": {
+        "en": "Rhythm & Music Advisor",
+        "zh": "剪辑配乐顾问"
+      },
+      "avatar": "avatars/rhythm-music-advisor.png",
+      "role": "member"
+    },
+    {
+      "id": "broll-artist",
+      "displayName": {
+        "en": "Yin Duiqi",
+        "zh": "尹对齐"
+      },
+      "profession": {
+        "en": "B-roll Prompt Artist",
+        "zh": "口播配画师"
+      },
+      "avatar": "avatars/broll-artist.png",
+      "role": "member"
+    }
+  ]
+}

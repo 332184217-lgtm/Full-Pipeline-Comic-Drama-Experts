@@ -1,0 +1,6 @@
+﻿{
+    "command":  "git diff --check",
+    "exitCode":  0,
+    "output":  "warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027docs/判据执行对照表.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027skills/cinematic-storyboard-prompt/references/shot-grammar.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027work/daily-log/2026-12-04.md\u0027, LF will be replaced by CRLF the next time Git touches it",
+    "scope":  "after final report and daily-log updates"
+}

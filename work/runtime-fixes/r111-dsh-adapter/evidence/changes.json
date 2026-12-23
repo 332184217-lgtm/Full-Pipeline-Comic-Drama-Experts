@@ -1,0 +1,31 @@
+{
+  "sourceVersion": "0.2.11",
+  "targetVersion": "0.2.11-local.r111.1",
+  "files": [
+    {
+      "path": "lib/server.mjs",
+      "beforeSha256": "40093b0d80508c24db65ddaea8b063385e9d22d4ea8ff11f1a3c3f2579c72983",
+      "afterSha256": "17cc1af8ceae6648083944861d93f3313af6389adb632591d116dca730d3c03d"
+    },
+    {
+      "path": "package.json",
+      "beforeSha256": "2a2fd29e793e568c65a23eeadcd1dd9628546f5f37132f82414c4b0159d33e0f",
+      "afterSha256": "6dc5b4e9039271435fe6d9f89c28a0ee8936b8f262d98f7d2d5cae8b14b66437"
+    },
+    {
+      "path": "src/hub/index.mjs",
+      "beforeSha256": "7f27d932741cd1eb6f34225974cb6ac951d839ce5e8f07e6cbd572e40bd5a405",
+      "afterSha256": "4abc26bf9052d756d2a182fedc9d3e99a538c30aa73d3b0783f57a4a10a7a1ba"
+    },
+    {
+      "path": "src/install/install.mjs",
+      "beforeSha256": "4f4f3d3dc8bc4dabc761b9d3e0b7bd84f17356d23890c92bca3875d1e79505ec",
+      "afterSha256": "6b6ad689cc79a3da046c582749ce55806f63bec59629338a7dde08ea85249c68"
+    },
+    {
+      "path": "src/server.mjs",
+      "beforeSha256": "5d44f88c462c9fb76ededfb73ebbc0ed6853350373a16b33a70d4d6eb774d451",
+      "afterSha256": "00cf1afc0d866e159d6401159dbfd77539885afcb2d714845d14a5dbe1a23cb1"
+    }
+  ]
+}

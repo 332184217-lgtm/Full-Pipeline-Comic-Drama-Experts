@@ -1,0 +1,66 @@
+{
+  "name": "script-writing-studio",
+  "version": "1.6.2",
+  "description": "One-person AI short-drama studio: story development, full scriptwriting, script diagnosis, dialogue polishing, character/scene assets, image generation prompts (six-dimension structure, character sheet, turnaround, consistency gate), AI video storyboards, Seedance video prompts, prompt sanity/camera-language/continuity QC (DramaGenie), water removal (cutting filler plot and dialogue by narrative function), action/combat prompt optimization, storyboard duration optimization and post-production audio. Includes compliance gate: AI content labeling per episode, registration tiers, face/voice rights.",
+  "author": {
+    "name": "Revo AI 导演团队（原始技能）/ WorkBuddy 专家包转化"
+  },
+  "agents": [
+    "./agents/script-writing-studio.md"
+  ],
+  "skills": [
+    "./skills/script-writing-studio",
+    "./skills/drama-expert",
+    "./skills/combat-prompt-optimizer",
+    "./skills/storyboard-compressor"
+  ],
+  "expertType": "agent",
+  "agentName": "script-writing-studio",
+  "displayName": {
+    "en": "Orange",
+    "zh": "橘子"
+  },
+  "profession": {
+    "en": "Adult Banana",
+    "zh": "成年の香蕉"
+  },
+  "displayDescription": {
+    "zh": "一个人的短剧流水线：剧本、台词、分镜、去水、出图、视频提示词优化、动作扩写、合规交付与配乐。",
+    "en": "One-person short-drama pipeline: script, dialogue, storyboard, water removal, image prompts, video prompt QC, action prompts, compliance, score."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "我有一个竖屏短剧的创意，帮我从大纲到分镜走完创作全流程。",
+    "en": "I have a vertical short-drama idea. Take it from outline to storyboard through the full creation pipeline."
+  },
+  "plugin": "script-writing-studio",
+  "tags": [
+    {
+      "en": "Script Writing",
+      "zh": "剧本创作"
+    },
+    {
+      "en": "AI Storyboard",
+      "zh": "AI视频分镜"
+    },
+    {
+      "en": "Video Prompts",
+      "zh": "视频提示词"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I have a vertical short-drama idea. Take it from outline to storyboard through the full creation pipeline.",
+      "zh": "我有一个竖屏短剧的创意，帮我从大纲到分镜走完创作全流程。"
+    },
+    {
+      "en": "Diagnose the dialogue in this scene, point out the problems and explain the fixes.",
+      "zh": "帮我诊断这场戏的台词，指出问题并给出修改理由。"
+    },
+    {
+      "en": "Turn this rough prompt into a paste-ready one: video by platform duration, stills by the six-dimension structure; check continuity and camera language.",
+      "zh": "把这段粗糙的提示词改成能直接投喂的成稿（视频按平台拆段，出图按六维写），顺便查穿帮和镜头语言。"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿{
+    "command":  "node --test tests/worker-registry-compat.test.mjs",
+    "stage":  "first repair before omitted-Auto preservation",
+    "exitCode":  1
+}

@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-04T08:31:21.291Z",
+  "endedAt": "2026-12-04T08:31:22.632Z",
+  "ok": true,
+  "serverVersion": "0.2.11-local.r111.1",
+  "toolCount": 11,
+  "requiredTools": [
+    "dsh_run_worker",
+    "dsh_worker_config"
+  ],
+  "scope": "fresh MCP process initialize + tools/list only; no worker or model request",
+  "exitCode": 0
+}

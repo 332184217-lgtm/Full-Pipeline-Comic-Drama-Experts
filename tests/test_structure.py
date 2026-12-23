@@ -15,6 +15,11 @@ SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "cinematic-storybo
 ROOT = SCRIPTS.parent
 sys.path.insert(0, str(SCRIPTS))
 
+sys.path.insert(0, str(ROOT.parent / "tests"))
+
+from _util import ZHAO  # noqa: E402
+
+import gen_rule_index as GRI   # noqa: E402
 import gen_rule_index as GRI   # noqa: E402
 import aggregate_units as A    # noqa: E402
 import storyboard_lint as L    # noqa: E402
@@ -271,7 +276,7 @@ class TestAggPackageSplit(unittest.TestCase):
     """
 
     PKG = SCRIPTS / "agglib"
-    BOARD = SCRIPTS.parent.parent.parent / "照雪行40集分镜"
+    BOARD = ZHAO
 
     def test_shim_reexports_public_api(self):
         need = ["FLOOR", "HARD", "MAX_SHOT", "MIN_AVG", "TARGET", "CAST_STOPWORDS",

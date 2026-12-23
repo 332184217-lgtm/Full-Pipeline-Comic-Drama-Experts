@@ -1,0 +1,419 @@
+{
+  "created_utc": "2026-12-01T03:44:04.722903+00:00",
+  "root": "D:\\指令库",
+  "suite_sha256": "f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244",
+  "checks": [
+    {
+      "id": "G6",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/check_iteration_table.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:42:54.172644+00:00",
+      "finished_utc": "2026-12-01T03:42:54.448417+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G6.stdout.txt",
+      "stdout_sha256": "1a8a4d936c136b086e5c5fe352cf514b1d081629c9c4a25b5b46a4f38eb6b20f",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G6.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "G5",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/check_g5.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:42:54.450012+00:00",
+      "finished_utc": "2026-12-01T03:42:54.709026+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G5.stdout.txt",
+      "stdout_sha256": "1671536babdb20d26e356030dbe4b9d8c9b03b99fd5940befa77f795603b9e1f",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G5.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "V1",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:42:54.709026+00:00",
+      "finished_utc": "2026-12-01T03:43:58.714640+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V1.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V1.stderr.txt",
+      "stderr_sha256": "000fa53b05b5d3c351aaa2896ed7276f76753b2f8c895571bddcd83c9e0af2d0",
+      "test_summary": "allocation traceback\r\nD:\\指令库\\tests\\test_check_anchors.py:46: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\\\Users\\\\Lenovo\\\\AppData\\\\Local\\\\Temp\\\\anchors_8775\\\\tests\\\\fixtures\\\\scoring_anchors\\\\manifest.json' mode='r' encoding='utf-8'>\r\n  man = json.load(open(self.man_path, encoding='utf-8'))\r\nResourceWarning: Enable tracemalloc to get the object allocation traceback\r\n❌ 找不到剧本：C:\\Users\\Lenovo\\AppData\\Local\\Temp\\tmp10423\\nope.txt\r\n   docx 先用 tools/extract_docx.py 抽成 txt\r\n----------------------------------------------------------------------\r\nRan 474 tests in 62.936s\r\n\r\nOK (skipped=3)",
+      "tests_473": false,
+      "skipped_2": false
+    },
+    {
+      "id": "V2",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "skills/cinematic-storyboard-prompt/scripts/gen_rule_index.py",
+        "--check"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:43:58.715684+00:00",
+      "finished_utc": "2026-12-01T03:43:58.946460+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V2.stdout.txt",
+      "stdout_sha256": "2d90a71854e540b2d8e8c7af808932523583d3960a7d4b875b38e3ec3ed769a4",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V2.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "V3",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_lint_golden.py",
+        "-q"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:43:58.946460+00:00",
+      "finished_utc": "2026-12-01T03:43:59.443844+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V3.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V3.stderr.txt",
+      "stderr_sha256": "eae7d6d81e0a806f0e1a80aa7cd3e36f9088809c40ebcddbae32bc62e0fba726"
+    },
+    {
+      "id": "V4",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py",
+        "--batch",
+        "照雪行40集分镜",
+        "--era",
+        "古装"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:43:59.443844+00:00",
+      "finished_utc": "2026-12-01T03:44:01.376070+00:00",
+      "exit_code": 1,
+      "expected_exit_codes": [
+        0,
+        1
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V4.stdout.txt",
+      "stdout_sha256": "a770e0e79ac844869cd43cba76fadd53d89c3e14203b948f6da0e05a96e601a7",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V4.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_scope": [
+        "40",
+        "4325",
+        "6595.1"
+      ],
+      "scope_matches": true,
+      "findings": {
+        "must_fix_55": true,
+        "needs_confirm_3942": true
+      }
+    },
+    {
+      "id": "V5",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py",
+        "照雪行40集分镜/生成稿/第31集_单元稿.md",
+        "--era",
+        "古装"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:01.376070+00:00",
+      "finished_utc": "2026-12-01T03:44:01.671940+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0,
+        1
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V5.stdout.txt",
+      "stdout_sha256": "9d5dc7343f8a2849855d44b21bf35a6f65c3a5a3a79e29df0f6aed27e2d36ecc",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V5.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_scope": null,
+      "scope_matches": false,
+      "findings": {
+        "must_fix_zero": true,
+        "needs_confirm_96": true
+      }
+    },
+    {
+      "id": "V6",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/check_drift.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:01.678135+00:00",
+      "finished_utc": "2026-12-01T03:44:01.808375+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V6.stdout.txt",
+      "stdout_sha256": "71adbf72678171efb0548b21b2581e80b082860b251307b4c8355e4e9a4d0f63",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V6.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reported_scope": [
+        "drift=0（6 个技能 / 119 个文件逐字节一致；包根 6 份文档与库一致）"
+      ]
+    },
+    {
+      "id": "V7",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/check_structure.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:01.808375+00:00",
+      "finished_utc": "2026-12-01T03:44:01.928461+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V7.stdout.txt",
+      "stdout_sha256": "0f46938bbaec2682b8f47bdbf7058957142baf31bc9ff27bd0a9c44aca92c239",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/V7.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "G7",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/clean_corpus.py",
+        "--check"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:01.928461+00:00",
+      "finished_utc": "2026-12-01T03:44:02.946084+00:00",
+      "exit_code": 2,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": false,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G7.stdout.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G7.stderr.txt",
+      "stderr_sha256": "696c243d57703c9b6c970a8ba3fa936e2736bade8d7b520ba56dc63445059adf"
+    },
+    {
+      "id": "G8",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/check_scores.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:02.946084+00:00",
+      "finished_utc": "2026-12-01T03:44:03.040764+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G8.stdout.txt",
+      "stdout_sha256": "fab3dcbf1635f0d28833ce080354739aca412b190f17842a04bde9d16a535d4d",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/G8.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "ANCH",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/check_anchors.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:03.042770+00:00",
+      "finished_utc": "2026-12-01T03:44:03.153073+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/ANCH.stdout.txt",
+      "stdout_sha256": "c1b43808e549a48821dcf299fb1480c2b1e7bc7d0250765ca38a7f1cd13d6cd4",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/ANCH.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "CASEBOOK",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/production_benchmark.py",
+        "--suite",
+        "tests/fixtures/production_cases/suite.json",
+        "--json"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:03.153073+00:00",
+      "finished_utc": "2026-12-01T03:44:03.286473+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/CASEBOOK.stdout.txt",
+      "stdout_sha256": "bd75ebb6c671c586cbb1131471c546fc301176054fc67cd7ac5c29155abece72",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/CASEBOOK.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "CASEBOOK_OK",
+      "case_count": 0,
+      "quality_assessed": false,
+      "semantic_matches": false
+    },
+    {
+      "id": "NO_OBSERVATIONS",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/production_benchmark.py",
+        "--suite",
+        "tests/fixtures/production_cases/suite.json",
+        "--baseline",
+        "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/no-observations-baseline.json",
+        "--candidate",
+        "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/no-observations-candidate.json",
+        "--json"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:03.287452+00:00",
+      "finished_utc": "2026-12-01T03:44:03.406275+00:00",
+      "exit_code": 2,
+      "expected_exit_codes": [
+        2
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/NO_OBSERVATIONS.stdout.txt",
+      "stdout_sha256": "5e6d6d6d9b607ba1141eb4369ea3ee168ab2f5638aed18311e6148d8614bf080",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/NO_OBSERVATIONS.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "NOT_PROVEN",
+      "reasons": [
+        "NO-OBSERVATIONS AP01"
+      ],
+      "semantic_matches": true
+    },
+    {
+      "id": "PACK",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "专家团/manju-storyboard-studio/scripts/pack_check.py"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:03.406275+00:00",
+      "finished_utc": "2026-12-01T03:44:03.595032+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/PACK.stdout.txt",
+      "stdout_sha256": "c61472e391cfc0892542fc3a3a54c84a79ca661e8f90a35129c5ee27117d0ff7",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/PACK.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "DEPLOY_READ_ONLY",
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+        "-B",
+        "tools/sync_manju_expert.py",
+        "--source",
+        "D:\\指令库\\专家团\\manju-storyboard-studio",
+        "--target",
+        "C:\\Users\\Lenovo\\.dsh\\experts\\manju-storyboard-studio",
+        "--json"
+      ],
+      "cwd": "D:\\指令库",
+      "started_utc": "2026-12-01T03:44:03.595032+00:00",
+      "finished_utc": "2026-12-01T03:44:04.721109+00:00",
+      "exit_code": 0,
+      "expected_exit_codes": [
+        0
+      ],
+      "exit_matches": true,
+      "stdout": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/DEPLOY_READ_ONLY.stdout.txt",
+      "stdout_sha256": "1eed39b17bb07014ef175e94ee66c134c3ce89fcc2d54ca99a1f1e6571f90a72",
+      "stderr": "work/r101-evidence/closeout-20261201/final-acceptance-20261201T034254144930Z/DEPLOY_READ_ONLY.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "MATCH",
+      "applied": false,
+      "same": 151,
+      "changed": [],
+      "missing_count": 0,
+      "extras_count": 0,
+      "version": null,
+      "semantic_matches": true
+    }
+  ],
+  "all_exit_codes_match": false,
+  "all_semantic_checks_match": false,
+  "source_hash_changes": {},
+  "protected_hash_changes": {},
+  "documents_changed_during_run": {},
+  "historical_table_rows_missing_or_edited": [],
+  "source_count": 1,
+  "protected_file_count": 11,
+  "limits": [
+    "V4/V5 exit 1 reports legacy text findings, not acceptance.",
+    "CASEBOOK_OK covers 8 known historical-text cases; no holdout or generated footage quality measurement.",
+    "DEPLOY_READ_ONLY does not prove active-session reload or origin of runtime-loaded instructions.",
+    "This is not a complete production-drive audit."
+  ],
+  "run_clean": false
+}

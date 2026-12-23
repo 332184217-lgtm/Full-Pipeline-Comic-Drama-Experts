@@ -1,0 +1,300 @@
+﻿[
+    {
+        "id":  "G6",
+        "args":  [
+                     "tools/check_iteration_table.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\G6.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\G6.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "G5",
+        "args":  [
+                     "tools/check_g5.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\G5.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\G5.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V1",
+        "args":  [
+                     "-m",
+                     "unittest",
+                     "discover",
+                     "-s",
+                     "tests",
+                     "-q"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V1.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V1.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V2",
+        "args":  [
+                     "skills/cinematic-storyboard-prompt/scripts/gen_rule_index.py",
+                     "--check"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V2.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V2.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V3",
+        "args":  [
+                     "-m",
+                     "unittest",
+                     "discover",
+                     "-s",
+                     "tests",
+                     "-p",
+                     "test_lint_golden.py",
+                     "-q"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V3.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V3.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V4",
+        "args":  [
+                     "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py",
+                     "--batch",
+                     "照雪行40集分镜",
+                     "--era",
+                     "古装"
+                 ],
+        "exit_code":  1,
+        "expected_exit_codes":  [
+                                    0,
+                                    1
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V4.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V4.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V5",
+        "args":  [
+                     "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py",
+                     "照雪行40集分镜/生成稿/第31集_单元稿.md",
+                     "--era",
+                     "古装"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0,
+                                    1
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V5.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V5.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V6",
+        "args":  [
+                     "tools/check_drift.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V6.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V6.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "V7",
+        "args":  [
+                     "tools/check_structure.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\V7.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\V7.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "G7",
+        "args":  [
+                     "tools/clean_corpus.py",
+                     "--check"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\G7.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\G7.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "G8",
+        "args":  [
+                     "tools/check_scores.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\G8.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\G8.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "ANCH",
+        "args":  [
+                     "tools/check_anchors.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\ANCH.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\ANCH.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "CASEBOOK",
+        "args":  [
+                     "tools/production_benchmark.py",
+                     "--suite",
+                     "tests/fixtures/production_cases/suite.json",
+                     "--json"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\CASEBOOK.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\CASEBOOK.stderr.txt",
+        "detail":  {
+                       "status":  "CASEBOOK_OK",
+                       "scope":  "Local measured media and declared review only; no generalization or hidden-history verification.",
+                       "reasons":  [
+
+                                   ],
+                       "suite_id":  "aplus-production-regression-r101",
+                       "suite_sha256":  "f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244",
+                       "case_count":  8,
+                       "quality_assessed":  false
+                   }
+    },
+    {
+        "id":  "NO_OBSERVATIONS",
+        "args":  [
+                     "tools/production_benchmark.py",
+                     "--suite",
+                     "tests/fixtures/production_cases/suite.json",
+                     "--baseline",
+                     "work/r101-evidence/acceptance-20261201T031113615344Z/no-observations-baseline.json",
+                     "--candidate",
+                     "work/r101-evidence/acceptance-20261201T031113615344Z/no-observations-candidate.json",
+                     "--json"
+                 ],
+        "exit_code":  2,
+        "expected_exit_codes":  [
+                                    2
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\NO_OBSERVATIONS.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\NO_OBSERVATIONS.stderr.txt",
+        "detail":  {
+                       "status":  "NOT_PROVEN",
+                       "scope":  "Local measured media and declared review only; no generalization or hidden-history verification.",
+                       "reasons":  [
+                                       "NO-OBSERVATIONS AP01"
+                                   ],
+                       "suite_id":  "aplus-production-regression-r101",
+                       "suite_sha256":  "f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244",
+                       "case_count":  8
+                   }
+    },
+    {
+        "id":  "PACK",
+        "args":  [
+                     "专家团/manju-storyboard-studio/scripts/pack_check.py"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\PACK.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\PACK.stderr.txt",
+        "detail":  null
+    },
+    {
+        "id":  "DEPLOY_READ_ONLY",
+        "args":  [
+                     "tools/sync_manju_expert.py",
+                     "--json"
+                 ],
+        "exit_code":  0,
+        "expected_exit_codes":  [
+                                    0
+                                ],
+        "accepted":  true,
+        "stdout":  "work\\r101-evidence\\final-docs-20261201\\DEPLOY_READ_ONLY.stdout.txt",
+        "stderr":  "work\\r101-evidence\\final-docs-20261201\\DEPLOY_READ_ONLY.stderr.txt",
+        "detail":  {
+                       "status":  "MATCH",
+                       "applied":  false,
+                       "reasons":  [
+
+                                   ],
+                       "limitations":  "Disk hashes only; running-agent reload is not verified.",
+                       "source":  "D:\\指令库\\专家团\\manju-storyboard-studio",
+                       "target":  "C:\\Users\\Lenovo\\.dsh\\experts\\manju-storyboard-studio",
+                       "missing":  [
+
+                                   ],
+                       "changed":  [
+
+                                   ],
+                       "extras":  [
+
+                                  ],
+                       "same":  151,
+                       "source_file_count":  151,
+                       "target_file_count":  151
+                   }
+    }
+]

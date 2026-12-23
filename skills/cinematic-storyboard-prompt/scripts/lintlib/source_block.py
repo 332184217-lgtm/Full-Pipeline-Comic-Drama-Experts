@@ -187,14 +187,8 @@ def norm_line(s: str) -> str:
 
 
 def same_line(a: str, b: str) -> bool:
-    """两句是否同一句。容忍迁移时被截断的写法（`这世上有一种功法，以纯阳内力…`）。
-
-    截断判定要求前缀 ≥8 字：太短的前缀（「我不会」）会把两句无关台词判成同一句。
-    """
+    """归一化后精确相等才算同一句；截断前缀不算完整进入声音层。"""
     x, y = norm_line(a), norm_line(b)
     if not x or not y:
         return False
-    if x == y:
-        return True
-    short, long_ = (x, y) if len(x) <= len(y) else (y, x)
-    return len(short) >= 8 and long_.startswith(short)
+    return x == y

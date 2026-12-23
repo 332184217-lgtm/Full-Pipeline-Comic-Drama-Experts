@@ -1,0 +1,12 @@
+{
+  "path": "D:\\指令库\\docs\\lint-rule-backlog.md",
+  "changedLines": [
+    135,
+    136,
+    137
+  ],
+  "change": "CRLF to LF only for selected three lines",
+  "beforeSha256": "d4e75df4144739619d23097e2eebbc9e17df1d2dd89398bf7f936d402f8f1ac5",
+  "afterSha256": "05d3fdd37cb42d8fbd606b84581fc577fc3500d070ac4e6f60d863de5afd8dc9",
+  "untouchedLinesPreserved": true
+}

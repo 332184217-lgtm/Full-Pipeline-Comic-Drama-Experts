@@ -1,0 +1,3 @@
+EXIT=0
+REPLACEMENT_CHARS=False
+✅ 结构体检通过（59 份 references，编号连续、引用无断链）

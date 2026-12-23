@@ -10,11 +10,11 @@ import sys
 import unittest
 from pathlib import Path
 
-from _util import FIXTURES, ROOT, run_lint
+from _util import FIXTURES, ROOT, ZHAO, run_lint
 
 V2 = FIXTURES / "v2_sample.md"
 TO_V2 = ROOT / "skills/cinematic-storyboard-prompt/scripts/to_v2.py"
-EP10 = ROOT / "照雪行40集分镜/第10集_分镜.txt"
+EP10 = ZHAO / "第10集_分镜.txt"
 
 
 def _tmp(name, text):

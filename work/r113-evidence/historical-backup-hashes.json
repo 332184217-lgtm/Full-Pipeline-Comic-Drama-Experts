@@ -1,0 +1,13 @@
+﻿{
+    "sampled_at":  "2026-12-04T16:24:19.9179370+08:00",
+    "manifests":  [
+                      {
+                          "path":  "D:\\指令库\\work\\_deploy-backups\\manju-storyboard-studio-20261204T065024.827955Z-171df46b26\\manifest.json",
+                          "sha256":  "110a31fe4b2355bccd8c82fde83c8f9a5ad099172c932924632f5cd2179e0e45"
+                      },
+                      {
+                          "path":  "D:\\指令库\\work\\_deploy-backups\\manju-storyboard-studio-20261204T064024.276676Z-db92c133a6\\manifest.json",
+                          "sha256":  "ed2eb067c93dba07c0f0b901df6a891afa18573d396a0fc28f51ee053c9fdb22"
+                      }
+                  ]
+}

@@ -42,6 +42,23 @@ def mkdtemp(suffix=None, prefix=None, dir=None):
 tempfile.mkdtemp = mkdtemp
 LINT = ROOT / "skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+# ---------------------------------------------------------------- 生产样本根
+# 照雪行 40 集分镜样本（库外生产语料，测试用只读输入，不是判据源）。
+# 2026-12 目录从库根移至 ai漫剧学习资料/剧本写作/ 下，按候选顺序探测：
+ZHAO_CANDIDATES = [
+    ROOT / "照雪行40集分镜",                       # 历史位置（符号链接或回归旧布局时命中）
+    ROOT / "ai漫剧学习资料/剧本写作/照雪行40集分镜",  # 2026-12 起实际位置
+]
+
+def zhao_board():
+    """返回照雪行样本目录 Path；都找不到时返回第一个候选（让测试走既有 FileNotFoundError 路径）。"""
+    for c in ZHAO_CANDIDATES:
+        if c.is_dir():
+            return c
+    return ZHAO_CANDIDATES[0]
+
+ZHAO = zhao_board()
 GOLDEN = Path(__file__).resolve().parent / "golden"
 
 

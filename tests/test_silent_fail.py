@@ -15,8 +15,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+from _util import ZHAO  # noqa: E402
 S = ROOT / "skills/cinematic-storyboard-prompt/scripts"
-BOARD = ROOT / "照雪行40集分镜"
+BOARD = ZHAO
 V3 = BOARD / "v3-第8集_九字段.md"
 PY = sys.executable
 

@@ -1,0 +1,561 @@
+﻿[
+  {
+    "id": "@zoraxylia/dsh-codex-adapter@0.2.11",
+    "name": "@zoraxylia/dsh-codex-adapter",
+    "version": "0.2.11",
+    "size": 1056443,
+    "unpackedSize": 2485503,
+    "shasum": "3ba7c250a3ca831af8ff4cffbe69d5ea9bafcd05",
+    "integrity": "sha512-bZeXPCQU1XO83MNre9tS3R1BeKug2ral0T/uDsbN4askeUHzcOTQNrfn6+OxZspqdB9ZoOW5G0CEo8UVg7Pm+g==",
+    "filename": "zoraxylia-dsh-codex-adapter-0.2.11.tgz",
+    "files": [
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "size": 406,
+        "mode": 420
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "size": 200,
+        "mode": 420
+      },
+      {
+        "path": ".mcp.json",
+        "size": 133,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1065,
+        "mode": 420
+      },
+      {
+        "path": "NOTICE",
+        "size": 1401,
+        "mode": 420
+      },
+      {
+        "path": "README.de.md",
+        "size": 29969,
+        "mode": 420
+      },
+      {
+        "path": "README.en.md",
+        "size": 16352,
+        "mode": 420
+      },
+      {
+        "path": "README.es.md",
+        "size": 30551,
+        "mode": 420
+      },
+      {
+        "path": "README.fr.md",
+        "size": 31475,
+        "mode": 420
+      },
+      {
+        "path": "README.hi.md",
+        "size": 51242,
+        "mode": 420
+      },
+      {
+        "path": "README.id.md",
+        "size": 28382,
+        "mode": 420
+      },
+      {
+        "path": "README.ja.md",
+        "size": 35308,
+        "mode": 420
+      },
+      {
+        "path": "README.ko.md",
+        "size": 30400,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 15400,
+        "mode": 420
+      },
+      {
+        "path": "README.pt.md",
+        "size": 30092,
+        "mode": 420
+      },
+      {
+        "path": "README.ru.md",
+        "size": 44529,
+        "mode": 420
+      },
+      {
+        "path": "README.th.md",
+        "size": 48662,
+        "mode": 420
+      },
+      {
+        "path": "README.tr.md",
+        "size": 30293,
+        "mode": 420
+      },
+      {
+        "path": "README.vi.md",
+        "size": 31791,
+        "mode": 420
+      },
+      {
+        "path": "README.zh-TW.md",
+        "size": 25946,
+        "mode": 420
+      },
+      {
+        "path": "agents/ds-flash.md",
+        "size": 1073,
+        "mode": 420
+      },
+      {
+        "path": "agents/ds-pro.md",
+        "size": 1065,
+        "mode": 420
+      },
+      {
+        "path": "agy/agents/ds-flash.md",
+        "size": 1129,
+        "mode": 420
+      },
+      {
+        "path": "agy/agents/ds-pro.md",
+        "size": 1121,
+        "mode": 420
+      },
+      {
+        "path": "agy/skills/dsh-config/SKILL.md",
+        "size": 1015,
+        "mode": 420
+      },
+      {
+        "path": "agy/skills/dsh-playbook/SKILL.md",
+        "size": 4622,
+        "mode": 420
+      },
+      {
+        "path": "agy/skills/dsh-status/SKILL.md",
+        "size": 349,
+        "mode": 420
+      },
+      {
+        "path": "codex/agents/ds-flash.toml",
+        "size": 1215,
+        "mode": 420
+      },
+      {
+        "path": "codex/agents/ds-pro.toml",
+        "size": 1202,
+        "mode": 420
+      },
+      {
+        "path": "codex/prompts/dsh-config.md",
+        "size": 871,
+        "mode": 420
+      },
+      {
+        "path": "codex/prompts/dsh-playbook.md",
+        "size": 4455,
+        "mode": 420
+      },
+      {
+        "path": "codex/prompts/dsh-status.md",
+        "size": 245,
+        "mode": 420
+      },
+      {
+        "path": "commands/config.md",
+        "size": 1026,
+        "mode": 420
+      },
+      {
+        "path": "commands/off.md",
+        "size": 352,
+        "mode": 420
+      },
+      {
+        "path": "commands/on.md",
+        "size": 307,
+        "mode": 420
+      },
+      {
+        "path": "commands/playbook.md",
+        "size": 4603,
+        "mode": 420
+      },
+      {
+        "path": "commands/status.md",
+        "size": 357,
+        "mode": 420
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 160,
+        "mode": 420
+      },
+      {
+        "path": "docs/COMPATIBILITY.md",
+        "size": 897,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/dsh-adapter-logo.png",
+        "size": 286641,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/settings-dispatch.png",
+        "size": 74719,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/settings-history.png",
+        "size": 73956,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/settings-integrations.png",
+        "size": 57405,
+        "mode": 420
+      },
+      {
+        "path": "docs/images/settings-runtime.png",
+        "size": 82782,
+        "mode": 420
+      },
+      {
+        "path": "docs/KNOWN-ISSUES.md",
+        "size": 4032,
+        "mode": 420
+      },
+      {
+        "path": "docs/PATTERN-AUDIT.md",
+        "size": 8806,
+        "mode": 420
+      },
+      {
+        "path": "docs/RELEASING.md",
+        "size": 2654,
+        "mode": 420
+      },
+      {
+        "path": "docs/WORKER_SESSIONS.md",
+        "size": 1872,
+        "mode": 420
+      },
+      {
+        "path": "grok/agents/ds-flash.md",
+        "size": 1243,
+        "mode": 420
+      },
+      {
+        "path": "grok/agents/ds-pro.md",
+        "size": 1235,
+        "mode": 420
+      },
+      {
+        "path": "grok/commands/dsh-config.md",
+        "size": 1039,
+        "mode": 420
+      },
+      {
+        "path": "grok/commands/dsh-playbook.md",
+        "size": 4779,
+        "mode": 420
+      },
+      {
+        "path": "grok/commands/dsh-status.md",
+        "size": 345,
+        "mode": 420
+      },
+      {
+        "path": "lib/client.js",
+        "size": 137707,
+        "mode": 420
+      },
+      {
+        "path": "lib/server.mjs",
+        "size": 626938,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 5675,
+        "mode": 420
+      },
+      {
+        "path": "scripts/build-client.mjs",
+        "size": 1184,
+        "mode": 420
+      },
+      {
+        "path": "scripts/build-mcp.mjs",
+        "size": 1895,
+        "mode": 420
+      },
+      {
+        "path": "scripts/bump-version.mjs",
+        "size": 4096,
+        "mode": 420
+      },
+      {
+        "path": "scripts/fake-agy.sh",
+        "size": 1317,
+        "mode": 420
+      },
+      {
+        "path": "scripts/release-local.mjs",
+        "size": 3440,
+        "mode": 420
+      },
+      {
+        "path": "scripts/smoke-bundle.mjs",
+        "size": 8210,
+        "mode": 420
+      },
+      {
+        "path": "scripts/smoke-cwd.mjs",
+        "size": 1971,
+        "mode": 420
+      },
+      {
+        "path": "scripts/smoke-pack.mjs",
+        "size": 16414,
+        "mode": 420
+      },
+      {
+        "path": "scripts/smoke.mjs",
+        "size": 3530,
+        "mode": 420
+      },
+      {
+        "path": "scripts/sync-github-releases.mjs",
+        "size": 3118,
+        "mode": 420
+      },
+      {
+        "path": "scripts/sync-model-caps.mjs",
+        "size": 3469,
+        "mode": 420
+      },
+      {
+        "path": "scripts/verify-cli-workers.mjs",
+        "size": 6442,
+        "mode": 420
+      },
+      {
+        "path": "scripts/verify-wpc9-guardrails.mjs",
+        "size": 25311,
+        "mode": 420
+      },
+      {
+        "path": "scripts/verify-wpc10-client.mjs",
+        "size": 15005,
+        "mode": 420
+      },
+      {
+        "path": "scripts/verify-wpc14-proc-endpoints.mjs",
+        "size": 19937,
+        "mode": 420
+      },
+      {
+        "path": "src/cli-workers.mjs",
+        "size": 21913,
+        "mode": 420
+      },
+      {
+        "path": "src/client/config-save.mjs",
+        "size": 838,
+        "mode": 420
+      },
+      {
+        "path": "src/client/history-view.mjs",
+        "size": 600,
+        "mode": 420
+      },
+      {
+        "path": "src/client/index.tsx",
+        "size": 114231,
+        "mode": 420
+      },
+      {
+        "path": "src/client/jobs-view.ts",
+        "size": 17377,
+        "mode": 420
+      },
+      {
+        "path": "src/compat.mjs",
+        "size": 2134,
+        "mode": 420
+      },
+      {
+        "path": "src/cwd-lock.mjs",
+        "size": 9902,
+        "mode": 420
+      },
+      {
+        "path": "src/dispatch-spec.mjs",
+        "size": 2026,
+        "mode": 420
+      },
+      {
+        "path": "src/history.mjs",
+        "size": 7585,
+        "mode": 420
+      },
+      {
+        "path": "src/hub-client.mjs",
+        "size": 5535,
+        "mode": 420
+      },
+      {
+        "path": "src/hub-token.mjs",
+        "size": 2988,
+        "mode": 420
+      },
+      {
+        "path": "src/hub/index.mjs",
+        "size": 81016,
+        "mode": 420
+      },
+      {
+        "path": "src/i18n.mjs",
+        "size": 770,
+        "mode": 420
+      },
+      {
+        "path": "src/install/cli.mjs",
+        "size": 1340,
+        "mode": 420
+      },
+      {
+        "path": "src/install/install.mjs",
+        "size": 45002,
+        "mode": 420
+      },
+      {
+        "path": "src/job-watchdog.mjs",
+        "size": 1687,
+        "mode": 420
+      },
+      {
+        "path": "src/jobs.mjs",
+        "size": 17364,
+        "mode": 420
+      },
+      {
+        "path": "src/model-caps-sync.mjs",
+        "size": 6218,
+        "mode": 420
+      },
+      {
+        "path": "src/model-caps.mjs",
+        "size": 10057,
+        "mode": 420
+      },
+      {
+        "path": "src/multimodal.mjs",
+        "size": 40763,
+        "mode": 420
+      },
+      {
+        "path": "src/origin-guard.mjs",
+        "size": 6034,
+        "mode": 420
+      },
+      {
+        "path": "src/paths.mjs",
+        "size": 1896,
+        "mode": 420
+      },
+      {
+        "path": "src/plugin-env.mjs",
+        "size": 2836,
+        "mode": 420
+      },
+      {
+        "path": "src/proc-kill.mjs",
+        "size": 9903,
+        "mode": 420
+      },
+      {
+        "path": "src/process-info.mjs",
+        "size": 3324,
+        "mode": 420
+      },
+      {
+        "path": "src/provider-probe.mjs",
+        "size": 2375,
+        "mode": 420
+      },
+      {
+        "path": "src/sandbox-temp.mjs",
+        "size": 3346,
+        "mode": 420
+      },
+      {
+        "path": "src/semver.mjs",
+        "size": 1049,
+        "mode": 420
+      },
+      {
+        "path": "src/server.mjs",
+        "size": 37644,
+        "mode": 420
+      },
+      {
+        "path": "src/status-shard.mjs",
+        "size": 5313,
+        "mode": 420
+      },
+      {
+        "path": "src/tier-binding.mjs",
+        "size": 2731,
+        "mode": 420
+      },
+      {
+        "path": "src/update-center.mjs",
+        "size": 2897,
+        "mode": 420
+      },
+      {
+        "path": "src/vision-route.mjs",
+        "size": 9008,
+        "mode": 420
+      },
+      {
+        "path": "src/worker-profiles.mjs",
+        "size": 4650,
+        "mode": 420
+      },
+      {
+        "path": "src/worker-question.mjs",
+        "size": 1946,
+        "mode": 420
+      },
+      {
+        "path": "statusline/statusline.sh",
+        "size": 527,
+        "mode": 420
+      },
+      {
+        "path": "statusline/worker-segment.sh",
+        "size": 1779,
+        "mode": 420
+      },
+      {
+        "path": "worker.cordis.yml",
+        "size": 2071,
+        "mode": 420
+      }
+    ],
+    "entryCount": 109,
+    "bundled": []
+  }
+]

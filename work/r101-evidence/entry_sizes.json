@@ -1,0 +1,40 @@
+{
+  "metric": "Unicode characters; not tokenizer counts or quality scores",
+  "entries": [
+    {
+      "path": "skills/ai-video-preproduction/SKILL.md",
+      "before_chars": 6153,
+      "after_chars": 2166
+    },
+    {
+      "path": "skills/b-roll-prompt/SKILL.md",
+      "before_chars": 3271,
+      "after_chars": 3145
+    },
+    {
+      "path": "skills/cinematic-storyboard-prompt/SKILL.md",
+      "before_chars": 21382,
+      "after_chars": 3189
+    },
+    {
+      "path": "skills/combat-storyboard/SKILL.md",
+      "before_chars": 7518,
+      "after_chars": 7446
+    },
+    {
+      "path": "skills/script-continuity/SKILL.md",
+      "before_chars": 4403,
+      "after_chars": 4414
+    },
+    {
+      "path": "skills/self-iteration/SKILL.md",
+      "before_chars": 6096,
+      "after_chars": 2175
+    },
+    {
+      "path": "skills/story-craft/SKILL.md",
+      "before_chars": 4978,
+      "after_chars": 4450
+    }
+  ]
+}

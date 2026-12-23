@@ -13,6 +13,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills" / "cinematic-storyboard-prompt" / "scripts"))
 
+sys.path.insert(0, str(ROOT / "tests"))
+
+from _util import ZHAO  # noqa: E402
+
+import audit_source_logic as SL  # noqa: E402
 import audit_source_logic as SL  # noqa: E402
 
 NAMES = {"沈照", "陆霜白", "赵横", "沈青松", "萧浪"}
@@ -236,7 +241,7 @@ class TestRealEpisode8(unittest.TestCase):
 
     def test_real_script(self):
         p = ROOT / "work" / "剧本原文.txt"
-        idx = ROOT / "照雪行40集分镜" / "_规范" / "资产索引.md"
+        idx = ZHAO / "_规范" / "资产索引.md"
         if not p.exists():
             self.skipTest("剧本原文不存在")
         script = SL.parse_script(p)

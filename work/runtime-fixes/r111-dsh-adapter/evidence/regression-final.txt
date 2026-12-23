@@ -1,0 +1,30 @@
+✔ pinned amd without reasoning metadata omits off on both request steps (10.1702ms)
+✔ pinned amd without reasoning metadata omits high on both request steps (1.0964ms)
+✔ pinned amd without reasoning metadata omits max on both request steps (1.1479ms)
+✔ pinned zhiyun without reasoning metadata omits off on both request steps (1.2443ms)
+✔ pinned zhiyun without reasoning metadata omits high on both request steps (1.4307ms)
+✔ pinned zhiyun without reasoning metadata omits max on both request steps (1.3575ms)
+✔ pinned reasoning model preserves supported off (3.4871ms)
+✔ pinned reasoning model preserves supported high (1.3518ms)
+✔ pinned reasoning model preserves supported max (2.0233ms)
+✔ pinned model uses exact-model supported nearest effort (2.3829ms)
+✔ config pin and partial explicit override validate the final route (1.0193ms)
+✔ pinned undefined reasoning metadata does not guess an effort (0.4594ms)
+✔ pinned lookup unavailable reasoning metadata does not guess an effort (0.4123ms)
+✔ pinned empty efforts reasoning metadata does not guess an effort (0.5943ms)
+✔ explicit local/upstream reasoning conflict fails closed without creating or rerouting (0.9648ms)
+✔ create selects natively after creation and before work, with no route-changing hooks (1.1898ms)
+✔ cold resume respects pending durable model selection and uses native select before work (1.6854ms)
+✔ warm continuation keeps current durable choice without reselecting stale job route (0.8682ms)
+✔ cold resume preserves omitted Auto effort on a reasoning-capable saved route (1.2277ms)
+✔ cold resume drops a saved effort when exact-model reasoning metadata disappears (1.0865ms)
+✔ cold resume metadata conflict fails closed and disposes its acquired handle (1.1289ms)
+✔ flash default is standard and pro default is unchanged (0.0827ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.4448

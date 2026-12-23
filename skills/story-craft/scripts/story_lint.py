@@ -22,6 +22,11 @@ LINE_MAX_COMMA = 3
 DESC_LINES_MAX = 5
 QA_CHAIN_MAX = 3
 SCENE_SHARE_MAX = 7.0
+# r158(14-32): genre 3.1 短剧公式 / chinese-devices B3 / style-anti-ai 换算率
+EPISODE_CHARS_BAND = (550, 900)   # 竖屏短剧单集字数带
+EPISODE_SCENES_MAX = 3            # 短剧单集场数上限(1-3)
+ZHIGUAI_CHARS_MAX = 1500          # 志怪单篇字数上限
+SCENE_CHARS_AVG_MAX = 500         # 场均字数换算率提示线
 EXPO_RATIO_MAX = 0.15
 
 EMOTIONS = ('难过', '伤心', '愤怒', '生气', '悲伤', '悲哀', '害怕', '恐惧', '紧张',
@@ -225,6 +230,23 @@ def check(scenes, scene_share=SCENE_SHARE_MAX):
             if share > scene_share:
                 add('SL-10', 'I', sc.line_no, '场 %d 台词占全篇 %.1f%%，超过 %.0f%% 提示线（style-anti-ai 四、单场峰值 7-13%%）'
                     % (sc.idx, share, scene_share), sc.idx)
+
+    # --- r158(14-32): SL-11/12/13/14 -----------------------------
+    head_text = ' '.join(sc.header for sc in scenes[:2])
+    short_form = ('竖屏短剧' in head_text) or ('微短剧' in head_text)
+    full_chars = sum(count_cn(txt) for sc in scenes for _, txt in sc.actions)
+    full_chars += sum(count_cn(t) for sc in scenes for _, _, t in sc.dialogs)
+    if short_form:
+        if full_chars < EPISODE_CHARS_BAND[0] or full_chars > EPISODE_CHARS_BAND[1]:
+            add('SL-11', 'W', 0, '短剧单集 %d 字，超出 550-900 字带（genre 三.1 一分钟集公式）' % full_chars)
+        if not (1 <= len(scenes) <= EPISODE_SCENES_MAX):
+            add('SL-12', 'W', 0, '短剧单集 %d 场，超出 1-3 场公式（genre 三.1）' % len(scenes))
+    if ('志怪' in head_text) and (full_chars > ZHIGUAI_CHARS_MAX):
+        add('SL-13', 'W', 0, '志怪单篇 %d 字，超过 1500 字上限（chinese-devices B3#7：一异事一报应）' % full_chars)
+    if len(scenes) >= 2:
+        avg_chars = full_chars / float(len(scenes))
+        if avg_chars > SCENE_CHARS_AVG_MAX:
+            add('SL-14', 'I', 0, '场均 %d 字，超过 500 字/场换算率提示线（style-anti-ai 三）' % int(avg_chars))
     return out
 
 

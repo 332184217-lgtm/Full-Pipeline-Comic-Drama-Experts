@@ -1,0 +1,102 @@
+{
+  "captured_at_utc": "2026-12-01T03:04:53.678366+00:00",
+  "note": "Exit codes are scope evidence, not storyboard or production approval.",
+  "results": [
+    {
+      "check": "V1",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "\\Lenovo\\AppData\\Local\\Temp\\tmp10042\\nope.txt | docx \\u5148\\u7528 tools/extract_docx.py \\u62bd\\u6210 txt | ---------------------------------------------------------------------- | Ran 474 tests in 63.473s | OK (skipped=2)"
+    },
+    {
+      "check": "G6",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "\\u2705 \\u8fed\\u4ee3\\u8868\\u901a\\u8fc7\\uff0869 \\u4efb\\u52a1 / 77 \\u8f6e\\u8bb0\\u5f55\\uff1b\\u5f53\\u524d\\u8f6e\\u6b21 r100\\uff09"
+    },
+    {
+      "check": "G5",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "[G5] \\u5bf9\\u7167\\u8868 \\u5224\\u636e\\u6267\\u884c\\u5bf9\\u7167\\u8868.md\\uff5cspec 56 \\u6761\\uff5c\\u5f15\\u7528 P/W 55\\uff5c\\u5f15\\u7528 L/C/E 4 | [G5] \\u901a\\u8fc7\\uff1a\\u4e94\\u9879\\u4e00\\u81f4\\uff08spec\\u2194\\u5bf9\\u7167\\u8868\\u2194\\u53f0\\u8d26\\uff1b\\u65e0\\u5e7b\\u89c9\\u89c4\\u5219\\u53f7 / \\u65e0\\u65ad\\u94fe / \\u5408\\u8ba1\\u81ea\\u6d3d / G5 \\u6761\\u6b3e\\u5b58\\u6d3b\\uff09"
+    },
+    {
+      "check": "V2",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "\\u2705 \\u89c4\\u5219\\u603b\\u8868\\u4e0e\\u4ee3\\u7801\\u4e00\\u81f4\\uff0856 \\u6761\\uff09"
+    },
+    {
+      "check": "V3",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "---------------------------------------------------------------------- | Ran 2 tests in 0.162s | OK"
+    },
+    {
+      "check": "V4",
+      "exit_code": 1,
+      "replacement_chars": false,
+      "tail": "\\u3001W-14\\u3002\\u8fd9\\u7c7b\\u7f3a\\u9677\\u4e0d\\u5728\\u4efb\\u4f55\\u5355\\u96c6\\uff0c\\u800c\\u5728\\u51fa\\u7a3f\\u6a21\\u677f\\u91cc\\u2014\\u2014\\u9010\\u96c6\\u6539\\u4f1a\\u6539 40 \\u904d\\uff0c\\u6539\\u6a21\\u677f\\u53ea\\u6539\\u4e00\\u6b21\\u3002 | \\u771f\\u6b63\\u8981\\u4eba\\u770b\\u7684\\u662f\\u300c\\u4eba\\u5de5\\u300d\\u7c7b\\u90a3 1203 \\u9879\\u3002 | \\u26a0\\ufe0f \\u8986\\u76d6\\u8303\\u56f4\\uff1a40 \\u96c6\\u4e2d\\u6709 40 \\u96c6\\u6ca1\\u6709\\u300c\\u751f\\u6210\\u5355\\u5143\\u300d\\u5934\\uff0cP-04\\uff084\\u201315s \\u751f\\u6210\\u8303\\u56f4\\uff09\\u4e0e P-07\\uff08\\u8de8\\u573a\\uff09\\u672a\\u6267\\u884c\\u3002\\u8fd9\\u6279\\u8bed\\u6599\\u53ea\\u80fd\\u505a\\u955c\\u5934\\u7ea7\\u68c0\\u67e5\\uff0c\\u4e0d\\u80fd\\u4ee3\\u66ff\\u5355\\u5143\\u7ea7\\u4ea4\\u4ed8\\u95f8\\u3002 | \\u26a0\\ufe0f \\u53e6\\u6709\\u53e3\\u5f84\\u6536\\u7a84\\uff1aW-32\\u2014\\u2014\\u660e\\u7ec6\\u5728\\u5355\\u96c6\\u62a5\\u544a\\u91cc\\uff0c\\u522b\\u628a\\u8fd9\\u91cc\\u7684\\u300c0 \\u9879\\u300d\\u5f53\\u6210\\u5168\\u67e5\\u8fc7\\u4e86\\u3002"
+    },
+    {
+      "check": "V5",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "\\u5efa\\u573a\\u666f\\uff1b\\u5148\\u628a\\u53ef\\u62c6\\u7684\\u4e0b\\u4e00\\u4e2a\\u52a8\\u4f5c\\u62c6\\u6210\\u72ec\\u7acb\\u955c\\u5934\\uff0c\\u62c6\\u4e0d\\u52a8\\u518d\\u7528\\u300c> \\u955c\\u5934 43 \\u8865\\u5145\\uff1a\\u300d\\u6302\\u5230\\u955c\\u540e | W-33\\uff081 \\u9879\\uff09 | 1. \\u5355\\u514311 \\u955c\\u593475\\uff1a\\u53f0\\u8bcd\\u5f00\\u53e3\\u53eb\\u79f0\\u8c13\\u300c\\u5927\\u4eba\\uff0c\\u300d\\u2014\\u2014\\u82e5\\u53ea\\u662f\\u4ea4\\u4ee3\\u5173\\u7cfb\\u6216\\u5f15\\u51fa\\u8bdd\\u9898\\u5c31\\u5220\\u6389\\uff0c\\u8ba9\\u53f0\\u8bcd\\u76f4\\u63a5\\u4ece\\u5185\\u5bb9\\u5207\\u5165\\uff1b\\u53ea\\u6709\\u771f\\u8981\\u52a0\\u91cd\\u8bed\\u6c14\\uff08\\u4e89\\u6267\\u3001\\u6073\\u6c42\\u3001\\u8eab\\u4efd\\u5bf9\\u649e\\uff09\\u65f6\\u624d\\u7559 | =============================================================="
+    },
+    {
+      "check": "V6",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "l-prompt\\uff084 \\u6587\\u4ef6\\uff09 | OK ai-video-preproduction\\uff0818 \\u6587\\u4ef6\\uff09 | OK combat-storyboard\\uff084 \\u6587\\u4ef6\\uff09 | OK script-continuity\\uff087 \\u6587\\u4ef6\\uff09 | OK story-craft\\uff0812 \\u6587\\u4ef6\\uff09 | OK \\u5305\\u6839\\uff086 \\u4efd\\u8bc4\\u5206/\\u6cbb\\u7406\\u6587\\u6863\\u4e0e\\u5e93\\u4e00\\u81f4\\uff09 | drift=0\\uff086 \\u4e2a\\u6280\\u80fd / 119 \\u4e2a\\u6587\\u4ef6\\u9010\\u5b57\\u8282\\u4e00\\u81f4\\uff1b\\u5305\\u6839 6 \\u4efd\\u6587\\u6863\\u4e0e\\u5e93\\u4e00\\u81f4\\uff09"
+    },
+    {
+      "check": "V7",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "\\u2705 \\u7ed3\\u6784\\u4f53\\u68c0\\u901a\\u8fc7\\uff0859 \\u4efd references\\uff0c\\u7f16\\u53f7\\u8fde\\u7eed\\u3001\\u5f15\\u7528\\u65e0\\u65ad\\u94fe\\uff09"
+    },
+    {
+      "check": "G7",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "(1).2 \\u4e2d\\u6587\\u7248\\u5b89\\u88c5\\u6559\\u7a0b\\uff08\\u5185\\u542b\\u5b89\\u88c5\\u5305+AI\\u6a21\\u578b\\uff09/Topaz Video 1.1.2 \\u4e2d\\u6587\\u7248.zip: \\u5171 4 \\u6761\\u76ee\\uff1b\\u6309\\u5386\\u53f2\\u88c1\\u5b9a\\u53ea\\u767b\\u8bb0\\u3001\\u6309\\u9700\\u62bd\\u53d6 | [G7] \\u901a\\u8fc7\\uff1a\\u4ea7\\u7269\\u9010\\u5b57\\u8282\\u4e00\\u81f4\\u3001\\u8986\\u76d6\\u5b8c\\u6574\\u3001\\u65e0\\u672a\\u6d17\\u6210\\u9879 | Ignoring wrong pointing object 25 0 (offset 0) | Ignoring wrong pointing object 26 0 (offset 0)"
+    },
+    {
+      "check": "G8",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "\\u2714 \\u57df\\u5206\\u884c 15 \\u884c\\uff0c\\u5168\\u90e8 0\\u2013100 \\u4e14\\u5e26\\u4f9d\\u636e | \\u2714 \\u6ee1\\u5206\\u884c\\u5747\\u5728\\u6ea2\\u51fa\\u6e05\\u5355\\u5185\\uff0c\\u72b6\\u6001\\u5df2\\u58f0\\u660e | G8 \\u901a\\u8fc7\\uff1a\\u57df\\u57fa\\u7ebf\\u4e0e\\u8bc4\\u5206\\u53e3\\u5f84\\u81ea\\u6d3d"
+    },
+    {
+      "check": "ANCH",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "eo-preproduction/references/asset-prompt-templates.md \\u5df2\\u6539\\uff0c\\u987b\\u663e\\u5f0f\\u91cd\\u8bc4\\u6216\\u91cd\\u51bb\\u7ed3\\uff09 | \\u25b3 SOURCE-DRIFT S15\\uff08skills/self-iteration/references/vetting-protocol.md \\u5df2\\u6539\\uff0c\\u987b\\u663e\\u5f0f\\u91cd\\u8bc4\\u6216\\u91cd\\u51bb\\u7ed3\\uff09 | \\u2714 \\u951a\\u70b9\\u96c6 19 \\u6bb5\\uff1a\\u5b57\\u8282\\u4e0e\\u51bb\\u7ed3\\u503c\\u4e00\\u81f4\\uff1b9 \\u9879\\u6e90\\u6f02\\u79fb\\u4ec5\\u63d0\\u793a\\uff08\\u8be5\\u57df\\u5224\\u636e\\u6539\\u8fc7\\uff0c\\u62e9\\u671f\\u91cd\\u8bc4\\uff09"
+    },
+    {
+      "check": "PACK",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": ", | \"notes\": [ | \"structure checked; optional legacy settings never created or changed\", | \"library snapshots checked by SHA-256; actual installation is a separate target\" | ], | \"read_only\": true | }"
+    },
+    {
+      "check": "CASEBOOK",
+      "exit_code": 0,
+      "replacement_chars": false,
+      "tail": "cation.\", \"reasons\": [], \"suite_id\": \"aplus-production-regression-r101\", \"suite_sha256\": \"f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244\", \"case_count\": 8, \"quality_assessed\": false}"
+    },
+    {
+      "check": "NO_OBSERVATIONS",
+      "exit_code": 2,
+      "replacement_chars": false,
+      "tail": "verification.\", \"reasons\": [\"SUITE-HASH-MISMATCH\"], \"suite_id\": \"aplus-production-regression-r101\", \"suite_sha256\": \"f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244\", \"case_count\": 8}"
+    },
+    {
+      "check": "DEPLOY_default_read_only",
+      "exit_code": 1,
+      "replacement_chars": false,
+      "tail": "ills/story-craft/SKILL.md\", \"skills/story-craft/references/scene-craft.md\", \"skills/story-craft/references/structure.md\"], \"extras\": [], \"same\": 87, \"source_file_count\": 151, \"target_file_count\": 130}"
+    }
+  ]
+}

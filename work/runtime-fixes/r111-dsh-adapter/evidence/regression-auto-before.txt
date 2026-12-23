@@ -1,0 +1,56 @@
+✔ pinned amd without reasoning metadata omits off on both request steps (11.6468ms)
+✔ pinned amd without reasoning metadata omits high on both request steps (1.0518ms)
+✔ pinned amd without reasoning metadata omits max on both request steps (1.6054ms)
+✔ pinned zhiyun without reasoning metadata omits off on both request steps (1.8287ms)
+✔ pinned zhiyun without reasoning metadata omits high on both request steps (1.3069ms)
+✔ pinned zhiyun without reasoning metadata omits max on both request steps (1.1847ms)
+✔ pinned reasoning model preserves supported off (2.0448ms)
+✔ pinned reasoning model preserves supported high (0.9049ms)
+✔ pinned reasoning model preserves supported max (1.5269ms)
+✔ pinned model uses exact-model supported nearest effort (1.6781ms)
+✔ config pin and partial explicit override validate the final route (1.8735ms)
+✔ pinned undefined reasoning metadata does not guess an effort (0.4565ms)
+✔ pinned lookup unavailable reasoning metadata does not guess an effort (0.3954ms)
+✔ pinned empty efforts reasoning metadata does not guess an effort (0.3104ms)
+✔ explicit local/upstream reasoning conflict fails closed without creating or rerouting (0.8308ms)
+✔ create selects natively after creation and before work, with no route-changing hooks (0.9779ms)
+✔ cold resume respects pending durable model selection and uses native select before work (2.2799ms)
+✔ warm continuation keeps current durable choice without reselecting stale job route (0.9533ms)
+✖ cold resume preserves omitted Auto effort on a reasoning-capable saved route (3.1625ms)
+✔ cold resume drops a saved effort when exact-model reasoning metadata disappears (0.96ms)
+✔ cold resume metadata conflict fails closed and disposes its acquired handle (1.3541ms)
+✔ flash default is standard and pro default is unchanged (0.0994ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.9206
+
+✖ failing tests:
+
+test at tests\worker-registry-compat.test.mjs:243:1
+✖ cold resume preserves omitted Auto effort on a reasoning-capable saved route (3.1625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        model: 'exact',
+        provider: 'reasoning',
+  +     reasoningEffort: 'high'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/%E6%8C%87%E4%BB%A4%E5%BA%93/work/runtime-fixes/r111-dsh-adapter/tests/worker-registry-compat.test.mjs:250:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { provider: 'reasoning', model: 'exact', reasoningEffort: 'high' } ],
+    expected: [ { provider: 'reasoning', model: 'exact' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

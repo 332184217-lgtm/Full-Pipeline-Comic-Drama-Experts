@@ -1,0 +1,30 @@
+﻿[
+    {
+        "name":  "G5",
+        "start":  "2026-12-04T16:48:38.8578437+08:00",
+        "end":  "2026-12-04T16:48:39.6321776+08:00",
+        "exitCode":  0,
+        "output":  "[G5] 对照表 判据执行对照表.md｜spec 56 条｜引用 P/W 55｜引用 L/C/E 4\n[G5] 通过：五项一致（spec↔对照表↔台账；无幻觉规则号 / 无断链 / 合计自洽 / G5 条款存活）"
+    },
+    {
+        "name":  "G6",
+        "start":  "2026-12-04T16:48:39.6376856+08:00",
+        "end":  "2026-12-04T16:48:40.2846042+08:00",
+        "exitCode":  0,
+        "output":  "✅ 迭代表通过（78 任务 / 90 轮记录；当前轮次 r114）"
+    },
+    {
+        "name":  "V7",
+        "start":  "2026-12-04T16:48:40.2846042+08:00",
+        "end":  "2026-12-04T16:48:41.0399357+08:00",
+        "exitCode":  0,
+        "output":  "✅ 结构体检通过（60 份 references，编号连续、引用无断链）"
+    },
+    {
+        "name":  "DIFF",
+        "start":  "2026-12-04T16:48:41.0439540+08:00",
+        "end":  "2026-12-04T16:48:41.2894189+08:00",
+        "exitCode":  2,
+        "output":  "warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027docs/判据执行对照表.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027skills/cinematic-storyboard-prompt/references/shot-grammar.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027work/daily-log/2026-12-04.md\u0027, LF will be replaced by CRLF the next time Git touches it\ndocs/lint-rule-backlog.md:135: trailing whitespace.\n+\u003e r109：30°线不新增 lint；已转为 `cinematic-checklist.md` A7 人工检查项。记录镜对、主体、角度/焦段/景别补偿证据；缺机位字段记「未证成」，恰好 30°因原文同时存在 `\u003e30°` 与 `≥30°` 记「口径冲突/待裁决」。\ndocs/lint-rule-backlog.md:136: trailing whitespace.\n+\u003e r113：依据用户已记录的「采用 ≥30°」选择，当前口径统一到 `shot-grammar.md` §十三；恰好 30°满足角度阈值。A7 沿用人工执行，区分通过、不通过和未证成；缺证据样本及 r109 历史记录不回改，不新增 lint 或改变 413 条统计。\ndocs/lint-rule-backlog.md:137: trailing whitespace.\n+\u003e r114：对照表§2.3 #4的无台词打斗子集已有 `skills/combat-storyboard/SKILL.md` §三自检2人工入口，不重复装lint或新建同义检查。动作/混合镜覆盖未完整；`打斗-分段生成与跨镜流畅.md` §八“两镜进攻合计≤1s”与ADR-001单镜1.5–3s直接冲突，后吸收条款修订/例外待主理人裁决；现行ADR优先，413条及机检/人工/纸面计数不动，实际生产通过未证成。"
+    }
+]

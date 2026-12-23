@@ -15,12 +15,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from _util import ROOT
+from _util import ROOT, ZHAO
 
 TO_V2 = ROOT / "skills/cinematic-storyboard-prompt/scripts/to_v2.py"
-EP8 = ROOT / "照雪行40集分镜/第08集_分镜.txt"
-EP10 = ROOT / "照雪行40集分镜/第10集_分镜.txt"
-INDEX = ROOT / "照雪行40集分镜/_规范/资产索引.md"
+EP8 = ZHAO / "第08集_分镜.txt"
+EP10 = ZHAO / "第10集_分镜.txt"
+INDEX = ZHAO / "_规范" / "资产索引.md"
 
 
 def run(*args):

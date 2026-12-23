@@ -1,0 +1,56 @@
+{
+  "suite_id": "aplus-production-regression-r101",
+  "suite_sha256": "f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244",
+  "revision": "negative-control-no-observations",
+  "environment": {
+    "provider": "offline",
+    "model": "fixture",
+    "mode": "test",
+    "settings": {
+      "attempt_budget_per_case": 1,
+      "currency": "CNY"
+    }
+  },
+  "cases": [
+    {
+      "id": "AP01",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP02",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP03",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP04",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP05",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP06",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP07",
+      "attempts": [],
+      "user_corrections": null
+    },
+    {
+      "id": "AP08",
+      "attempts": [],
+      "user_corrections": null
+    }
+  ]
+}

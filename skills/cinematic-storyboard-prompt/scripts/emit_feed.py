@@ -25,6 +25,7 @@
 退出码三态（与本库其他脚本一致）：0 通过 / 1 查出差异 / 2 没查成。
 """
 import argparse
+from collections import Counter
 import re
 import sys
 from pathlib import Path
@@ -38,11 +39,11 @@ from lintlib.parser import parse_file  # noqa: E402
 from lintlib.patterns import UNIT_RE  # noqa: E402
 
 # 段落头的 ▸ 项：原文写法 → 注释里的标签
-HEAD_ITEMS = ("叙事定位", "角色瞬间", "场景", "人物", "参考")
+HEAD_ITEMS = ("叙事定位", "角色瞬间", "场景", "人物", "关键物", "参考")
 
 
 def head_of(lines, unit):
-    """取段落头下面的 ▸ 项（叙事定位/角色瞬间/场景/人物/参考）。"""
+    """取段落头下面的 ▸ 项（含关键物，不含原文块和镜头表）。"""
     out = {}
     start = unit["line"]          # 段落标题行（1 起）
     for l in lines[start:start + 12]:
@@ -52,6 +53,30 @@ def head_of(lines, unit):
         for k in HEAD_ITEMS:
             if s.startswith(f"▸ {k}") or s.startswith(f"▸{k}"):
                 out[k] = s.split("：", 1)[-1].strip()
+    return out
+
+
+def _preamble(lines):
+    """取 v2 稿头的 blockquote 元数据，作为投喂补充原样保留。"""
+    first_unit = next((i for i, line in enumerate(lines)
+                       if UNIT_RE.match(line.strip())), len(lines))
+    return [line.strip()[1:].strip() for line in lines[:first_unit]
+            if line.strip().startswith(">") and line.strip() != ">"]
+
+
+def _uncovered(lines):
+    """取稿尾「未覆盖声明」正文，保留检查未执行和放行边界。"""
+    start = next((i for i, line in enumerate(lines)
+                  if line.strip() == "## 未覆盖声明"), None)
+    if start is None:
+        return []
+    out = []
+    for line in lines[start + 1:]:
+        s = line.strip()
+        if s.startswith("## "):
+            break
+        if s:
+            out.append(s[1:].strip() if s.startswith(">") else s)
     return out
 
 
@@ -70,11 +95,14 @@ def render(path):
            "> 由 `emit_feed.py` 从 v2 交付稿自动派生，**镜头内容一字未改**，只做字段搬运。",
            "> 改动请改 v2 交付稿后重新派生；直接改本文件会造成两个真源。",
            ""]
+    preamble = _preamble(lines)
+    if preamble:
+        out += ["## 稿件交接补充"] + [f"> {line}" for line in preamble] + [""]
     for u in units:
         if not u["shots"]:
             continue
         h = head_of(lines, u)
-        for k in ("叙事定位", "角色瞬间", "场景", "人物"):
+        for k in ("叙事定位", "角色瞬间", "场景", "人物", "关键物"):
             if h.get(k):
                 out.append(f"> 段落 {u['no']:02d} {k}：{h[k]}")
         if any(h.get(k) for k in ("叙事定位", "角色瞬间", "场景", "人物")):
@@ -99,11 +127,15 @@ def render(path):
             out.append(f"运镜提示：{sh.get('mv') or ''}")
             out.append(f"画面描述：{sh.get('body') or ''}")
             out.append(f"音效：{sh.get('sound') or ''}")
+            out.append(f"光影氛围：{sh.get('light') or '—'}")
             out.append(f"焦点：{sh.get('focus') or ''}")
             out.append(f"衔接逻辑：{sh.get('link') or ''}")
             emo = (sh.get("emo") or "").strip()
             out.append(f"情绪&节奏：{emo}" if emo else "情绪&节奏：—")
             out.append("")
+    uncovered = _uncovered(lines)
+    if uncovered:
+        out += ["## 未覆盖声明"] + [f"> {line}" for line in uncovered] + [""]
     return out
 
 
@@ -297,7 +329,8 @@ def render_h3(path, mode=""):
 # ---------- --check 对拍 ----------
 
 CMP_KEYS = (("dur", "时长"), ("size", "景别"), ("mv", "运镜"),
-            ("body", "画面描述"), ("sound", "音效"), ("focus", "焦点"), ("link", "衔接"))
+            ("body", "画面描述"), ("sound", "音效"), ("light", "光影氛围"),
+            ("focus", "焦点"), ("emo", "情绪&节奏"), ("link", "衔接"))
 
 
 def _norm(v):
@@ -306,6 +339,73 @@ def _norm(v):
     if isinstance(v, float):
         return f"{v:g}"
     return " ".join(str(v).replace("｜", "|").split())
+
+
+def _key_items(lines):
+    """按段落号取「关键物」；兼容 v2 段落头和已派生投喂补充。"""
+    found = {}
+    current = None
+    for line in lines:
+        s = line.strip()
+        m = UNIT_RE.match(s)
+        if m:
+            current = int(m.group(1))
+            continue
+        m = re.match(r"^▸\s*关键物\s*[：:]\s*(.+?)\s*$", s)
+        if m and current is not None:
+            found[current] = m.group(1)
+            continue
+        m = re.match(r"^>\s*段落\s*(\d+)\s+关键物\s*[：:]\s*(.+?)\s*$", s)
+        if m:
+            found[int(m.group(1))] = m.group(2)
+    return found
+
+
+def _preamble_snapshot(lines):
+    """归一化稿头交接补充，兼容 v2 原稿和派生视图。"""
+    marker = next((i for i, line in enumerate(lines)
+                   if line.strip() == "## 稿件交接补充"), None)
+    if marker is not None:
+        out = []
+        for line in lines[marker + 1:]:
+            s = line.strip()
+            if not s:
+                if out:
+                    break
+                continue
+            if not s.startswith(">"):
+                break
+            out.append(s[1:].strip())
+        return out
+    return _preamble(lines)
+
+
+def _uncovered_snapshot(lines):
+    return _uncovered(lines)
+
+
+_SHOT_FIELD_RE = re.compile(
+    r"^(?:镜头编号|时长|景别|运镜提示|画面描述|音效|光影氛围|焦点|衔接逻辑|情绪&节奏)："
+)
+
+
+def _metadata_snapshot(lines):
+    """保留派生视图的非镜头字段，避免 --check 漏掉段头/参考/单元头。
+
+    首行含源文件名，允许在库内投喂稿与重跑结果之间不同；其余管理元数据
+    都是派生契约的一部分，不能只靠逐镜字段对拍代替。
+    """
+    out = []
+    for index, line in enumerate(lines):
+        s = line.rstrip()
+        if index == 0 and s.startswith("# "):
+            continue
+        if _SHOT_FIELD_RE.match(s):
+            continue
+        if not s:
+            continue
+        out.append(s)
+    return out
 
 
 def compare(v2_path, feed_path):
@@ -317,6 +417,12 @@ def compare(v2_path, feed_path):
     if not s1 or not s2:
         return [], f"v2 解析 {len(s1)} 镜、九字段解析 {len(s2)} 镜——有一边没解析出来，无法对拍"
     diffs = []
+    n1 = Counter(sh["n"] for u in u1 for sh in u["shots"])
+    n2 = Counter(sh["n"] for u in u2 for sh in u["shots"])
+    duplicates = sorted({n for n, count in n1.items() if count > 1}
+                        | {n for n, count in n2.items() if count > 1})
+    if duplicates:
+        diffs.append("重复镜号无法安全逐镜对拍：" + ", ".join(map(str, duplicates)))
     for n in sorted(set(s1) | set(s2)):
         if n not in s1:
             diffs.append(f"镜头{n}：九字段稿有，v2 稿无")
@@ -328,6 +434,27 @@ def compare(v2_path, feed_path):
             a, b = _norm(s1[n].get(key)), _norm(s2[n].get(key))
             if a != b:
                 diffs.append(f"镜头{n} {label}：v2「{a[:40]}」≠ 投喂「{b[:40]}」")
+    k1, k2 = _key_items(Path(v2_path).read_text(encoding="utf-8").splitlines()), \
+        _key_items(Path(feed_path).read_text(encoding="utf-8").splitlines())
+    for no in sorted(set(k1) | set(k2)):
+        if _norm(k1.get(no)) != _norm(k2.get(no)):
+            diffs.append(f"段落{no:02d} 关键物：v2「{k1.get(no, '')}」≠ 投喂「{k2.get(no, '')}」")
+    p1 = _preamble_snapshot(Path(v2_path).read_text(encoding="utf-8").splitlines())
+    p2 = _preamble_snapshot(Path(feed_path).read_text(encoding="utf-8").splitlines())
+    if p1 != p2:
+        diffs.append("稿件交接补充（版本/状态/未放行边界）不一致")
+    u1 = _uncovered_snapshot(Path(v2_path).read_text(encoding="utf-8").splitlines())
+    u2 = _uncovered_snapshot(Path(feed_path).read_text(encoding="utf-8").splitlines())
+    if u1 != u2:
+        diffs.append("未覆盖声明不一致")
+    expected_meta = _metadata_snapshot(render(v2_path))
+    actual_meta = _metadata_snapshot(Path(feed_path).read_text(encoding="utf-8").splitlines())
+    if expected_meta != actual_meta:
+        limit = min(len(expected_meta), len(actual_meta))
+        first = next((i for i in range(limit) if expected_meta[i] != actual_meta[i]), limit)
+        want = expected_meta[first] if first < len(expected_meta) else "<缺失>"
+        got = actual_meta[first] if first < len(actual_meta) else "<缺失>"
+        diffs.append(f"派生结构第{first + 1}项：期望「{want[:80]}」≠ 投喂「{got[:80]}」")
     return diffs, ""
 
 
@@ -350,6 +477,12 @@ def main():
     if not Path(args.path).is_file():
         print(f"找不到文件: {args.path}")
         return 2
+    if args.out and args.check:
+        out_path = Path(args.out).resolve()
+        check_path = Path(args.check).resolve()
+        if out_path == check_path:
+            print("--out 与 --check 不能指向同一文件：先写出再对拍会覆盖旧目标，无法证明派生一致")
+            return 2
     if args.check and not Path(args.check).is_file():
         print(f"找不到对拍文件: {args.check}")
         return 2
@@ -359,7 +492,6 @@ def main():
     if args.h3_mode and args.family != "h3":
         print("--h3-mode 只在 --family h3 时有意义")
         return 2
-
     lines, units, _ = parse_file(args.path)
     if not any(u["shots"] for u in units):
         print("v2 稿一个镜头都没解析出来——表头是不是没写成 `| 镜号 | … | 画面内容 | … |`？")

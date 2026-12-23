@@ -1,0 +1,46 @@
+我的技能分类总览
+==================================================
+整理时间：2026-10-19
+来源目录：C:\Users\Administrator\.workbuddy\skills
+
+【重要说明】
+本目录只是「分类归档副本」，方便查看和管理。
+真正生效的技能仍在 C:\Users\Administrator\.workbuddy\skills\ 下，
+没有移动、没有删除，照常可用。改技能请改原目录，不要改这里的副本。
+
+--------------------------------------------------
+分类结构（共 11 个技能）
+
+01_短剧创作流水线（8）
+   storyboard-director-no-refs      分镜编写/续写/复查
+   storyboard-compressor            分镜时长压缩
+   character-prop-asset-director    人物/道具多视图资产提示词
+   scene-anchor-director            无人物场景资产/背景图
+   combat-prompt-optimizer          打斗/技能特效提示词优化
+   jimeng-prompt                    即梦官方生图/生视频提示词（双模式）
+   fastlane-drama-orchestrator      二部制片总控（纯分镜一次成稿）
+   shenma-workbench                 神马 CLI 生产执行（项目/分镜/生成/积分）
+
+02_办公与表格（1）
+   xlsx                             Excel 全生命周期
+
+03_飞书协作（已删，2026-11-26 r52）
+   lark-unified / meegle —— 判为零判据残值（外部 CLI 操作手册），整包已删；
+   判定理由见 skills/self-iteration/references/rejection-register.md 2026-11-26 r52 条。
+
+04_工具与账号（1）
+   buddy-checkin                    每日积分自动签到
+
+--------------------------------------------------
+补充：平台内置技能（不属于你的本地安装，无需管理）
+以下为 WorkBuddy 自带能力，随时可用，不在本目录复制：
+   办公文档：workbuddy-docx（Word）、workbuddy-pptx（PPT）、
+             workbuddy-sheet-generation / workbuddy-sheetagent（表格）、
+             workbuddy-local-office-edit（本地 Office 编辑）
+   内容生成：ImageGen（图像）、VideoGen（视频）、
+             buddy-image-processing（修图/去水印/抠图）
+   开发发布：cloud-service（云数据库/存储/登录）、发布为应用
+   其他：library（资料库）、skill-creator（建技能）、
+         recommend-connectors / recommend-experts（推荐插件与专家）
+
+详细用途见各分类文件夹里的 说明.txt。

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "problems": [],
+  "notes": [
+    "structure checked; optional legacy settings never created or changed",
+    "library snapshots checked by SHA-256; actual installation is a separate target"
+  ],
+  "read_only": true
+}

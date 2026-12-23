@@ -82,6 +82,7 @@ DESC_RE = re.compile(r"^画面描述" + LBL + r"(.+?)\s*$")
 MV_RE = re.compile(r"^运镜提示" + LBL + r"(.+?)\s*$")
 EMO_RE = re.compile(r"^情绪" + LBL + r"(.+?)\s*$")
 SOUND_RE = re.compile(r"^(?:音效|声音设计)" + LBL + r"(.+?)\s*$")
+LIGHT_RE = re.compile(r"^(?:光影氛围|光影|光线|光环境)" + LBL + r"(.+?)\s*$")
 # 「焦点」「衔接逻辑」原来只被逐行文本检查扫到（W-17），没进 shot 结构。
 # v2 派生对拍（emit_feed.py --check）与后续按镜比对需要它们，故补解析。
 # 加这两个不影响既有 32 条规则的输出：lint 侧此前没有任何 check 读 shot["focus"/"link"]。
@@ -172,4 +173,3 @@ STAGE_RE = re.compile(r"^(起|承|转|合|开场|建置|推进|转折|高潮|收
 # 运镜里写「定帧」的多半是「推近后定帧」，运动是有的。
 STILL_RE = re.compile(r"(固定|静止|不动|稳定机位|锁定机位|机位不动)")
 MOTION_RE = re.compile(r"(推|拉|摇|移|跟|升|降|环绕|甩|变焦|手持|横移|升降|跟拍|摇摄|推近|拉远)")
-

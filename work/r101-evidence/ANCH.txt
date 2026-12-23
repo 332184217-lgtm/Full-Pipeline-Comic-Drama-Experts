@@ -1,0 +1,12 @@
+EXIT=0
+REPLACEMENT_CHARS=False
+△ SOURCE-DRIFT S01（skills/cinematic-storyboard-prompt/references/shot-grammar.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S02（skills/story-craft/references/structure.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S04（专家团/script-writing-studio/skills/script-writing-studio/references/01-script-creation.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S04b（专家团/script-writing-studio/skills/script-writing-studio/references/01b-rhythm-matrix.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S06（专家团/script-writing-studio/skills/script-writing-studio/references/03-dialogue-expert.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S06b（专家团/script-writing-studio/skills/script-writing-studio/references/03-dialogue-expert.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S11（skills/cinematic-storyboard-prompt/references/facs-micro-expression.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S13b（skills/ai-video-preproduction/references/asset-prompt-templates.md 已改，须显式重评或重冻结）
+△ SOURCE-DRIFT S15（skills/self-iteration/references/vetting-protocol.md 已改，须显式重评或重冻结）
+✔ 锚点集 19 段：字节与冻结值一致；9 项源漂移仅提示（该域判据改过，择期重评）

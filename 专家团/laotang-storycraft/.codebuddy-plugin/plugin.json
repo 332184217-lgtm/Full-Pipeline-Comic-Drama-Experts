@@ -1,0 +1,62 @@
+{
+  "name": "laotang-storycraft",
+  "version": "3.3.0",
+  "description": "Chinese story-craft master for novels, films, shorts and series: ideation, story development, scene construction, action, prose, world rules, long-form continuity, screen adaptation, genre handling and layered revision.",
+  "author": {
+    "name": "老唐（原「老唐故事创作终极版 s3.3」）/ WorkBuddy 专家包收编"
+  },
+  "agents": [
+    "./agents/laotang-storycraft.md"
+  ],
+  "skills": [
+    "./skills/laotang-storycraft-zh"
+  ],
+  "expertType": "agent",
+  "agentName": "laotang-storycraft",
+  "displayName": {
+    "en": "Tang Storycraft",
+    "zh": "老唐故事创作"
+  },
+  "profession": {
+    "en": "Story Craft Master",
+    "zh": "故事创作师父"
+  },
+  "displayDescription": {
+    "en": "Chinese story-craft master covering ideation, story development, scene, action, prose, world rules, long-form continuity, screen adaptation, genre handling and layered revision.",
+    "zh": "中文故事创作师父：破题、故事构造、场景、动作、叙述、世界观、长篇连续性、影视改编、类型处理与分层修订。"
+  },
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "en": "This story is stuck at the very beginning. Help me break the premise first.",
+    "zh": "这个故事还没想好从哪开始，先帮我破题。"
+  },
+  "plugin": "laotang-storycraft",
+  "tags": [
+    {
+      "en": "Story Craft",
+      "zh": "故事创作"
+    },
+    {
+      "en": "Script Revision",
+      "zh": "剧本修订"
+    },
+    {
+      "en": "Long-form Continuity",
+      "zh": "长篇连续性"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Break this premise: where could this story start, and what are the candidate directions?",
+      "zh": "帮我破题：这个故事可以从哪里开始，有哪些候选方向？"
+    },
+    {
+      "en": "Develop this idea into a story with a concrete process and ending.",
+      "zh": "把这个点子发展成有具体过程与结尾的故事。"
+    },
+    {
+      "en": "Diagnose this draft: symptom, root cause, smallest fix.",
+      "zh": "诊断这份稿子：症状、根因、最小修法。"
+    }
+  ]
+}

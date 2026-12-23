@@ -1,0 +1,30 @@
+﻿[
+    {
+        "name":  "G5",
+        "start":  "2026-12-04T16:45:56.5763111+08:00",
+        "end":  "2026-12-04T16:45:57.6611453+08:00",
+        "exitCode":  0,
+        "output":  "[G5] 对照表 判据执行对照表.md｜spec 56 条｜引用 P/W 55｜引用 L/C/E 4\n[G5] 通过：五项一致（spec↔对照表↔台账；无幻觉规则号 / 无断链 / 合计自洽 / G5 条款存活）"
+    },
+    {
+        "name":  "G6",
+        "start":  "2026-12-04T16:45:57.6639738+08:00",
+        "end":  "2026-12-04T16:45:57.9055094+08:00",
+        "exitCode":  0,
+        "output":  "✅ 迭代表通过（78 任务 / 89 轮记录；当前轮次 r113）"
+    },
+    {
+        "name":  "V7",
+        "start":  "2026-12-04T16:45:57.9055094+08:00",
+        "end":  "2026-12-04T16:45:58.2338326+08:00",
+        "exitCode":  0,
+        "output":  "✅ 结构体检通过（60 份 references，编号连续、引用无断链）"
+    },
+    {
+        "name":  "DIFF",
+        "start":  "2026-12-04T16:45:58.2348339+08:00",
+        "end":  "2026-12-04T16:45:58.3519269+08:00",
+        "exitCode":  0,
+        "output":  "warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027docs/判据执行对照表.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027skills/cinematic-storyboard-prompt/references/shot-grammar.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027work/daily-log/2026-12-04.md\u0027, LF will be replaced by CRLF the next time Git touches it"
+    }
+]

@@ -1,0 +1,11 @@
+{
+  "manifest": "work\\_deploy-backups\\manju-storyboard-studio-20261201T030503.945939Z-1ccfb0876b\\manifest.json",
+  "manifest_sha256": "8ed67169dfab95ab3da63bb4d41ae952f7bc21d895bd077a2dad8461d9c8dcd6",
+  "expected_manifest_sha256": "8ed67169dfab95ab3da63bb4d41ae952f7bc21d895bd077a2dad8461d9c8dcd6",
+  "manifest_hash_matches": true,
+  "backup_file_count": 217,
+  "manifest_file_count": 217,
+  "backup_hashes_match": true,
+  "backup_directory": "work\\_deploy-backups\\manju-storyboard-studio-20261201T030503.945939Z-1ccfb0876b\\target",
+  "restore_tested": false
+}

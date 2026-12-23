@@ -1,0 +1,3 @@
+EXIT=0
+REPLACEMENT_CHARS=False
+{"status": "CASEBOOK_OK", "scope": "Local measured media and declared review only; no generalization or hidden-history verification.", "reasons": [], "suite_id": "aplus-production-regression-r101", "suite_sha256": "f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244", "case_count": 8, "quality_assessed": false}

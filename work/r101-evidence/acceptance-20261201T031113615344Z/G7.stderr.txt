@@ -1,0 +1,2 @@
+Ignoring wrong pointing object 25 0 (offset 0)
+Ignoring wrong pointing object 26 0 (offset 0)

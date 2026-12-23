@@ -1,0 +1,18 @@
+{
+  "created_utc": "20261201T030143039895Z",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "root": "D:\\指令库",
+  "suite_sha256": "f1e92147e72016f68253a64b6763c128e2f33756481a8e439703063f9fb8d244",
+  "source_count": 8,
+  "source_hash_mismatches": [],
+  "source_changes_during_commands": {},
+  "protected_file_count": 14,
+  "protected_changes": {},
+  "unexpected_exits": [],
+  "notes": [
+    "V4/V5 exit 1 means existing draft defects found, not draft acceptance.",
+    "NO_OBSERVATIONS must return NOT_PROVEN and exit 2.",
+    "Source hashes cover cited original documents; this is not a complete before/after production-disk audit.",
+    "No tool result evaluates actual new footage quality."
+  ]
+}

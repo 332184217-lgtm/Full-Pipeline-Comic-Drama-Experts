@@ -1,0 +1,82 @@
+﻿{
+    "scope":  "Goal round 1 closure: current workspace and exact installed bytes",
+    "checks":  [
+                   {
+                       "name":  "G5",
+                       "start":  "2026-12-04T16:54:46.7165742+08:00",
+                       "end":  "2026-12-04T16:54:47.5306797+08:00",
+                       "exitCode":  0,
+                       "output":  "[G5] 对照表 判据执行对照表.md｜spec 56 条｜引用 P/W 55｜引用 L/C/E 4\n[G5] 通过：五项一致（spec↔对照表↔台账；无幻觉规则号 / 无断链 / 合计自洽 / G5 条款存活）"
+                   },
+                   {
+                       "name":  "G6",
+                       "start":  "2026-12-04T16:54:47.5509021+08:00",
+                       "end":  "2026-12-04T16:54:47.9490265+08:00",
+                       "exitCode":  0,
+                       "output":  "✅ 迭代表通过（78 任务 / 90 轮记录；当前轮次 r114）"
+                   },
+                   {
+                       "name":  "V7",
+                       "start":  "2026-12-04T16:54:47.9500275+08:00",
+                       "end":  "2026-12-04T16:54:48.3224087+08:00",
+                       "exitCode":  0,
+                       "output":  "✅ 结构体检通过（60 份 references，编号连续、引用无断链）"
+                   },
+                   {
+                       "name":  "ANGLE_DOCS",
+                       "start":  "2026-12-04T16:54:48.3224087+08:00",
+                       "end":  "2026-12-04T16:54:48.5330316+08:00",
+                       "exitCode":  0,
+                       "output":  "{\n  \"scope\": \"current rule documents only; no production quality claim\",\n  \"checks\": {\n    \"summary_uses_ge30\": true,\n    \"no_strict_gt30_current_rule\": true,\n    \"a7_exact30_meets_angle_threshold\": true,\n    \"a7_missing_evidence_unproven\": true,\n    \"a7_distinguishes_known_failure\": true,\n    \"a7_no_pending_threshold_decision\": true,\n    \"compensation_rule_preserved\": true\n  }\n}"
+                   },
+                   {
+                       "name":  "V6",
+                       "start":  "2026-12-04T16:54:48.5330316+08:00",
+                       "end":  "2026-12-04T16:54:48.9843033+08:00",
+                       "exitCode":  0,
+                       "output":  "OK cinematic-storyboard-prompt（74 文件）\nOK b-roll-prompt（5 文件）\nOK ai-video-preproduction（18 文件）\nOK combat-storyboard（4 文件）\nOK script-continuity（7 文件）\nOK story-craft（12 文件）\nOK 包根（6 份评分/治理文档与库一致）\n\ndrift=0（6 个技能 / 120 个文件逐字节一致；包根 6 份文档与库一致）"
+                   },
+                   {
+                       "name":  "EXPERT_INSTALLED",
+                       "start":  "2026-12-04T16:54:48.9843033+08:00",
+                       "end":  "2026-12-04T16:54:50.5865864+08:00",
+                       "exitCode":  0,
+                       "output":  "{\"status\": \"MATCH\", \"applied\": false, \"reasons\": [], \"limitations\": \"Disk hashes only; running-agent reload is not verified.\", \"source\": \"D:\\\\指令库\\\\专家团\\\\manju-storyboard-studio\", \"target\": \"C:\\\\Users\\\\Lenovo\\\\.dsh\\\\experts\\\\manju-storyboard-studio\", \"missing\": [], \"changed\": [], \"extras\": [], \"same\": 153, \"source_file_count\": 153, \"target_file_count\": 153}"
+                   },
+                   {
+                       "name":  "DIFF",
+                       "start":  "2026-12-04T16:54:50.5865864+08:00",
+                       "end":  "2026-12-04T16:54:50.7263314+08:00",
+                       "exitCode":  0,
+                       "output":  "warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027docs/判据执行对照表.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027skills/cinematic-storyboard-prompt/references/shot-grammar.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027work/daily-log/2026-12-04.md\u0027, LF will be replaced by CRLF the next time Git touches it"
+                   }
+               ],
+    "adapterHashes":  [
+                          {
+                              "path":  "src/install/install.mjs",
+                              "match":  true,
+                              "sha256":  "6B6AD689CC79A3DA046C582749CE55806F63BEC59629338A7DDE08EA85249C68"
+                          },
+                          {
+                              "path":  "lib/server.mjs",
+                              "match":  true,
+                              "sha256":  "17CC1AF8CEAE6648083944861D93F3313AF6389ADB632591D116DCA730D3C03D"
+                          },
+                          {
+                              "path":  "src/hub/index.mjs",
+                              "match":  true,
+                              "sha256":  "4ABC26BF9052D756D2A182FEDC9D3E99A538C30AA73D3B0783F57A4A10A7A1BA"
+                          },
+                          {
+                              "path":  "src/server.mjs",
+                              "match":  true,
+                              "sha256":  "00CF1AFC0D866E159D6401159DBFD77539885AFCB2D714845D14A5DBE1A23CB1"
+                          },
+                          {
+                              "path":  "package.json",
+                              "match":  true,
+                              "sha256":  "6DC5B4E9039271435FE6D9F89C28A0EE8936B8F262D98F7D2D5CAE8B14B66437"
+                          }
+                      ],
+    "completedAt":  "2026-12-04T16:54:50.9930018+08:00"
+}

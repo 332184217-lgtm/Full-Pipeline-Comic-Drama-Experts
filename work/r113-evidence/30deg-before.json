@@ -1,0 +1,6 @@
+﻿{
+    "start":  "2026-12-04T16:20:41.5559162+08:00",
+    "end":  "2026-12-04T16:20:42.3171315+08:00",
+    "exit_code":  1,
+    "output":  "{\n  \"scope\": \"current rule documents only; no production quality claim\",\n  \"checks\": {\n    \"summary_uses_ge30\": false,\n    \"no_strict_gt30_current_rule\": false,\n    \"a7_exact30_meets_angle_threshold\": false,\n    \"a7_missing_evidence_unproven\": true,\n    \"a7_distinguishes_known_failure\": false,\n    \"a7_no_pending_threshold_decision\": false,\n    \"compensation_rule_preserved\": true\n  }\n}"
+}

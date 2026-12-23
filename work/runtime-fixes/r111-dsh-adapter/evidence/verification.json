@@ -1,0 +1,45 @@
+{
+  "runtime": {
+    "executable": "C:\\Users\\Lenovo\\.dsh\\node-official\\node-v24.22.2-win-x64\\node.exe",
+    "node": "v24.22.2",
+    "electron": null
+  },
+  "testSha256": "a2913f53c8450affd77a15163c75e630ec6a168ff113182ba912212a4a2e09b9",
+  "regressions": [
+    {
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\node-official\\node-v24.22.2-win-x64\\node.exe",
+        "--test",
+        "D:\\指令库\\work\\runtime-fixes\\r111-dsh-adapter\\tests\\worker-registry-compat.test.mjs"
+      ],
+      "adapterRoot": "C:\\Users\\Lenovo\\.dsh\\profiles\\desktop\\node_modules\\@zoraxylia\\dsh-codex-adapter",
+      "testSha256": "a2913f53c8450affd77a15163c75e630ec6a168ff113182ba912212a4a2e09b9",
+      "startedAtUtc": "2026-12-04T08:25:24.797Z",
+      "finishedAtUtc": "2026-12-04T08:25:25.227Z",
+      "exitCode": 1,
+      "signal": null,
+      "expectedExit": 1,
+      "matchedExpected": true
+    },
+    {
+      "command": [
+        "C:\\Users\\Lenovo\\.dsh\\node-official\\node-v24.22.2-win-x64\\node.exe",
+        "--test",
+        "D:\\指令库\\work\\runtime-fixes\\r111-dsh-adapter\\tests\\worker-registry-compat.test.mjs"
+      ],
+      "adapterRoot": "D:\\指令库\\work\\runtime-fixes\\r111-dsh-adapter\\adapter",
+      "testSha256": "a2913f53c8450affd77a15163c75e630ec6a168ff113182ba912212a4a2e09b9",
+      "startedAtUtc": "2026-12-04T08:25:25.230Z",
+      "finishedAtUtc": "2026-12-04T08:25:25.526Z",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExit": 0,
+      "matchedExpected": true
+    }
+  ],
+  "syntax": {
+    "checked": 53,
+    "exitCode": 0
+  },
+  "exitCode": 0
+}

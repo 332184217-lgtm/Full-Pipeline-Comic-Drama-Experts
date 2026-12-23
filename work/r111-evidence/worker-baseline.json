@@ -1,0 +1,60 @@
+{
+  "scope": "r111 14-5, DSH 0.2.2-rc.5 / dsh-codex-adapter 0.2.11",
+  "nativeFork": {
+    "agent": "native-fork-check",
+    "tools": ["read", "grep"],
+    "returnedAgensLine1": "# 接手导航",
+    "returnedTaskId": "1-3",
+    "returnedTaskState": "进行中",
+    "contentMatchedParentRead": true
+  },
+  "failures": [
+    {
+      "jobId": "hub-4-8t4-mx8osttn",
+      "historical": true,
+      "status": "failed",
+      "toolCalls": 2,
+      "readSucceeded": true,
+      "pwshOutput": "WORKER_SHELL_OK",
+      "error": "agent/request proposed zhiyun/deepseek-v4.1-flash-new after step preparation fixed a/gpt-6.1-sol; use agent.model.select() before step preparation"
+    },
+    {
+      "jobId": "hub-5-8t4-mx8ou37o",
+      "historical": true,
+      "status": "failed",
+      "stopReason": "aborted",
+      "cause": "user",
+      "note": "工具执行结果不能作为最终回传已完成的证明"
+    },
+    {
+      "jobId": "hub-6-8t4-mx8p1dog",
+      "sessionId": "session-0ba89107-23e8-46f4-b02e-508d640866a4",
+      "provider": "amd",
+      "model": "DeepSeek-V4.1-Flash",
+      "effort": "off",
+      "startedAt": "2026-12-04T08:00:11.392Z",
+      "endedAt": "2026-12-04T08:00:11.987Z",
+      "status": "failed",
+      "errorCode": "UNSUPPORTED_REASONING_EFFORT",
+      "toolCalls": 0,
+      "tokensInput": 0,
+      "tokensOutput": 0
+    },
+    {
+      "jobId": "hub-7-8t4-mx8p1ebe",
+      "sessionId": "session-7547b53d-b036-45f5-9ad3-7b328d76e442",
+      "provider": "zhiyun",
+      "model": "deepseek-v4.1-flash-new",
+      "effort": "high",
+      "startedAt": "2026-12-04T08:00:12.218Z",
+      "endedAt": "2026-12-04T08:00:13.333Z",
+      "status": "failed",
+      "errorCode": "UNSUPPORTED_REASONING_EFFORT",
+      "toolCalls": 0,
+      "tokensInput": 0,
+      "tokensOutput": 0
+    }
+  ],
+  "evidenceSource": "本会话实际dsh_worker_result回执与原生fork返回，非成功标记推断",
+  "qualityAssessed": false
+}

@@ -14,13 +14,13 @@ import sys
 import unittest
 from pathlib import Path
 
-from _util import FIXTURES, ROOT, run_lint
+from _util import FIXTURES, ROOT, ZHAO, run_lint
 
 V2 = FIXTURES / "v2_sample.md"
 SCRIPTS = ROOT / "skills/cinematic-storyboard-prompt/scripts"
 INSERT = SCRIPTS / "insert_source_block.py"
 TO_V2 = SCRIPTS / "to_v2.py"
-EP08 = ROOT / "照雪行40集分镜/第08集_分镜.txt"
+EP08 = ZHAO / "第08集_分镜.txt"
 
 SRC_START = "> 〔原文·镜 1–5〕"
 DLG_2 = '完整台词 陆霜白（平静）："你连刀都不会拿。"'
@@ -111,6 +111,14 @@ class TestMissingBlock(unittest.TestCase):
 class TestDialogueMatch(unittest.TestCase):
     """台词对拍——这一段格式存在的唯一技术理由。"""
 
+    def test_complete_line_matches_after_punctuation_normalization(self):
+        """完整台词允许引号/中文标点差异，不能因排版误报。"""
+        sys.path.insert(0, str(SCRIPTS))
+        from lintlib.source_block import same_line
+        self.assertTrue(same_line('“你？一个经脉尽断的废人？”', '你一个经脉尽断的废人'))
+        self.assertFalse(same_line('这世上有一种功法，以纯阳内力…',
+                                   '这世上有一种功法，以纯阳内力，强行冲开断裂经脉。'))
+
     def test_missing_line_in_final_blocks(self):
         out, code = run_lint(variant("漏词定稿", (DLG_2, "环境音 雨打碎瓦的闷响")))
         self.assertIn("原文有台词「你连刀都不会拿。」（陆霜白）", out)
@@ -124,18 +132,16 @@ class TestDialogueMatch(unittest.TestCase):
         self.assertIn("必须改：0 项", out)
         self.assertEqual(code, 0, out)
 
-    def test_truncated_sound_line_still_matches(self):
-        """表格里被截断的台词（无右引号）不能被判成「一句都没收」。
-
-        实测第 10 集镜 9：迁移时按 60 字压，台词被劈在 `以纯阳内力…`，
-        右引号都没了。要求闭合引号会把这一镜的台词判成不存在——假红。
-        """
+    def test_truncated_sound_line_is_not_complete_delivery(self):
+        """仅有台词前缀不算完整收录，必须由 W-29 明示截断缺口。"""
         long_line = "这世上有一种功法，以纯阳内力，强行冲开断裂经脉。"
-        out, _ = run_lint(variant(
+        out, code = run_lint(variant(
             "截断台词",
             (DLG_2, f'完整台词 陆霜白（平静）："{long_line[:12]}'),   # 截断，无右引号
             ("你连刀都不会拿。", long_line)))                        # 原文换成长句
-        self.assertNotIn("原文有台词", out)
+        self.assertIn("原文有台词", out)
+        self.assertIn("这世上有一种功法", out)
+        self.assertEqual(code, 1, out)  # fixture 为定稿，P-13 阻断不完整台词
 
     def test_speech_regex_ignores_onomatopoeia(self):
         """只认引号会把「脚下又是一声“咔嚓”」当台词。"""

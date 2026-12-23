@@ -11,7 +11,7 @@ from _shared import clean_speaker, read_text_any
 
 from .patterns import (
     DESC_RE, DUR_RE, EMO_RE, MV_RE, REF_LINE_RE, REF_RE, SHOT_RE, SHOTNO_RE,
-    FOCUS_RE, LINK_RE, SIZE_RE, SOUND_RE, SOURCE_HEAD_RE, SUPPLEMENT_RE,
+    FOCUS_RE, LIGHT_RE, LINK_RE, SIZE_RE, SOUND_RE, SOURCE_HEAD_RE, SUPPLEMENT_RE,
     TABLE_HEAD_RE, TABLE_SEP_RE, UNIT_RE,
 )
 
@@ -246,6 +246,10 @@ def parse_file(path):
             m = SOUND_RE.match(l.strip())
             if m:
                 cur_shot["sound"] = m.group(1)
+                continue
+            m = LIGHT_RE.match(l.strip())
+            if m:
+                cur_shot["light"] = m.group(1)
                 continue
             m = FOCUS_RE.match(l.strip())
             if m:

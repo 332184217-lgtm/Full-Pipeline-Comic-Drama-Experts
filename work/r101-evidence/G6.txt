@@ -1,0 +1,3 @@
+EXIT=0
+REPLACEMENT_CHARS=False
+✅ 迭代表通过（69 任务 / 77 轮记录；当前轮次 r100）

@@ -2,6 +2,7 @@
 
 这是漫剧生产技能与工具仓库。当前执行方向先读 `docs/维护与验收.md`；本轮目标、状态与下一步只查 `docs/自我迭代表.md`。术语见 `CONTEXT.md`。
 
+- 所有任务先拆成有明确目标、完成标准和先后顺序的小任务；一次只推进一项，核对结果并更新进度后再开始下一项。当前项遇到问题先处理或明确记录阻塞，再调整计划；每次改动只覆盖当前小任务，避免同时铺开多项工作。
 - 用户交办优先，按主控表登记；改进方法见 `skills/self-iteration/SKILL.md`。先固定真实失败与成功条件，再做产物对照。
 - 创作细则唯一源为 `skills/*/references/`；主入口只保存流程和分支指针。改判据前读相关 `docs/adr/` 与 `docs/lint-rule-backlog.md`，新增执行者按 G5 登记。
 - 生产阶段与质量声明见 `skills/ai-video-preproduction/references/production-feedback.md`。机检/文档分不代表成片提升；没有回片就保留待测。

@@ -1,0 +1,30 @@
+﻿[
+    {
+        "id":  "G6-final",
+        "start":  "2026-12-04T16:35:22.1111030+08:00",
+        "end":  "2026-12-04T16:35:24.1526535+08:00",
+        "exit_code":  0,
+        "output":  "✅ 迭代表通过（78 任务 / 89 轮记录；当前轮次 r113）"
+    },
+    {
+        "id":  "G5-final",
+        "start":  "2026-12-04T16:35:24.1732658+08:00",
+        "end":  "2026-12-04T16:35:24.5978737+08:00",
+        "exit_code":  0,
+        "output":  "[G5] 对照表 判据执行对照表.md｜spec 56 条｜引用 P/W 55｜引用 L/C/E 4\n[G5] 通过：五项一致（spec↔对照表↔台账；无幻觉规则号 / 无断链 / 合计自洽 / G5 条款存活）"
+    },
+    {
+        "id":  "30deg-final",
+        "start":  "2026-12-04T16:35:24.5991553+08:00",
+        "end":  "2026-12-04T16:35:24.8497058+08:00",
+        "exit_code":  0,
+        "output":  "{\n  \"scope\": \"current rule documents only; no production quality claim\",\n  \"checks\": {\n    \"summary_uses_ge30\": true,\n    \"no_strict_gt30_current_rule\": true,\n    \"a7_exact30_meets_angle_threshold\": true,\n    \"a7_missing_evidence_unproven\": true,\n    \"a7_distinguishes_known_failure\": true,\n    \"a7_no_pending_threshold_decision\": true,\n    \"compensation_rule_preserved\": true\n  }\n}"
+    },
+    {
+        "id":  "diff-check",
+        "start":  "2026-12-04T16:35:24.8497058+08:00",
+        "end":  "2026-12-04T16:35:24.9765441+08:00",
+        "exit_code":  2,
+        "output":  "warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027docs/判据执行对照表.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027skills/cinematic-storyboard-prompt/references/shot-grammar.md\u0027, LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of \u0027work/daily-log/2026-12-04.md\u0027, LF will be replaced by CRLF the next time Git touches it\ndocs/lint-rule-backlog.md:135: trailing whitespace.\n+\u003e r109：30°线不新增 lint；已转为 `cinematic-checklist.md` A7 人工检查项。记录镜对、主体、角度/焦段/景别补偿证据；缺机位字段记「未证成」，恰好 30°因原文同时存在 `\u003e30°` 与 `≥30°` 记「口径冲突/待裁决」。\ndocs/lint-rule-backlog.md:136: trailing whitespace.\n+\u003e r113：依据用户已记录的「采用 ≥30°」选择，当前口径统一到 `shot-grammar.md` §十三；恰好 30°满足角度阈值。A7 沿用人工执行，区分通过、不通过和未证成；缺证据样本及 r109 历史记录不回改，不新增 lint 或改变 413 条统计。\nskills/cinematic-storyboard-prompt/references/cinematic-checklist.md:17: trailing whitespace.\n+| A7 | 30°线证据未核 | 对同一主体的相邻镜对逐对记录机位角度证据，按 `shot-grammar.md` §十三核查；恰好 30°满足角度阈值。角差不足或无可量角度时，再核焦段或景别补偿条件。有证据确认角差不足且无补偿记「不通过」；角度与补偿证据均不足记「未证成」。 |\nskills/cinematic-storyboard-prompt/references/cinematic-checklist.md:18: trailing whitespace.\n+\nskills/cinematic-storyboard-prompt/references/cinematic-checklist.md:19: trailing whitespace.\n+\u003e **A7 最小记录格式**：`镜对｜同一主体｜角度/焦段/景别证据｜通过 / 不通过 / 未证成｜回指原文行号`。本条是人工执行清单，不把自由文本强行伪装成 lint；缺少机位量值且无补偿证据的存量稿按「未证成」披露。\nwork/daily-log/2026-12-04.md:101: new blank line at EOF."
+    }
+]

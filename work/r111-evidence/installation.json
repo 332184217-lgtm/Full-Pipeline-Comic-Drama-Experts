@@ -1,0 +1,22 @@
+{
+  "target": "@zoraxylia/dsh-codex-adapter",
+  "version": "0.2.11-local.r111.1",
+  "profile": "desktop",
+  "installedPackageDir": "C:\\Users\\Lenovo\\.dsh\\profiles\\desktop\\node_modules\\@zoraxylia\\dsh-codex-adapter",
+  "installArtifact": "work/r111-evidence/packages/zoraxylia-dsh-codex-adapter-0.2.11-local.r111.1.tgz",
+  "installArtifactSha256": "9e1bb978d7fa5576bd6805e01876316aa152d312b52fe8e47fee644002663fdf",
+  "rollbackArtifact": "work/r111-evidence/packages/zoraxylia-dsh-codex-adapter-0.2.11.tgz",
+  "rollbackArtifactSha256": "38f33f13dfebb73bc29caa70f793814e2c5ce928391faef0dce5687c2adc63fd",
+  "registry": "https://registry.npmjs.org/",
+  "application": "applied",
+  "packageExitCode": 0,
+  "warnings": [],
+  "packageLogPath": "C:\\Users\\Lenovo\\.dsh\\profiles\\desktop\\.plugin-manager\\logs\\operation-JFs1Uh\\pnpm.log",
+  "packageOutputNotes": ["pnpm 11.28.5; one package replaced", "pre-existing dsh-our-free-model deprecation and peer-dependency warning in installer output; activation warnings empty"],
+  "approvedBuilds": [],
+  "lifecycleScriptsRunForPack": false,
+  "failedInstallAttempt": {"cause": "empty registry argument", "application": "failed", "changed": false, "resolution": "read npm config get registry, retry with existing https registry"},
+  "hashVerification": "5 changed files in actual installed directory match reviewed source, see installed-hashes.json",
+  "installedContractRegression": {"exitCode": 0, "tests": 22, "failed": 0, "evidence": "installed-regression.json"},
+  "scopeLimit": "Installation and contract tests do not prove real LLM read/pwsh/final return; separate live checks are required. No media generated or remote publication."
+}

@@ -1,0 +1,2 @@
+[G7] 没查成：Python 环境缺 pypdf（1 个 PDF 无法重算抽取，如 Gaven的AI落地笔记/27工业风视频复刻gaven-libtv-h3-broll/27使用说明.pdf）→ python -m pip install pypdf 后重跑
+[G7] 未跑：PDF 抽取 / 产物对拍——依赖缺失是环境问题，不是语料漂移

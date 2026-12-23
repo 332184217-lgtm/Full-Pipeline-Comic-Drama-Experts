@@ -11,7 +11,10 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tests"))
 sys.path.insert(0, str(ROOT / "skills" / "cinematic-storyboard-prompt" / "scripts"))
+
+from _util import ZHAO  # noqa: E402
 
 import audit_continuity as AC  # noqa: E402
 
@@ -198,7 +201,7 @@ class TestRealEpisode8(unittest.TestCase):
     """对 v3 第 8 集实稿的冒烟——修完应当只剩跨角色的提示项。"""
 
     def test_v3_has_no_blocking(self):
-        p = ROOT / "照雪行40集分镜" / "v3-第8集_九字段.md"
+        p = ZHAO / "v3-第8集_九字段.md"
         if not p.exists():
             self.skipTest("v3 第 8 集不存在")
         doc, probs = AC.audit(p, 15)

@@ -1,0 +1,37 @@
+﻿[
+    {
+        "id":  "eol-repair",
+        "start":  "2026-12-04T16:36:49.2705249+08:00",
+        "end":  "2026-12-04T16:36:49.9124354+08:00",
+        "exit_code":  0,
+        "output":  "[\n  {\n    \"path\": \"docs/lint-rule-backlog.md\",\n    \"scoped_lines\": [\n      135,\n      136\n    ],\n    \"changed\": true,\n    \"before_sha256\": \"ec3f0b16dc4c8589fa23998ef3ff84523836b7be5aee5ed9a8ef8b372a041de0\",\n    \"after_sha256\": \"2602c8c36cb1ba5fa7285ebf53088638e4f6c39c63ca8a511b34a6e5909dce98\"\n  },\n  {\n    \"path\": \"skills/cinematic-storyboard-prompt/references/cinematic-checklist.md\",\n    \"scoped_lines\": [\n      17,\n      18,\n      19\n    ],\n    \"changed\": true,\n    \"before_sha256\": \"5e2089a906ee5ca249e088da63d8e9f3811d8acd26bb8e92dc12269f1f0524a5\",\n    \"after_sha256\": \"ceef3261455010be7e89c253f7042509bae957abe5048c815d624da18cf0b8d6\"\n  }\n]"
+    },
+    {
+        "id":  "build-final",
+        "start":  "2026-12-04T16:36:49.9784319+08:00",
+        "end":  "2026-12-04T16:36:51.0649981+08:00",
+        "exit_code":  0,
+        "output":  "{\"source\": \"D:\\\\指令库\", \"output\": \"D:\\\\指令库\\\\专家团\\\\manju-storyboard-studio\", \"file_count\": 153, \"missing\": [], \"changed\": [\"skills/cinematic-storyboard-prompt/references/cinematic-checklist.md\"], \"extras\": [], \"read_only\": false, \"status\": \"BUILT\", \"errors\": []}"
+    },
+    {
+        "id":  "deploy-final",
+        "start":  "2026-12-04T16:36:51.0675104+08:00",
+        "end":  "2026-12-04T16:36:55.3009778+08:00",
+        "exit_code":  0,
+        "output":  "{\"status\": \"SYNCED\", \"applied\": true, \"reasons\": [], \"limitations\": \"Disk hashes only; running-agent reload is not verified.\", \"source\": \"D:\\\\指令库\\\\专家团\\\\manju-storyboard-studio\", \"target\": \"C:\\\\Users\\\\Lenovo\\\\.dsh\\\\experts\\\\manju-storyboard-studio\", \"missing\": [], \"changed\": [\"skills/cinematic-storyboard-prompt/references/cinematic-checklist.md\"], \"extras\": [], \"same\": 152, \"source_file_count\": 153, \"target_file_count\": 153, \"backup\": {\"directory\": \"D:\\\\指令库\\\\work\\\\_deploy-backups\\\\manju-storyboard-studio-20261204T083652.932572Z-b41275334e\", \"target_copy\": \"D:\\\\指令库\\\\work\\\\_deploy-backups\\\\manju-storyboard-studio-20261204T083652.932572Z-b41275334e\\\\target\", \"manifest\": \"D:\\\\指令库\\\\work\\\\_deploy-backups\\\\manju-storyboard-studio-20261204T083652.932572Z-b41275334e\\\\manifest.json\", \"manifest_sha256\": \"1ff264b47d71339f1b227767ea09d9718ca9214d07884c74c9f75472278630b5\", \"file_count\": 240}, \"rollback\": {\"automatic\": false, \"new_payload_files\": [], \"instruction\": \"Verify the backup manifest hash and target_copy hashes first. Restore the saved target manually; review new_payload_files separately before removing additions. Do not overwrite later edits blindly. The backup is retained permanently until an explicit cleanup decision.\"}, \"verified_files\": 153}"
+    },
+    {
+        "id":  "installed-final",
+        "start":  "2026-12-04T16:36:55.3029964+08:00",
+        "end":  "2026-12-04T16:36:57.1226289+08:00",
+        "exit_code":  0,
+        "output":  "{\"status\": \"MATCH\", \"applied\": false, \"reasons\": [], \"limitations\": \"Disk hashes only; running-agent reload is not verified.\", \"source\": \"D:\\\\指令库\\\\专家团\\\\manju-storyboard-studio\", \"target\": \"C:\\\\Users\\\\Lenovo\\\\.dsh\\\\experts\\\\manju-storyboard-studio\", \"missing\": [], \"changed\": [], \"extras\": [], \"same\": 153, \"source_file_count\": 153, \"target_file_count\": 153}"
+    },
+    {
+        "id":  "package-tests-final",
+        "start":  "2026-12-04T16:36:57.1292815+08:00",
+        "end":  "2026-12-04T16:36:59.3375569+08:00",
+        "exit_code":  0,
+        "output":  "----------------------------------------------------------------------\nRan 3 tests in 1.873s\nSystem.Management.Automation.RemoteException\nOK"
+    }
+]

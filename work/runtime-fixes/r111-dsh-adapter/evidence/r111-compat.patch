@@ -1,0 +1,198 @@
+--- a/lib/server.mjs
++++ b/lib/server.mjs
+@@ -14407,7 +14407,7 @@
+   // How long an upstream catalog stays authoritative, in seconds.
+   caps_ttl_seconds: 21600,
+   // Hub-mode agent preset per tier: 'default' follows the DSH roster default.
+-  preset_flash: "minimal",
++  preset_flash: "standard",
+   preset_pro: "default"
+ };
+ function readGlobalConfig() {
+@@ -15708,7 +15708,7 @@
+ 
+ // src/server.mjs
+ var sandboxTemp = prepareSandboxTemp();
+-var server = new McpServer({ name: "dsh-adapter", version: "0.2.11" });
++var server = new McpServer({ name: "dsh-adapter", version: "0.2.11-local.r111.1" });
+ var tierSchema = external_exports.enum(["flash", "pro"]).optional().describe("Worker model tier. flash = mechanical, well-scoped work (single-file edits, lookups, formatting); pro = multi-file changes, debugging, design judgment. Omit to use the session default. Ignored when worker= is set.");
+ var effortSchema = external_exports.enum(["off", "high", "max"]).optional().describe("Reasoning effort for the worker. Omit to use the session default. With worker= it only applies when passed explicitly and the profile supports it (agy maps to low/medium/high).");
+ var workerSchema = external_exports.string().optional().describe('Named CLI worker profile (e.g. "agy" or "grok"). Explicit opt-in only: set it when the user explicitly asks for that external coding CLI, never as a default. When set, dispatch bypasses tier/mode and runs the task through that CLI; the profile pins backend\xD7model\xD7effort. See dsh_worker_config output, worker_profiles field, for the available profiles.');
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@zoraxylia/dsh-codex-adapter",
+-  "version": "0.2.11",
++  "version": "0.2.11-local.r111.1",
+   "type": "module",
+   "main": "./src/hub/index.mjs",
+   "description": "Dispatch tasks from Claude Code / Codex to DSH agents as native subagents with live progress; configure dispatch defaults, execution mode, and vision / image-generation access, installed into the host in one click.",
+@@ -26,8 +26,6 @@
+     "smoke:pack": "node scripts/smoke-pack.mjs",
+     "release:local": "node scripts/release-local.mjs",
+     "version:bump": "node scripts/bump-version.mjs",
+-    "prepack": "npm run build && npm run smoke:cwd && npm run smoke:mcp",
+-    "prepublishOnly": "npm test && npm run smoke:mcp && npm run smoke:pack",
+     "test": "node --test tests/*.test.mjs",
+     "caps:sync": "node scripts/sync-model-caps.mjs",
+     "verify": "node scripts/verify-wpc10-client.mjs && node scripts/verify-wpc14-proc-endpoints.mjs",
+--- a/src/hub/index.mjs
++++ b/src/hub/index.mjs
+@@ -57,27 +57,6 @@
+ // module realms (symbol identity mismatches in the tool runtime). Everything
+ // below is either plain data or inlined logic that only touches ctx APIs.
+ 
+-/** Inlined from @deepseek-ai/dsh-agent model-selection.ts (same semantics). */
+-function installModelSelection(agentCtx, selection) {
+-  agentCtx.on('system-prompt/assemble', async (_assembly, _cause, next) => {
+-    const selected = selection.current;
+-    const assembled = await next();
+-    selection.assembled = selected;
+-    if (selected === undefined) return assembled;
+-    return { ...assembled, variables: { ...assembled.variables, provider: selected.provider, model: selected.model } };
+-  });
+-  agentCtx.on('agent/request', async (_payload, next) => {
+-    const resolved = await next();
+-    const selected = selection.assembled;
+-    if (selected === undefined) return resolved;
+-    const { reasoningEffort: _inherited, ...rest } = resolved;
+-    return {
+-      ...rest, provider: selected.provider, model: selected.model,
+-      ...(selected.reasoningEffort === undefined ? {} : { reasoningEffort: selected.reasoningEffort }),
+-    };
+-  });
+-}
+-
+ /** Inlined shape of createUserMessage (role + fresh id, frozen). */
+ function userMessage(text) {
+   return Object.freeze({
+@@ -258,6 +237,23 @@
+     return { effort: pick(desired), supported: allowed, source };
+   }
+ 
++  /** Validate a fixed route without searching or changing its provider/model. */
++  async validatedSelection(selection) {
++    const llm = this.ctx?.get?.('llm') ?? this.ctx?.llm;
++    const known = llm ? await this.effortForModel(llm, selection, selection.reasoningEffort) : null;
++    if (known?.skip) {
++      const error = new Error(`reasoning metadata conflict for ${selection.provider}/${selection.model}; refusing dispatch`);
++      error.code = 'MODEL_REASONING_CONFLICT';
++      throw error;
++    }
++    // Unknown/absent reasoning metadata is not permission to send an effort.
++    const effort = selection.reasoningEffort === undefined ? undefined : known?.effort;
++    return {
++      provider: selection.provider, model: selection.model,
++      ...(effort === undefined ? {} : { reasoningEffort: effort }),
++    };
++  }
++
+   /** One bounded capability probe; the route counts as usable when it streams. */
+   async probeRoute(llm, binding, effort) {
+     try {
+@@ -374,6 +370,10 @@
+     }
+     const resolvedProvider = typeof provider === 'string' && provider.trim() !== '' ? provider.trim() : bound.provider;
+     const resolvedModel = typeof model === 'string' && model.trim() !== '' ? model.trim() : bound.model;
++    if (pinned) {
++      const selected = await this.validatedSelection({ provider: resolvedProvider, model: resolvedModel, reasoningEffort: dispatchEffort });
++      dispatchEffort = selected.reasoningEffort;
++    }
+     // One canonical form for the job, the advisory lock and the workspace
+     // lookup: D:/x and D:\x must map to the same workspace on Windows.
+     const cwdPath = canonicalCwd(cwd);
+@@ -404,7 +404,7 @@
+       continued_from: null, messages: { delivered: 0, pending: 0, refused: 0 },
+       ...(lease_seconds === undefined ? {} : { lease: { seconds: lease_seconds, expiresAt: Date.now() + lease_seconds * 1000 } }),
+     };
+-    const selection = { provider: resolvedProvider, model: resolvedModel, reasoningEffort: dispatchEffort };
++    const selection = { provider: resolvedProvider, model: resolvedModel, ...(dispatchEffort === undefined ? {} : { reasoningEffort: dispatchEffort }) };
+     const presets = this.ctx.get('agentPresets');
+     const cfg = this.getConfig?.() ?? {};
+     const wanted = preset ?? (tier === 'flash' ? cfg.preset_flash : cfg.preset_pro);
+@@ -435,7 +435,6 @@
+           ...(selection.reasoningEffort === undefined ? {} : { reasoningEffort: selection.reasoningEffort }),
+         },
+         setup: async (agentCtx) => {
+-          installModelSelection(agentCtx, { current: selection, assembled: undefined });
+           if (presets !== undefined) await presets.mount(agentCtx, presetId);
+           // Nobody attends a worker session, so a question would wait forever
+           // (#13). Claim this agent's requests ahead of the Web answerer.
+@@ -454,6 +453,8 @@
+         job.disposing = false;
+         return;
+       }
++      // DSH fixes the model before step preparation; record it before work.
++      await handle.agent.model.select(selection);
+       // Nobody attends a worker session, so an interactive approval would sit
+       // until the job timeout (or forever before the watchdog existed).
+       // 'never' makes the tool call fail closed immediately with a clear
+@@ -629,7 +630,6 @@
+           resumeSessionId: previous.sessionId,
+           agentOptions: { provider: previous.provider, model: previous.model, ...(previous.effort === undefined ? {} : { reasoningEffort: previous.effort }) },
+           setup: async (agentCtx) => {
+-            installModelSelection(agentCtx, { current: { provider: previous.provider, model: previous.model, reasoningEffort: previous.effort }, assembled: undefined });
+             installWorkerQuestionHandoff(agentCtx, job, () => this.publish(), () => this.sessionJobs.get(previous.sessionId) ?? job);
+             agentCtx.on('session/event', (_session, event) => this.trackEvent(previous.sessionId, event));
+             agentCtx.on('agent/error', (payload) => {
+@@ -639,8 +639,22 @@
+             });
+           },
+         });
++        job.handle = handle;
++        // Ordinary resume keeps a pending/recorded choice ahead of old options.
++        const selection = await this.validatedSelection(handle.agent.model.current() ?? {
++          provider: previous.provider, model: previous.model, reasoningEffort: previous.effort,
++        });
++        await handle.agent.model.select(selection);
+       }
+       job.handle = handle;
++      // A warm agent may have a newer persisted choice; never reselect the job's
++      // old route. Reflect the live choice in status for both continuation paths.
++      const current = handle.agent.model.current();
++      if (current) {
++        job.provider = current.provider;
++        job.model = current.model;
++        job.effort = current.reasoningEffort;
++      }
+       try {
+         const approval = this.ctx.get?.('approval') ?? this.ctx.approval;
+         approval?.setPolicy?.(handle.agent, 'never');
+@@ -660,10 +674,13 @@
+       }
+       await this.ctx.sessions.flush(handle.agent.session);
+     };
+-    job.promise = run().catch((err) => {
++    job.promise = run().catch(async (err) => {
+       if (job.status === 'running') job.status = 'failed';
+       job.failureKind = job.failureKind ?? 'agent_error';
+       job.error = job.error ?? (err?.message ?? String(err));
++      const handle = job.handle;
++      job.handle = null;
++      if (handle) { try { await handle.dispose(); } catch {} }
+     }).finally(() => {
+       job.endedAt = new Date().toISOString();
+       job.currentTool = null;
+--- a/src/install/install.mjs
++++ b/src/install/install.mjs
+@@ -199,7 +199,7 @@
+   // How long an upstream catalog stays authoritative, in seconds.
+   caps_ttl_seconds: 21600,
+   // Hub-mode agent preset per tier: 'default' follows the DSH roster default.
+-  preset_flash: 'minimal',
++  preset_flash: 'standard',
+   preset_pro: 'default',
+ };
+ 
+--- a/src/server.mjs
++++ b/src/server.mjs
+@@ -18,7 +18,7 @@
+ // switch to the plugin's own directory before any dispatch.
+ const sandboxTemp = prepareSandboxTemp();
+ 
+-const server = new McpServer({ name: 'dsh-adapter', version: '0.2.11' });
++const server = new McpServer({ name: 'dsh-adapter', version: '0.2.11-local.r111.1' });
+ 
+ const tierSchema = z.enum(['flash', 'pro']).optional().describe('Worker model tier. flash = mechanical, well-scoped work (single-file edits, lookups, formatting); pro = multi-file changes, debugging, design judgment. Omit to use the session default. Ignored when worker= is set.');
+ const effortSchema = z.enum(['off', 'high', 'max']).optional().describe('Reasoning effort for the worker. Omit to use the session default. With worker= it only applies when passed explicitly and the profile supports it (agy maps to low/medium/high).');

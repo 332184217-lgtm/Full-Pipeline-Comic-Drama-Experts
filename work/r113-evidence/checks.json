@@ -1,0 +1,112 @@
+﻿[
+    {
+        "id":  "G5",
+        "command":  "python -B tools/check_g5.py",
+        "start":  "2026-12-04T16:29:47.1529124+08:00",
+        "end":  "2026-12-04T16:29:50.1667710+08:00",
+        "exit_code":  0,
+        "seconds":  3.014,
+        "log":  "work/r113-evidence/G5.log",
+        "tail":  "[G5] 对照表 判据执行对照表.md｜spec 56 条｜引用 P/W 55｜引用 L/C/E 4\n[G5] 通过：五项一致（spec↔对照表↔台账；无幻觉规则号 / 无断链 / 合计自洽 / G5 条款存活）"
+    },
+    {
+        "id":  "G6",
+        "command":  "python -B tools/check_iteration_table.py",
+        "start":  "2026-12-04T16:29:50.4755878+08:00",
+        "end":  "2026-12-04T16:29:51.3724200+08:00",
+        "exit_code":  0,
+        "seconds":  0.897,
+        "log":  "work/r113-evidence/G6.log",
+        "tail":  "✅ 迭代表通过（77 任务 / 88 轮记录；当前轮次 r112）"
+    },
+    {
+        "id":  "V7",
+        "command":  "python -B tools/check_structure.py",
+        "start":  "2026-12-04T16:29:51.3782654+08:00",
+        "end":  "2026-12-04T16:29:51.6760879+08:00",
+        "exit_code":  0,
+        "seconds":  0.298,
+        "log":  "work/r113-evidence/V7.log",
+        "tail":  "✅ 结构体检通过（60 份 references，编号连续、引用无断链）"
+    },
+    {
+        "id":  "V6",
+        "command":  "python -B tools/check_drift.py",
+        "start":  "2026-12-04T16:29:51.6803497+08:00",
+        "end":  "2026-12-04T16:29:52.0362961+08:00",
+        "exit_code":  0,
+        "seconds":  0.356,
+        "log":  "work/r113-evidence/V6.log",
+        "tail":  "OK story-craft（12 文件）\nOK 包根（6 份评分/治理文档与库一致）\n\ndrift=0（6 个技能 / 120 个文件逐字节一致；包根 6 份文档与库一致）"
+    },
+    {
+        "id":  "PACK",
+        "command":  "python -B 专家团/manju-storyboard-studio/scripts/pack_check.py --library . --json",
+        "start":  "2026-12-04T16:29:52.0402942+08:00",
+        "end":  "2026-12-04T16:29:52.7650594+08:00",
+        "exit_code":  0,
+        "seconds":  0.725,
+        "log":  "work/r113-evidence/PACK.log",
+        "tail":  "{\"exit_code\": 0, \"problems\": [], \"notes\": [\"structure checked; optional legacy settings never created or changed; package references checked: 68 reachable Markdown files\", \"library_checked: SHA-256 snapshots compared; actual installation remains separate\", \"actual_installation_not_checked: installed host copy is a separate verification target\"], \"read_only\": true}"
+    },
+    {
+        "id":  "V1",
+        "command":  "python -B -m unittest discover -s tests -q",
+        "start":  "2026-12-04T16:29:52.7692582+08:00",
+        "end":  "2026-12-04T16:31:16.1285009+08:00",
+        "exit_code":  0,
+        "seconds":  83.359,
+        "log":  "work/r113-evidence/V1.log",
+        "tail":  "----------------------------------------------------------------------\nRan 508 tests in 82.046s\nSystem.Management.Automation.RemoteException\nOK (skipped=5)"
+    },
+    {
+        "id":  "V2",
+        "command":  "python -B skills/cinematic-storyboard-prompt/scripts/gen_rule_index.py --check",
+        "start":  "2026-12-04T16:31:16.1395819+08:00",
+        "end":  "2026-12-04T16:31:16.7224031+08:00",
+        "exit_code":  0,
+        "seconds":  0.583,
+        "log":  "work/r113-evidence/V2.log",
+        "tail":  "✅ 规则总表与代码一致（56 条）"
+    },
+    {
+        "id":  "V3",
+        "command":  "python -B -m unittest discover -s tests -p test_lint_golden.py -q",
+        "start":  "2026-12-04T16:31:16.7249193+08:00",
+        "end":  "2026-12-04T16:31:17.1440597+08:00",
+        "exit_code":  0,
+        "seconds":  0.419,
+        "log":  "work/r113-evidence/V3.log",
+        "tail":  "----------------------------------------------------------------------\nRan 2 tests in 0.143s\nSystem.Management.Automation.RemoteException\nOK"
+    },
+    {
+        "id":  "V4",
+        "command":  "python -B skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py --batch 照雪行40集分镜 --era 古装",
+        "start":  "2026-12-04T16:31:17.1476344+08:00",
+        "end":  "2026-12-04T16:31:19.2608211+08:00",
+        "exit_code":  1,
+        "seconds":  2.113,
+        "log":  "work/r113-evidence/V4.log",
+        "tail":  "真正要人看的是「人工」类那 1203 项。\n\n⚠️ 覆盖范围：40 集中有 40 集没有「生成单元」头，P-04（4–15s 生成范围）与 P-07（跨场）未执行。这批语料只能做镜头级检查，不能代替单元级交付闸。\n⚠️ 另有口径收窄：W-32——明细在单集报告里，别把这里的「0 项」当成全查过了。"
+    },
+    {
+        "id":  "V5",
+        "command":  "python -B skills/cinematic-storyboard-prompt/scripts/storyboard_lint.py 照雪行40集分镜/生成稿/第31集_单元稿.md --era 古装",
+        "start":  "2026-12-04T16:31:19.2667929+08:00",
+        "end":  "2026-12-04T16:31:19.5894632+08:00",
+        "exit_code":  0,
+        "seconds":  0.323,
+        "log":  "work/r113-evidence/V5.log",
+        "tail":  "    1. 单元07 镜头43：画面内容 123 字，超过 120 字——超出部分多半是修饰不是信息，模型只按前几句建场景；先把可拆的下一个动作拆成独立镜头，拆不动再用「\u003e 镜头 43 补充：」挂到镜后\n  W-33（1 项）\n    1. 单元11 镜头75：台词开口叫称谓「大人，」——若只是交代关系或引出话题就删掉，让台词直接从内容切入；只有真要加重语气（争执、恳求、身份对撞）时才留\n=============================================================="
+    },
+    {
+        "id":  "INSTALLED",
+        "command":  "python -B tools/sync_manju_expert.py --json",
+        "start":  "2026-12-04T16:31:19.5938758+08:00",
+        "end":  "2026-12-04T16:31:21.0003324+08:00",
+        "exit_code":  0,
+        "seconds":  1.406,
+        "log":  "work/r113-evidence/INSTALLED.log",
+        "tail":  "{\"status\": \"MATCH\", \"applied\": false, \"reasons\": [], \"limitations\": \"Disk hashes only; running-agent reload is not verified.\", \"source\": \"D:\\\\指令库\\\\专家团\\\\manju-storyboard-studio\", \"target\": \"C:\\\\Users\\\\Lenovo\\\\.dsh\\\\experts\\\\manju-storyboard-studio\", \"missing\": [], \"changed\": [], \"extras\": [], \"same\": 153, \"source_file_count\": 153, \"target_file_count\": 153}"
+    }
+]

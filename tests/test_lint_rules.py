@@ -4,7 +4,7 @@
 """
 import unittest
 
-from _util import FIXTURES, ROOT, make_unit, run_lint
+from _util import FIXTURES, ROOT, ZHAO, make_unit, run_lint
 
 
 class TestUnitDuration(unittest.TestCase):
@@ -81,7 +81,7 @@ class TestTimeStep(unittest.TestCase):
 
     def test_eight_field_dur_emo_not_reported(self):
         """第 01 集有大量 1.2s 台词镜，W-10 不该报它们。"""
-        out, _ = run_lint(ROOT / "照雪行40集分镜/第01集_分镜.txt", "--era", "古装")
+        out, _ = run_lint(ZHAO / "第01集_分镜.txt", "--era", "古装")
         self.assertNotIn("W-10", out)
 
     def test_nine_field_odd_duration_is_reported(self):
@@ -446,13 +446,12 @@ class TestSceneCount(unittest.TestCase):
 
 
 class TestDialogueSpeedDual(unittest.TestCase):
-    """W-23 双档语速（2026-11-14 主理人裁决：正常 4 字/秒、快念 6 字/秒）。
+    """W-23 双档语速（2026-11-14 主理人裁决定双档；2026-12-23 主理人裁决放宽：
+    正常 5 字/秒、快念 6.5 字/秒）。
 
     裁决原文口径：本地闸门保持通用保守（正常档照样报），但消息分两档——
-    连快念都塞不下才是必须修，快念可容只是提示。**触发并集与旧单档完全一致**
-    （旧 words>20 ∪ dur<need4 ＝ 新 words>30 ∪ dur<need6 ∪ dur<need4 ∪ words>20，
-    因 words>30 ⊃ words>20、dur<need6 ⊃ dur<need4）——所以 40 集计数不变（103），
-    golden 不动（ep8 无 W-23）。
+    连快念都塞不下才是必须修，快念可容只是提示。2026-12-23 放宽只动系数
+    （4→5、6→6.5、硬上限 30→32、软上限 20→25），软硬分档机制与触发结构不变。
     """
 
     def _doc(self, words, dur):
@@ -470,32 +469,32 @@ class TestDialogueSpeedDual(unittest.TestCase):
         return p
 
     def test_fast_unfit_is_hard(self):
-        """9 字塞 1.0s：快念需 1.5s 塞不下 → 硬档「连快念都念不完」。"""
-        out, _ = run_lint(self._doc(9, 1.0))
+        """11 字塞 1.0s：快念需 1.7s 塞不下 → 硬档「连快念都念不完」。"""
+        out, _ = run_lint(self._doc(11, 1.0))
         self.assertIn("连快念都念不完", out)
         self.assertIn("必须拆成多镜", out)
 
-    def test_over_30_words_is_hard_cap(self):
-        """35 字（快念口径 6×5=30 已超）：即使镜长够也报硬档超 5 秒。"""
+    def test_over_32_words_is_hard_cap(self):
+        """35 字（快念口径 6.5×5≈32 已超）：即使镜长够也报硬档超 5 秒。"""
         out, _ = run_lint(self._doc(35, 10.0))
-        self.assertIn("快念口径 6 字/秒 × 5 秒 = 30 字", out)
+        self.assertIn("快念口径 6.5 字/秒 × 5 秒 ≈ 32 字", out)
 
     def test_normal_unfit_fast_fit_is_soft(self):
-        """9 字塞 1.5s：正常需 2.2s、快念 1.5s 可容 → 软档给快念出口。"""
-        out, _ = run_lint(self._doc(9, 1.5))
-        self.assertIn("快念 6 字/秒可容", out)
+        """11 字塞 2.0s：正常需 2.2s、快念 1.7s 可容 → 软档给快念出口。"""
+        out, _ = run_lint(self._doc(11, 2.0))
+        self.assertIn("快念 6.5 字/秒可容", out)
         self.assertIn("写明快念", out)
         self.assertNotIn("连快念都念不完", out)
 
-    def test_20_to_30_words_soft_cap(self):
-        """25 字镜长 8s：正常档塞得下但按正常口径超 5 秒 → 软档超时提示。"""
-        out, _ = run_lint(self._doc(25, 8.0))
+    def test_25_to_32_words_soft_cap(self):
+        """30 字镜长 8s：正常档塞得下但按正常口径超 5 秒 → 软档超时提示。"""
+        out, _ = run_lint(self._doc(30, 8.0))
         self.assertIn("按正常口径已超 5 秒", out)
-        self.assertIn("快念 6 字/秒可容", out)
+        self.assertIn("快念 6.5 字/秒可容", out)
 
     def test_comfortable_not_reported(self):
-        """8 字 2.0s：正常档刚好可容 → 不报。"""
-        out, _ = run_lint(self._doc(8, 2.0))
+        """10 字 2.0s：正常档（5 字/秒）刚好可容 → 不报。"""
+        out, _ = run_lint(self._doc(10, 2.0))
         self.assertNotIn("W-23", out)
 
 

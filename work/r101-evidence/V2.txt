@@ -1,0 +1,3 @@
+EXIT=0
+REPLACEMENT_CHARS=False
+✅ 规则总表与代码一致（56 条）

@@ -7,12 +7,12 @@ import sys
 import unittest
 from pathlib import Path
 
-from _util import ROOT
+from _util import ROOT, ZHAO
 
 sys.path.insert(0, str(ROOT / "skills/cinematic-storyboard-prompt/scripts"))
 import aggregate_units as A  # noqa: E402
 
-EP08 = ROOT / "照雪行40集分镜/第08集_分镜.txt"
+EP08 = ZHAO / "第08集_分镜.txt"
 
 
 class TestPack(unittest.TestCase):

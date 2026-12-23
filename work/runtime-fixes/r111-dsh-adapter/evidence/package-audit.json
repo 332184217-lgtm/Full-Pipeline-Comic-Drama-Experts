@@ -1,0 +1,26 @@
+{
+  "generatedAtUtc": "2026-12-04T08:25:11.399Z",
+  "installedSourceUnchanged": true,
+  "sourceFiles": 109,
+  "packagedFiles": 109,
+  "changedFiles": 5,
+  "unchangedFiles": 104,
+  "excluded": [
+    "node_modules",
+    ".git"
+  ],
+  "lifecycleScriptsRemoved": [
+    "prepack",
+    "prepublishOnly"
+  ],
+  "preservedLicenseNoticeAndUI": true,
+  "packageDirectory": "D:\\指令库\\work\\runtime-fixes\\r111-dsh-adapter\\adapter",
+  "changedPaths": [
+    "lib/server.mjs",
+    "package.json",
+    "src/hub/index.mjs",
+    "src/install/install.mjs",
+    "src/server.mjs"
+  ],
+  "exitCode": 0
+}

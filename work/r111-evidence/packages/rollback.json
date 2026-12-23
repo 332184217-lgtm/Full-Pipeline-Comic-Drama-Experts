@@ -1,0 +1,10 @@
+﻿{
+    "purpose":  "rollback",
+    "startedAt":  "2026-12-04T16:25:17.2142835+08:00",
+    "endedAt":  "2026-12-04T16:25:24.6100372+08:00",
+    "exitCode":  0,
+    "path":  "D:\\指令库\\work\\r111-evidence\\packages\\zoraxylia-dsh-codex-adapter-0.2.11.tgz",
+    "version":  "0.2.11",
+    "size":  1056443,
+    "sha256":  "38F33F13DFEBB73BC29CAA70F793814E2C5CE928391FAEF0DCE5687C2ADC63FD"
+}

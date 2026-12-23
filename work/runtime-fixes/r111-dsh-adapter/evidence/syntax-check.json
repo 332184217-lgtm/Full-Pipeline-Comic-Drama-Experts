@@ -1,0 +1,219 @@
+{
+  "command": "node --check <each JavaScript file>",
+  "checked": 53,
+  "exitCode": 0,
+  "files": [
+    {
+      "path": "adapter/lib/client.js",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/lib/server.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/build-client.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/build-mcp.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/bump-version.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/release-local.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/smoke-bundle.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/smoke-cwd.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/smoke-pack.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/smoke.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/sync-github-releases.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/sync-model-caps.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/verify-cli-workers.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/verify-wpc10-client.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/verify-wpc14-proc-endpoints.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/scripts/verify-wpc9-guardrails.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/cli-workers.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/client/config-save.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/client/history-view.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/compat.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/cwd-lock.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/dispatch-spec.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/history.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/hub-client.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/hub-token.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/hub/index.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/i18n.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/install/cli.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/install/install.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/job-watchdog.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/jobs.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/model-caps-sync.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/model-caps.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/multimodal.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/origin-guard.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/paths.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/plugin-env.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/proc-kill.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/process-info.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/provider-probe.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/sandbox-temp.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/semver.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/server.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/status-shard.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/tier-binding.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/update-center.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/vision-route.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/worker-profiles.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "adapter/src/worker-question.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "scripts/apply-local-patch.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "scripts/make-artifacts.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "exitCode": 0
+    },
+    {
+      "path": "tests/worker-registry-compat.test.mjs",
+      "exitCode": 0
+    }
+  ]
+}

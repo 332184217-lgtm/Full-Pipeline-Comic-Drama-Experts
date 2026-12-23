@@ -1,0 +1,229 @@
+{
+  "collectedAt": "2026-12-04T08:40:35.013Z",
+  "job": {
+    "id": "hub-1-8t4-mx8q3235",
+    "sessionId": "session-85dee02b-4d59-4675-9d72-6ab1f6982fa0",
+    "tier": "flash",
+    "model": "DeepSeek-V4.1-Flash",
+    "provider": "amd",
+    "status": "failed",
+    "source": "deepseek harness.exe",
+    "task": "14-5安装后验收。只读任务，cwd=D:\\指令库，tier=flash，timeout_seconds=180。通过dsh_run_worker执行：1 实际用read读取 D:\\指令库\\AGENTS.md 前3行；2 用普通pwsh执行 Write-Output 'R111_FLASH_SHELL_OK'；3 最终逐字回传第1行、第3行和实际shell输出，并列出实际工具及worker job_id。成功前缀R111_FLASH_READ_RETURN_OK仅作为辅助，不能代替内容。使用默认standard预设，不主动指定effort（若工具格式迫使提供，原样记录；修复后的hub应按该模型…",
+    "cwd": "D:\\指令库",
+    "turn": 1,
+    "step": 1,
+    "currentTool": null,
+    "toolCalls": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0
+    },
+    "mode": "hub",
+    "startedAt": "2026-12-04T08:29:29.297Z",
+    "endedAt": "2026-12-04T08:32:29.460Z",
+    "lastEventAt": "2026-12-04T08:29:45.608Z",
+    "timeoutSeconds": 180,
+    "deadlineAt": "2026-12-04T08:32:29.297Z",
+    "staleSeconds": 649,
+    "eventSeq": 24,
+    "events": [
+      {
+        "seq": 13,
+        "at": "2026-12-04T08:29:29.753Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 14,
+        "at": "2026-12-04T08:29:29.764Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 15,
+        "at": "2026-12-04T08:29:29.777Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 16,
+        "at": "2026-12-04T08:29:29.789Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 17,
+        "at": "2026-12-04T08:29:29.799Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 18,
+        "at": "2026-12-04T08:29:29.810Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 19,
+        "at": "2026-12-04T08:29:29.821Z",
+        "kind": "user/message"
+      },
+      {
+        "seq": 20,
+        "at": "2026-12-04T08:29:29.833Z",
+        "kind": "request/header"
+      },
+      {
+        "seq": 21,
+        "at": "2026-12-04T08:29:29.836Z",
+        "kind": "request/context"
+      },
+      {
+        "seq": 22,
+        "at": "2026-12-04T08:29:29.845Z",
+        "kind": "session/title"
+      },
+      {
+        "seq": 23,
+        "at": "2026-12-04T08:29:29.852Z",
+        "kind": "session/title-llm-request"
+      },
+      {
+        "seq": 24,
+        "at": "2026-12-04T08:29:45.608Z",
+        "kind": "session/title"
+      }
+    ],
+    "disposing": false,
+    "continued_from": null,
+    "failure_kind": "timeout",
+    "messages": {
+      "delivered": 0,
+      "pending": 0,
+      "refused": 0
+    },
+    "lease_expires_at": null,
+    "result": null,
+    "error": "timed out after 180s",
+    "stopReason": null
+  },
+  "log": [
+    {
+      "seq": 1,
+      "at": "2026-12-04T08:29:29.313Z",
+      "kind": "permission/preset"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-04T08:29:29.315Z",
+      "kind": "sandbox/mode"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-04T08:29:29.317Z",
+      "kind": "approval/policy"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-04T08:29:29.328Z",
+      "kind": "model/selection"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-04T08:29:29.330Z",
+      "kind": "approval/policy"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-04T08:29:29.333Z",
+      "kind": "agent/inbox/spliced"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-04T08:29:29.341Z",
+      "kind": "agent/inbox/spliced"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-04T08:29:29.344Z",
+      "kind": "turn/start"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-04T08:29:29.346Z",
+      "kind": "agent/inbox/spliced"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-04T08:29:29.348Z",
+      "kind": "agent/inbox/spliced"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-04T08:29:29.736Z",
+      "kind": "step",
+      "turn": 1,
+      "step": 1
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-04T08:29:29.741Z",
+      "kind": "system/message"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-04T08:29:29.753Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-04T08:29:29.764Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-04T08:29:29.777Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-04T08:29:29.789Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-04T08:29:29.799Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-04T08:29:29.810Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-04T08:29:29.821Z",
+      "kind": "user/message"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-04T08:29:29.833Z",
+      "kind": "request/header"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-04T08:29:29.836Z",
+      "kind": "request/context"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-04T08:29:29.845Z",
+      "kind": "session/title"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-04T08:29:29.852Z",
+      "kind": "session/title-llm-request"
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-04T08:29:45.608Z",
+      "kind": "session/title"
+    }
+  ]
+}

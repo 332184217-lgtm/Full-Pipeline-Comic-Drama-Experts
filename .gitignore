@@ -49,3 +49,17 @@ work/fidelity-report.json
 # 专家头像属于包源资产，精确例外于上方通用媒体忽略规则
 !/专家团/manju-storyboard-studio/avatars/*.png
 !/专家团/script-writing-studio/avatars/*.png
+
+# r160 提交整理（2026-12-23）：大件资料与运行时环境不入库
+# 本机学习资料（41GB，含 19GB V3 知识库副本与 355MB 香蕉包 zip；库内只引用其判据，不收载体）
+/ai漫剧学习资料/
+# 第三方基准库冻结克隆与隔离 venv（只读本机有效；rubric 引用见 scoring-rubric.md r149 节）
+/work/vendor/
+# 视频拆解过程件（已判据化吸收的 mp4 拆解产物）
+/work/video-breakdown/
+# 部署备份（本机回滚点，manifest 含绝对路径）
+/work/_deploy-backups/
+# 误生成目录（环境变量展开失败产物）
+/%SystemDrive%/
+# 编辑器/会话目录
+.zcode/

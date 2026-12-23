@@ -127,9 +127,12 @@ class TestEmitFeed(unittest.TestCase):
         out, code = run_emit(V2)
         self.assertEqual(code, 0, out)
         for label in ("镜头编号：", "时长：", "景别：", "运镜提示：",
-                      "画面描述：", "音效：", "焦点：", "衔接逻辑：", "情绪&节奏："):
+                      "画面描述：", "音效：", "光影氛围：", "焦点：", "衔接逻辑：", "情绪&节奏："):
             self.assertIn(label, out)
         self.assertIn("### 生成单元 07 ｜ 10.0 秒 ｜ 覆盖 镜头 1–5", out)
+        self.assertIn("段落 07 关键物：柴刀（缺口朝上，已出鞘，在沈照手里）", out)
+        self.assertIn("## 稿件交接补充", out)
+        self.assertIn("## 未覆盖声明", out)
 
     def test_emitted_feed_passes_lint(self):
         """派生出来的九字段稿必须自己也能过 lint——否则两个形态各有一套标准。"""
@@ -156,6 +159,76 @@ class TestEmitFeed(unittest.TestCase):
         tmp.write_text(txt, encoding="utf-8")
         out, code = run_emit(V2, "--check", tmp)
         self.assertIn("对拍不一致", out)
+        self.assertEqual(code, 1, out)
+
+    def test_check_detects_light_drift(self):
+        """ADR-003 明确映射的光影列必须输出，并纳入逐镜对拍。"""
+        tmp = Path(tempfile.mkdtemp()) / "feed.md"
+        run_emit(V2, "--out", tmp)
+        text = tmp.read_text(encoding="utf-8")
+        self.assertIn("光影氛围：", text)
+        text = text.replace("光影氛围：火堆暖光自下方打亮下颌，雨水在左脸反光",
+                            "光影氛围：错误的灯光", 1)
+        tmp.write_text(text, encoding="utf-8")
+        out, code = run_emit(V2, "--check", tmp)
+        self.assertIn("光影氛围", out)
+        self.assertEqual(code, 1, out)
+
+    def test_check_detects_emotion_drift(self):
+        """v2 的逐镜情绪映射到「情绪&节奏」，对拍必须覆盖。"""
+        tmp = Path(tempfile.mkdtemp()) / "feed.md"
+        run_emit(V2, "--out", tmp)
+        text = tmp.read_text(encoding="utf-8")
+        self.assertIn("情绪&节奏：张力7 / 中速推进", text)
+        text = text.replace("情绪&节奏：张力7 / 中速推进",
+                            "情绪&节奏：张力1 / 沉缓", 1)
+        tmp.write_text(text, encoding="utf-8")
+        out, code = run_emit(V2, "--check", tmp)
+        self.assertIn("情绪&节奏", out)
+        self.assertEqual(code, 1, out)
+
+    def test_check_detects_unit_metadata_drift(self):
+        """段落关键物、稿头状态与未覆盖声明都属于交接契约。"""
+        tmp = Path(tempfile.mkdtemp()) / "feed.md"
+        run_emit(V2, "--out", tmp)
+        text = tmp.read_text(encoding="utf-8")
+        text = text.replace("段落 07 关键物：柴刀（缺口朝上，已出鞘，在沈照手里）",
+                            "段落 07 关键物：错误状态", 1)
+        text = text.replace("版本：v2.2 ｜ 状态：定稿", "版本：v2.2 ｜ 状态：错误", 1)
+        text = text.replace("跨场检测：未跑（单场样例）", "跨场检测：已跑", 1)
+        tmp.write_text(text, encoding="utf-8")
+        out, code = run_emit(V2, "--check", tmp)
+        self.assertIn("关键物", out)
+        self.assertIn("稿件交接补充", out)
+        self.assertIn("未覆盖声明", out)
+        self.assertEqual(code, 1, out)
+
+    def test_check_detects_reference_drift(self):
+        """参考行是H3/Seedance引用契约，删除它不能对拍通过。"""
+        tmp = Path(tempfile.mkdtemp()) / "feed.md"
+        run_emit(V2, "--out", tmp)
+        text = "\n".join(line for line in tmp.read_text(encoding="utf-8").splitlines()
+                            if not line.startswith("参考：")) + "\n"
+        tmp.write_text(text, encoding="utf-8")
+        out, code = run_emit(V2, "--check", tmp)
+        self.assertIn("派生结构", out)
+        self.assertEqual(code, 1, out)
+
+    def test_out_and_check_same_path_is_rejected(self):
+        """不能先覆盖旧投喂稿再拿新文件和自己对拍。"""
+        tmp = Path(tempfile.mkdtemp()) / "feed.md"
+        out, code = run_emit(V2, "--out", tmp, "--check", tmp)
+        self.assertIn("不能指向同一文件", out)
+        self.assertEqual(code, 2, out)
+
+    def test_check_rejects_duplicate_shot_numbers(self):
+        """重复镜号不能在dict建模时互相覆盖后假装对拍一致。"""
+        tmp = Path(tempfile.mkdtemp()) / "feed.md"
+        run_emit(V2, "--out", tmp)
+        text = tmp.read_text(encoding="utf-8").replace("镜头编号：5", "镜头编号：4", 1)
+        tmp.write_text(text, encoding="utf-8")
+        out, code = run_emit(V2, "--check", tmp)
+        self.assertIn("重复镜号无法安全逐镜对拍", out)
         self.assertEqual(code, 1, out)
 
 
