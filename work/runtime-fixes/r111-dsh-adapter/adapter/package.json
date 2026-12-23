@@ -34,7 +34,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.5",
-    "zod": "^3.24.0"
+    "zod": "^4.6.7"
   },
   "exports": {
     ".": "./src/hub/index.mjs",
